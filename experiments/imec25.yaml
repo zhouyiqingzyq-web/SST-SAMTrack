@@ -1,0 +1,29 @@
+model:
+  variant: base_plus
+  c_max: 25
+  spectral_dim: 128
+  frozen_backbone: true
+  target_condition: true
+  native_spectral: true
+  bssi: true
+  s_to_v: true
+  v_to_s: true
+  bssi_stages: [3, 4]
+  temporal: true
+  spectral_bias: true
+  history: 4
+  teacher_force: 0.0
+data:
+  bands: 25
+  mosaic_cell: 5
+  scale: 255.0
+  annotation_scale: 5.0
+  clip_length: 3
+  template_size: 128
+  search_size: 256
+  crop_factor: 4.0
+train:
+  batch_size: 1
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  seed: 42

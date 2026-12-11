@@ -1,0 +1,17 @@
+CUDA unavailable; running a CPU trainer checkpoint diagnostic
+sampler_mode causal
+checkpoints will be saved to /data/zhouyiqing/tmp/SST-SAMTrack/output/trainer_resume_imec25_cpu/checkpoints
+Training with multiple GPUs. checkpoints directory doesn't exist. Create checkpoints directory
+[train: 1, 1 / 1] FPS: 0.3 (0.3)  ,  DataTime: 0.206 (0.000)  ,  ForwardTime: 3.066  ,  TotalTime: 3.272  ,  Loss/total: 136.21744  ,  Loss/giou: 1.32490  ,  Loss/l1: 0.42734  ,  Loss/location: 131.43097  ,  IoU: 0.03708
+Epoch Time: 0:00:03.271546
+Avg Data Time: 0.20597
+Avg GPU Trans Time: 0.00000
+Avg Forward Time: 3.06558
+/data/zhouyiqing/tmp/SST-SAMTrack/output/trainer_resume_imec25_cpu/checkpoints/train/sst_samtrack/resume_probe
+directory doesn't exist. creating...
+Finished training!
+sampler_mode causal
+checkpoints will be saved to /data/zhouyiqing/tmp/SST-SAMTrack/output/trainer_resume_imec25_cpu/checkpoints
+PASS real sample LTRTrainer step, checkpoint hash, epoch/global_step, optimizer and scheduler resume
+grad norms: {'TCSA': 0.01664051974512404, 'BSSI': 0.0011675852781536378, 'SCTM': 0.0006277333447572181} frozen SAM2 trunk: no gradients
+checkpoint: /data/zhouyiqing/tmp/SST-SAMTrack/output/trainer_resume_imec25_cpu/checkpoints/train/sst_samtrack/resume_probe/SSTSAMTrack_ep0001.pth.tar

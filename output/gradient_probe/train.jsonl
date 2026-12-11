@@ -1,0 +1,1 @@
+{"step": 1, "loss": 2.2007715702056885, "samples": 1, "device": "cpu", "oracle_crop": true, "grad_norm": {"tcsa": 0.6924103498458862, "bssi": 0.07433385401964188, "sctm": 0.07366175949573517, "frozen_backbone": 0.0}}

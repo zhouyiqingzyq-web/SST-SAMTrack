@@ -1,0 +1,2 @@
+{"step": 1, "loss": 2.2007715702056885, "samples": 1, "device": "cpu", "oracle_crop": true}
+{"step": 2, "loss": 2.239344835281372, "samples": 1, "device": "cpu", "oracle_crop": true}

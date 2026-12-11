@@ -1,0 +1,68 @@
+"""CSSTrack Actor contract with all-search SST-SAMTrack forward and standard losses."""
+import torch
+import torch.nn.functional as F
+
+from .base_actor import BaseActor
+from lib.utils.box_ops import box_cxcywh_to_xyxy, box_xywh_to_xyxy
+from lib.utils.heapmap_utils import generate_heatmap
+
+
+class SSTSAMTrackActor(BaseActor):
+    def __init__(self, net, objective, loss_weight, settings, cfg):
+        super().__init__(net, objective)
+        self.loss_weight = loss_weight
+        self.settings = settings
+        self.cfg = cfg
+
+    def __call__(self, data):
+        predictions = self.forward_pass(data)
+        return self.compute_losses(predictions, data)
+
+    def forward_pass(self, data):
+        if self.settings.num_template != 1:
+            raise ValueError("SST-SAMTrack currently requires one template")
+        template = data["template_images"][0]
+        searches = data["search_images"].permute(1, 0, 2, 3, 4)
+        batch, slots, channels = searches.shape[:3]
+        if template.shape[1] != channels:
+            raise ValueError("template/search native band count differs")
+        if slots != self.settings.num_search:
+            raise ValueError("search slot count changed in the dataloader")
+        c_max = self.net.module.config.c_max if hasattr(self.net, "module") else self.net.config.c_max
+        if channels > c_max:
+            raise ValueError("native channel count exceeds c_max")
+        if channels < c_max:
+            template = F.pad(template, (0, 0, 0, 0, 0, c_max - channels))
+            searches = F.pad(searches, (0, 0, 0, 0, 0, c_max - channels))
+        band_mask = torch.arange(c_max, device=template.device)[None] < channels
+        band_mask = band_mask.expand(batch, -1)
+        domain = torch.zeros(batch, device=template.device, dtype=torch.long)
+        z_xywh = data["template_anno"][0]
+        z_xyxy = box_xywh_to_xyxy(z_xywh)
+        ids = data.get("search_frame_ids")
+        if ids is not None:
+            ids = ids.permute(1, 0).long()
+        output = self.net(template, searches, z_xyxy, band_mask, domain, frame_ids=ids)
+        pred_boxes = torch.cat([part["pred_boxes"].reshape(batch, -1, 4) for part in output], 0)
+        return {"pred_boxes": pred_boxes,
+                "score_map": torch.cat([part["score_map"] for part in output], 0)}
+
+    def compute_losses(self, pred_dict, gt_dict, return_status=True):
+        gt_bbox = gt_dict["search_anno"].reshape(-1, 4)
+        heat = generate_heatmap(gt_bbox.unsqueeze(0), self.cfg.DATA.SEARCH.SIZE,
+                                self.cfg.MODEL.BACKBONE.STRIDE)[-1].unsqueeze(1)
+        pred_boxes = pred_dict["pred_boxes"]
+        if not torch.isfinite(pred_boxes).all():
+            raise ValueError("nonfinite predicted boxes")
+        num_queries = pred_boxes.size(1)
+        pred_xyxy = box_cxcywh_to_xyxy(pred_boxes).reshape(-1, 4)
+        gt_xyxy = box_xywh_to_xyxy(gt_bbox)[:, None].repeat(1, num_queries, 1).reshape(-1, 4).clamp(0, 1)
+        giou, iou = self.objective["giou"](pred_xyxy, gt_xyxy)
+        l1 = self.objective["l1"](pred_xyxy, gt_xyxy)
+        location = self.objective["focal"](pred_dict["score_map"], heat)
+        loss = self.loss_weight["giou"] * giou + self.loss_weight["l1"] * l1 + self.loss_weight["focal"] * location
+        if not return_status:
+            return loss
+        return loss, {"Loss/total": loss.item(), "Loss/giou": giou.item(),
+                      "Loss/l1": l1.item(), "Loss/location": location.item(),
+                      "IoU": iou.detach().mean().item()}

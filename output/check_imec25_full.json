@@ -1,0 +1,15 @@
+{
+  "sequences": 49,
+  "total_frames": 11682,
+  "checked_frames": 11682,
+  "bands": 25,
+  "full": true,
+  "errors": [
+    "frame/GT mismatch: /data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/IMEC25Dataset/train/car10, frames=247, boxes=242",
+    "frame/GT mismatch: /data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/IMEC25Dataset/train/car11, frames=455, boxes=425",
+    "frame/GT mismatch: /data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/IMEC25Dataset/train/electriccar3, frames=479, boxes=277",
+    "frame/GT mismatch: /data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/IMEC25Dataset/train/electriccar4, frames=511, boxes=276",
+    "frame/GT mismatch: /data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/IMEC25Dataset/train/electriccar5, frames=375, boxes=373",
+    "frame/GT mismatch: /data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/IMEC25Dataset/train/electriccar6, frames=311, boxes=310"
+  ]
+}

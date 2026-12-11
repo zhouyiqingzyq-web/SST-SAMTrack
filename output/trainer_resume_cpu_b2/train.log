@@ -1,0 +1,1 @@
+[train: 1, 1 / 1] FPS: 0.3 (0.3)  ,  DataTime: 0.443 (0.000)  ,  ForwardTime: 6.869  ,  TotalTime: 7.312  ,  Loss/total: 17.15445  ,  Loss/giou: 1.21925  ,  Loss/l1: 0.26727  ,  Loss/location: 13.37959  ,  IoU: 0.10964

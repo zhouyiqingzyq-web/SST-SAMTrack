@@ -1,0 +1,44 @@
+"""CSSTrack YAML schema with only SST-SAMTrack model and native-data additions."""
+from copy import deepcopy
+
+from lib.config.csstrack.config import cfg as baseline_cfg, _update_config
+
+cfg = deepcopy(baseline_cfg)
+cfg.DATA.NATIVE_SCALE = 1023.0
+cfg.DATA.ANNOTATION_SCALE = 1.0
+cfg.MODEL.SST = dict(
+    VARIANT="tiny", C_MAX=25, SPECTRAL_DIM=128, FROZEN_BACKBONE=True,
+    TARGET_CONDITION=True, NATIVE_SPECTRAL=True, BSSI=True,
+    S_TO_V=True, V_TO_S=True, BSSI_STAGES=[3, 4], TEMPORAL=True,
+    SPECTRAL_BIAS=True, HISTORY=4, TRAIN_MODE="joint_bidirectional",
+    CONTEXT_DROP=0.1, TIME_BIAS=False,
+)
+
+
+def update_config_from_file(filename, base_cfg=None):
+    import yaml
+    from easydict import EasyDict
+    with open(filename) as file:
+        experiment = EasyDict(yaml.safe_load(file))
+    _update_config(cfg if base_cfg is None else base_cfg, experiment)
+
+
+def model_config_from_cfg(config):
+    import os
+    from sst_samtrack.model import ModelConfig
+    model = config.MODEL.SST
+    root = os.environ.get("SAM2_ROOT")
+    checkpoint = os.environ.get("SAM2_CHECKPOINT")
+    if not root or not checkpoint:
+        raise ValueError("SAM2_ROOT and SAM2_CHECKPOINT are required for training")
+    return ModelConfig(
+        sam2_root=root, checkpoint=checkpoint, variant=model.VARIANT,
+        c_max=model.C_MAX, spectral_dim=model.SPECTRAL_DIM,
+        frozen_backbone=model.FROZEN_BACKBONE,
+        target_condition=model.TARGET_CONDITION, native_spectral=model.NATIVE_SPECTRAL,
+        bssi=model.BSSI, s_to_v=model.S_TO_V, v_to_s=model.V_TO_S,
+        bssi_stages=tuple(model.BSSI_STAGES), temporal=model.TEMPORAL,
+        spectral_bias=model.SPECTRAL_BIAS, history=model.HISTORY,
+        train_mode=model.TRAIN_MODE, context_drop=model.CONTEXT_DROP,
+        time_bias=model.TIME_BIAS,
+    )
