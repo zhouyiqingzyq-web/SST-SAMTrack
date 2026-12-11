@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+output/imec25_subset/
+pretrained_models/
+*.pt
+*.pth
+*.pth.tar
+output/**/events.out.tfevents.*
+output/**/*.pkl
