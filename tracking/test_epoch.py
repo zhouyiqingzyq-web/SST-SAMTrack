@@ -1,76 +1,67 @@
+"""Inherited evaluation runner entry with explicit SST checkpoint and device."""
+import argparse
 import os
 import sys
-import argparse
+from pathlib import Path
+
+project_root = str(Path(__file__).resolve().parents[1])
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
 import torch
-
-torch.set_num_threads(1)
-
 from lib.test.evaluation import get_dataset
 from lib.test.evaluation.running import run_dataset
 from lib.test.evaluation.tracker import Tracker
 
-prj_path = os.path.join(os.path.dirname(__file__), '..')
-if prj_path not in sys.path:
-    sys.path.append(prj_path)
+torch.set_num_threads(1)
 
 
-def run_tracker(tracker_name, tracker_param, save_name, run_id=None, dataset_name='otb', sequence=None, debug=0,
-                threads=0, num_gpus=8, checkpoint_path=''):
-    """Run tracker on sequence or dataset.
-    args:
-        tracker_name: Name of tracking method.
-        tracker_param: Name of parameter file.
-        run_id: The run id.
-        dataset_name: Name of dataset (otb, nfs, uav, tpl, vot, tn, gott, gotv, lasot).
-        sequence: Sequence number or name.
-        debug: Debug level.
-        threads: Number of threads.
-    """
+def run_tracker(tracker_name, tracker_param, save_name, run_id=None, dataset_name='otb',
+                sequence=None, debug=0, threads=0, num_gpus=8, checkpoint_path='',
+                device='auto'):
+    if tracker_name == 'sst_samtrack':
+        if device != 'auto':
+            requested = torch.device(device)
+            if requested.type == 'cuda':
+                if not torch.cuda.is_available():
+                    raise RuntimeError('CUDA evaluation requested but no usable GPU is visible')
+                index = requested.index if requested.index is not None else 0
+                if index >= torch.cuda.device_count():
+                    raise ValueError('requested CUDA device index is unavailable')
+            os.environ['SST_TRACK_DEVICE'] = device
+        elif 'SST_TRACK_DEVICE' not in os.environ:
+            os.environ['SST_TRACK_DEVICE'] = 'auto'
     dataset = get_dataset(dataset_name)
     if sequence is not None:
         dataset = [dataset[sequence]]
     trackers = [Tracker(tracker_name, tracker_param, dataset_name, save_name, run_id)]
+    run_dataset(dataset, trackers, debug, threads, num_gpus=num_gpus,
+                checkpoint_path=checkpoint_path)
 
-    run_dataset(dataset, trackers, debug, threads, num_gpus=num_gpus, checkpoint_path=checkpoint_path)
 
-def main(num, dataset, cfg, savename):
-    parser = argparse.ArgumentParser(description='Run tracker on sequence or dataset.')
-    parser.add_argument('--tracker_name', type=str, default='csstrack', help='Name of tracking method.')
-    parser.add_argument('--tracker_param', type=str, default=cfg, help='Name of config file.')
-    parser.add_argument('--save_name', type=str, default='csstrack_hivitb_v1-'+str(num), help='Name of save file.')
-    parser.add_argument('--runid', type=int, default=None, help='The run id.')
-    parser.add_argument('--dataset_name', type=str, default=dataset, help='Name of dataset (otb, nfs, uav, tpl, vot, tn, gott, gotv, lasot).')
-    parser.add_argument('--sequence', type=str, default=None, help='Sequence number or name.')
-    parser.add_argument('--debug', type=int, default=0, help='Debug level.')
-    parser.add_argument('--threads', type=int, default=4, help='Number of threads.')
-    parser.add_argument('--num_gpus', type=int, default=2)
-    parser.add_argument('--checkpoint_path', type=str, default=None, help='Checkpoint path.')
+def main():
+    parser = argparse.ArgumentParser(description='Run the inherited tracker evaluation.')
+    parser.add_argument('--tracker_name', default='csstrack')
+    parser.add_argument('--tracker_param', default='CSSTrack-ep30-s256')
+    parser.add_argument('--save_name', default='hivitb_224_ep30')
+    parser.add_argument('--runid', type=int, default=None)
+    parser.add_argument('--dataset_name', default='hot2020')
+    parser.add_argument('--sequence', default=None)
+    parser.add_argument('--debug', type=int, default=0)
+    parser.add_argument('--threads', type=int, default=0)
+    parser.add_argument('--num_gpus', type=int, default=1)
+    parser.add_argument('--checkpoint_path', default='')
+    parser.add_argument('--device', default='auto',
+                        help='auto, cpu, cuda, or cuda:N; formal SST GPU tests use cuda')
     args = parser.parse_args()
-    set_state(num, args.tracker_param)
-    try:
-        seq_name = int(args.sequence)
-    except:
-        seq_name = args.sequence
-    run_tracker(args.tracker_name, args.tracker_param, args.save_name, args.runid, args.dataset_name, seq_name,
-                args.debug,
-                args.threads, num_gpus=args.num_gpus, checkpoint_path=args.checkpoint_path)
+    sequence = args.sequence
+    if sequence is not None and sequence.isdecimal():
+        sequence = int(sequence)
+    run_tracker(args.tracker_name, args.tracker_param, args.save_name, args.runid,
+                args.dataset_name, sequence, args.debug, args.threads,
+                num_gpus=args.num_gpus, checkpoint_path=args.checkpoint_path,
+                device=args.device)
 
-
-
-import yaml
-def set_state(state, tracker_param):
-    path = './experiments/csstrack/'+tracker_param+'.yaml'
-    with open(path,'r') as f:
-        doc = yaml.safe_load(f)
-
-    with open(path, 'w') as f:
-        yaml.dump(doc, f)
 
 if __name__ == '__main__':
-    cfg = 'CSSTrack-ep30-s256'
-    datasets = ['hot2020']
-    epoch = 30 # test the 30th epoch
-    savename = 'hivitb_224_ep'+str(epoch)
-    for dataset in datasets:
-        main(epoch,dataset,cfg, savename) #test the 30th epoch
-
+    main()

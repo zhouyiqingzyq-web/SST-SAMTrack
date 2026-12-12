@@ -29,24 +29,34 @@ def update_settings(settings, cfg):
     settings.scheduler_type = cfg.TRAIN.SCHEDULER.TYPE
 
 
-def names2datasets(name_list: list, settings, image_loader):
+def names2datasets(name_list: list, settings, image_loader, split='train'):
     assert isinstance(name_list, list)
     datasets = []
     if settings.script_name == 'sst_samtrack':
+        import os
+        suffix = 'VAL' if split == 'val' else 'TRAIN'
         if name_list == ['HOT2020']:
-            return [HSI3DNative('', split='train', image_loader=image_loader, scale=settings.native_scale)]
-        if name_list == ['IMEC25']:
-            import os
-            root = os.environ.get('SST_IMEC25_TRAIN')
+            root = os.environ.get('SST_HOT2020_' + suffix)
+            if split == 'val' and not root:
+                root = os.environ.get('SST_HOT2020_TRAIN')
             if not root:
-                raise ValueError('SST_IMEC25_TRAIN must point to a vetted 25-band split')
+                raise ValueError('SST_HOT2020_' + suffix + ' must point to an IMEC16 split')
+            return [HSI3DNative(root, split=split, image_loader=image_loader,
+                                scale=settings.native_scale)]
+        if name_list == ['IMEC25']:
+            root = os.environ.get('SST_IMEC25_' + suffix)
+            if split == 'val' and not root:
+                root = os.environ.get('SST_IMEC25_TRAIN')
+            if not root:
+                raise ValueError('SST_IMEC25_' + suffix + ' must point to a vetted 25-band split')
             return [HSISequenceNative(root, bands=25, mosaic_cell=5, scale=settings.native_scale,
                                       annotation_scale=settings.annotation_scale)]
         if name_list == ['HSI15']:
-            import os
-            root = os.environ.get('SST_HSI15_TRAIN')
+            root = os.environ.get('SST_HSI15_' + suffix)
+            if split == 'val' and not root:
+                root = os.environ.get('SST_HSI15_TRAIN')
             if not root:
-                raise ValueError('SST_HSI15_TRAIN must point to a 15-band .npy split')
+                raise ValueError('SST_HSI15_' + suffix + ' must point to a 15-band .npy split')
             return [HSISequenceNative(root, bands=15, mosaic_cell=None, scale=settings.native_scale,
                                       annotation_scale=settings.annotation_scale)]
         raise ValueError('native dataset list must be HOT2020, IMEC25 or HSI15')
@@ -103,7 +113,7 @@ def build_dataloaders(cfg, settings):
     sampler_mode = getattr(cfg.DATA, "SAMPLER_MODE", "causal")
     train_cls = getattr(cfg.TRAIN, "TRAIN_CLS", False)
     print("sampler_mode", sampler_mode)
-    dataset_train = sampler.TrackingSampler(datasets=names2datasets(cfg.DATA.TRAIN.DATASETS_NAME, settings, opencv_loader),
+    dataset_train = sampler.TrackingSampler(datasets=names2datasets(cfg.DATA.TRAIN.DATASETS_NAME, settings, opencv_loader, split='train'),
                                             p_datasets=cfg.DATA.TRAIN.DATASETS_RATIO,
                                             samples_per_epoch=cfg.DATA.TRAIN.SAMPLE_PER_EPOCH,
                                             max_gap=cfg.DATA.MAX_SAMPLE_INTERVAL, num_search_frames=settings.num_search,
@@ -134,7 +144,29 @@ def build_dataloaders(cfg, settings):
                              num_workers=cfg.TRAIN.NUM_WORKER, drop_last=True, stack_dim=1, sampler=train_sampler)
 
     # Validation samplers and loaders
-    dataset_val = sampler.TrackingSampler(datasets=names2datasets(cfg.DATA.VAL.DATASETS_NAME, settings, opencv_loader),
+    if settings.script_name == 'sst_samtrack':
+        import os
+        from pathlib import Path
+        val_env = {'HOT2020': 'SST_HOT2020_VAL', 'IMEC25': 'SST_IMEC25_VAL',
+                   'HSI15': 'SST_HSI15_VAL'}[cfg.DATA.VAL.DATASETS_NAME[0]]
+        train_env = {'HOT2020': 'SST_HOT2020_TRAIN', 'IMEC25': 'SST_IMEC25_TRAIN',
+                     'HSI15': 'SST_HSI15_TRAIN'}[cfg.DATA.TRAIN.DATASETS_NAME[0]]
+        val_root = os.environ.get(val_env)
+        train_root = os.environ.get(train_env)
+        if val_root and train_root and Path(val_root).resolve() == Path(train_root).resolve():
+            raise ValueError('validation split must differ from training split')
+        test_env = {'HOT2020': 'SST_HOT2020_TEST', 'IMEC25': 'SST_IMEC25_TEST',
+                    'HSI15': 'SST_HSI15_TEST'}[cfg.DATA.TRAIN.DATASETS_NAME[0]]
+        test_root = os.environ.get(test_env)
+        if test_root:
+            resolved_test = Path(test_root).resolve()
+            if train_root and Path(train_root).resolve() == resolved_test:
+                raise ValueError('training split must differ from final test split')
+            if val_root and Path(val_root).resolve() == resolved_test:
+                raise ValueError('validation split must differ from final test split')
+        settings.has_independent_validation = bool(val_root)
+        settings.validation_root = str(Path(val_root).resolve()) if val_root else None
+    dataset_val = sampler.TrackingSampler(datasets=names2datasets(cfg.DATA.VAL.DATASETS_NAME, settings, opencv_loader, split='val'),
                                           p_datasets=cfg.DATA.VAL.DATASETS_RATIO,
                                           samples_per_epoch=cfg.DATA.VAL.SAMPLE_PER_EPOCH,
                                           max_gap=cfg.DATA.MAX_SAMPLE_INTERVAL, num_search_frames=settings.num_search,
@@ -164,11 +196,13 @@ def get_optimizer_scheduler(net, cfg):
     else:
         if cfg.MODEL.BACKBONE.TYPE.startswith('sam2.1_hiera'):
             pretrained = ('backbone.trunk.', 'backbone.neck.')
+            def is_pretrained(name):
+                return name.removeprefix('module.').startswith(pretrained)
             param_dicts = [
                 {"params": [p for n, p in net.named_parameters()
-                            if not n.startswith(pretrained) and p.requires_grad]},
+                            if not is_pretrained(n) and p.requires_grad]},
                 {"params": [p for n, p in net.named_parameters()
-                            if n.startswith(pretrained) and p.requires_grad],
+                            if is_pretrained(n) and p.requires_grad],
                  "lr": cfg.TRAIN.LR * cfg.TRAIN.BACKBONE_MULTIPLIER},
             ]
         else:
@@ -182,6 +216,11 @@ def get_optimizer_scheduler(net, cfg):
             for n, p in net.named_parameters():
                 if p.requires_grad:
                     print(n)
+
+    trainable_ids = {id(p) for p in net.parameters() if p.requires_grad}
+    grouped_ids = [id(p) for group in param_dicts for p in group["params"]]
+    if len(grouped_ids) != len(set(grouped_ids)) or set(grouped_ids) != trainable_ids:
+        raise RuntimeError("optimizer parameter groups do not cover trainable parameters exactly once")
 
     if cfg.TRAIN.OPTIMIZER == "ADAMW":
         optimizer = torch.optim.AdamW(param_dicts, lr=cfg.TRAIN.LR,

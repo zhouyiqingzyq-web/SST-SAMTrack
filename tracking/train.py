@@ -1,6 +1,8 @@
 import os
 import argparse
 import random
+import subprocess
+import sys
 
 #os.environ['CUDA_VISIBLE_DEVICES'] = '0, 1'
 
@@ -38,27 +40,39 @@ def parse_args():
 
 def main():
     args = parse_args()
+    train_args = [
+        "--script", args.script, "--config", args.config,
+        "--save_dir", args.save_dir, "--use_lmdb", str(args.use_lmdb),
+        "--use_wandb", str(args.use_wandb), "--distill", str(args.distill),
+    ]
+    for flag, value in (
+        ("--script_prv", args.script_prv),
+        ("--config_prv", args.config_prv if args.script_prv else None),
+        ("--script_teacher", args.script_teacher),
+        ("--config_teacher", args.config_teacher),
+    ):
+        if value is not None:
+            train_args.extend((flag, value))
     if args.mode == "single":
-        train_cmd = "python lib/train/run_training.py --script %s --config %s --save_dir %s --use_lmdb %d " \
-                    "--script_prv %s --config_prv %s --distill %d --script_teacher %s --config_teacher %s --use_wandb %d"\
-                    % (args.script, args.config, args.save_dir, args.use_lmdb, args.script_prv, args.config_prv,
-                       args.distill, args.script_teacher, args.config_teacher, args.use_wandb)
+        train_cmd = [sys.executable, "lib/train/run_training.py"] + train_args
     elif args.mode == "multiple":
-        train_cmd = "python -m torch.distributed.launch --nproc_per_node %d --master_port %d lib/train/run_training.py " \
-                    "--script %s --config %s --save_dir %s --use_lmdb %d --script_prv %s --config_prv %s --use_wandb %d " \
-                    "--distill %d --script_teacher %s --config_teacher %s" \
-                    % (args.nproc_per_node, random.randint(10000, 50000), args.script, args.config, args.save_dir, args.use_lmdb, args.script_prv, args.config_prv, args.use_wandb,
-                       args.distill, args.script_teacher, args.config_teacher)
+        train_cmd = [sys.executable, "-m", "torch.distributed.run",
+                     "--nproc_per_node", str(args.nproc_per_node),
+                     "--master_port", str(random.randint(10000, 50000)),
+                     "lib/train/run_training.py"] + train_args
     elif args.mode == "multi_node":
-        train_cmd = "/root/anaconda3/envs/csstrack/bin/python3.8 -m torch.distributed.launch --nproc_per_node %d --master_addr %s --master_port %d --nnodes %d --node_rank %d lib/train/run_training.py " \
-                    "--script %s --config %s --save_dir %s --use_lmdb %d --script_prv %s --config_prv %s --use_wandb %d " \
-                    "--distill %d --script_teacher %s --config_teacher %s" \
-                    % (args.nproc_per_node, args.ip, args.port, args.world_size, args.rank, args.script, args.config, args.save_dir, args.use_lmdb, args.script_prv, args.config_prv, args.use_wandb,
-                       args.distill, args.script_teacher, args.config_teacher)
+        if args.world_size is None or args.rank is None:
+            raise ValueError("--world-size and --rank are required for multi_node")
+        train_cmd = [sys.executable, "-m", "torch.distributed.run",
+                     "--nproc_per_node", str(args.nproc_per_node),
+                     "--master_addr", args.ip, "--master_port", str(args.port),
+                     "--nnodes", str(args.world_size), "--node_rank", str(args.rank),
+                     "lib/train/run_training.py"] + train_args
     else:
         raise ValueError("mode should be 'single' or 'multiple'.")
-    print(train_cmd)
-    os.system(train_cmd)
+    print("Training interpreter:", sys.executable, flush=True)
+    print("Training command:", subprocess.list2cmdline(train_cmd), flush=True)
+    subprocess.run(train_cmd, check=True)
 
 
 if __name__ == "__main__":

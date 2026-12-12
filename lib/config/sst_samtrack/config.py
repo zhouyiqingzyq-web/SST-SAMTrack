@@ -6,12 +6,24 @@ from lib.config.csstrack.config import cfg as baseline_cfg, _update_config
 cfg = deepcopy(baseline_cfg)
 cfg.DATA.NATIVE_SCALE = 1023.0
 cfg.DATA.ANNOTATION_SCALE = 1.0
+cfg.TRAIN.SAVE_EVERY_EPOCH = False
 cfg.MODEL.SST = dict(
     VARIANT="tiny", C_MAX=25, SPECTRAL_DIM=128, FROZEN_BACKBONE=True,
     TARGET_CONDITION=True, NATIVE_SPECTRAL=True, BSSI=True,
     S_TO_V=True, V_TO_S=True, BSSI_STAGES=[3, 4], TEMPORAL=True,
     SPECTRAL_BIAS=True, HISTORY=4, TRAIN_MODE="joint_bidirectional",
     CONTEXT_DROP=0.1, TIME_BIAS=False,
+)
+cfg.MODEL.PRETRAIN = dict(
+    SAM2_ENABLED=True, SAM2_PATH="", SAM2_TEMPORAL=False,
+    AQATRACK_ENABLED=False, AQATRACK_PATH="", AQATRACK_SCOPE="center_tail",
+    VIPT_ENABLED=False, VIPT_PATH="", VIPT_SCOPE="center_tail",
+)
+cfg.MODEL.V03 = dict(
+    ENABLED=False, MODE="V1", C_MAX=25, FROZEN_HIVIT=True,
+    GROUP_COUNT=1, SPECTRAL_DIM=128, PROMPT_BLOCKS=[5, 12],
+    SAM2_ROOT="", SAM_VARIANT="tiny", SAM_CHECKPOINT="",
+    CONTEXT_DROP=0.1, HISTORY=4, HIVIT_INPUT_NORM=False,
 )
 
 
@@ -28,9 +40,12 @@ def model_config_from_cfg(config):
     from sst_samtrack.model import ModelConfig
     model = config.MODEL.SST
     root = os.environ.get("SAM2_ROOT")
-    checkpoint = os.environ.get("SAM2_CHECKPOINT")
-    if not root or not checkpoint:
-        raise ValueError("SAM2_ROOT and SAM2_CHECKPOINT are required for training")
+    pretrain = config.MODEL.PRETRAIN
+    checkpoint = (os.environ.get("SAM2_CHECKPOINT") or pretrain.SAM2_PATH) if pretrain.SAM2_ENABLED else None
+    if not root:
+        raise ValueError("SAM2_ROOT is required to construct the Hiera source module")
+    if pretrain.SAM2_ENABLED and not checkpoint:
+        raise ValueError("SAM2_CHECKPOINT or MODEL.PRETRAIN.SAM2_PATH is required")
     return ModelConfig(
         sam2_root=root, checkpoint=checkpoint, variant=model.VARIANT,
         c_max=model.C_MAX, spectral_dim=model.SPECTRAL_DIM,
@@ -42,3 +57,5 @@ def model_config_from_cfg(config):
         train_mode=model.TRAIN_MODE, context_drop=model.CONTEXT_DROP,
         time_bias=model.TIME_BIAS,
     )
+
+

@@ -1,7 +1,13 @@
-import tikzplotlib
+try:
+    import tikzplotlib
+except ImportError:
+    tikzplotlib = None
 import matplotlib
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 import os
+import shutil
+import warnings
 import torch
 import pickle
 import json
@@ -100,8 +106,12 @@ def get_tracker_display_name(tracker):
 
 
 def plot_draw_save(y, x, scores, trackers, plot_draw_styles, result_plot_path, plot_opts):
-    plt.rcParams['text.usetex']=True
-    plt.rcParams["font.family"] = "Times New Roman"
+    plt.rcParams['text.usetex'] = shutil.which('latex') is not None
+    try:
+        font_manager.findfont('Times New Roman', fallback_to_default=False)
+        plt.rcParams["font.family"] = "Times New Roman"
+    except ValueError:
+        plt.rcParams["font.family"] = "DejaVu Serif"
     # Plot settings
     font_size = plot_opts.get('font_size', 20)
     font_size_axis = plot_opts.get('font_size_axis', 20)
@@ -146,8 +156,9 @@ def plot_draw_save(y, x, scores, trackers, plot_draw_styles, result_plot_path, p
 
     try:
         # add bold to our method
-        for i in range(1,2):
-            legend_text[-i] = r'\textbf{%s}'%(legend_text[-i])
+        if plt.rcParams['text.usetex']:
+            for i in range(1,2):
+                legend_text[-i] = r'\textbf{%s}'%(legend_text[-i])
 
         ax.legend(plotted_lines[::-1], legend_text[::-1], loc=legend_loc, fancybox=False, edgecolor='black',
                   fontsize=font_size_legend, framealpha=1.0)
@@ -162,9 +173,14 @@ def plot_draw_save(y, x, scores, trackers, plot_draw_styles, result_plot_path, p
     ax.grid(True, linestyle='-.')
     fig.tight_layout()
 
-    tikzplotlib.save('{}/{}_plot.tex'.format(result_plot_path, plot_type))
+    if tikzplotlib is not None:
+        try:
+            tikzplotlib.save('{}/{}_plot.tex'.format(result_plot_path, plot_type))
+        except Exception as exc:
+            warnings.warn('TikZ export failed; saving PDF: {}'.format(exc))
     fig.savefig('{}/{}_plot.pdf'.format(result_plot_path, plot_type), dpi=300, format='pdf', transparent=True)
     plt.draw()
+    plt.close(fig)
 
 
 def check_and_load_precomputed_results(trackers, dataset, report_name, force_evaluation=True, **kwargs):

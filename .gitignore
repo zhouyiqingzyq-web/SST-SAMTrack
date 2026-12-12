@@ -2,6 +2,10 @@ __pycache__/
 .pytest_cache/
 *.pyc
 output/imec25_subset/
+output/
+tensorboard/
+data_splits/*/train/
+data_splits/*/val/
 pretrained_models/
 *.pt
 *.pth

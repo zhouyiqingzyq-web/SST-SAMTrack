@@ -127,6 +127,8 @@ def run(settings):
 
     # update settings based on cfg
     update_settings(settings, cfg)
+    if settings.script_name == "sst_samtrack":
+        settings.save_every_epoch = bool(cfg.TRAIN.SAVE_EVERY_EPOCH)
 
     # Record the training log
     log_dir = os.path.join(settings.save_dir, 'logs')
@@ -136,7 +138,7 @@ def run(settings):
     settings.log_file = os.path.join(log_dir, "%s-%s.log" % (settings.script_name, settings.config_name))
 
     # Build dataloaders
-    loader_train, _ = build_dataloaders(cfg, settings)
+    loader_train, loader_val = build_dataloaders(cfg, settings)
 
     if "RepVGG" in cfg.MODEL.BACKBONE.TYPE or "swin" in cfg.MODEL.BACKBONE.TYPE or "LightTrack" in cfg.MODEL.BACKBONE.TYPE:
         cfg.ckpt_dir = settings.save_dir
@@ -147,10 +149,47 @@ def run(settings):
         net.load_state_dict(torch.load('./pretrained_models/AQATrack-ep150-full-256.pth.tar', map_location='cpu')['net'], strict=False)
         net = freeze_model(net)
     elif settings.script_name == "sst_samtrack":
+        from pathlib import Path
         from lib.config.sst_samtrack.config import model_config_from_cfg
         from sst_samtrack.model import SSTSAMTrack
-        net = SSTSAMTrack(model_config_from_cfg(cfg))
-        print("SAM2 image encoder load:", net.backbone.load_report)
+        from sst_samtrack.pretrained import load_from_cfg, model_config_from_resume
+        checkpoint_dir = Path(settings.save_dir) / "checkpoints" / settings.project_path
+        is_v03 = bool(cfg.MODEL.V03.ENABLED)
+        checkpoint_type = "SSTSAMTrackV03" if is_v03 else "SSTSAMTrack"
+        resume_checkpoints = sorted(checkpoint_dir.glob(checkpoint_type + "_ep*.pth.tar"))
+        resume_exists = bool(resume_checkpoints)
+        if is_v03:
+            from sst_samtrack_v03.model import SSTSAMTrackV03
+            from sst_samtrack_v03.config import (model_config_from_cfg as v03_from_cfg,
+                                                  model_config_from_checkpoint)
+            from sst_samtrack_v03.pretrained import load_aqatrack
+            if resume_exists:
+                saved = torch.load(resume_checkpoints[-1], map_location="cpu", weights_only=False)
+                if saved.get("net_type") != "SSTSAMTrackV03":
+                    raise ValueError("v0.3 resume checkpoint type mismatch")
+                model_config = model_config_from_checkpoint(saved)
+            else:
+                model_config = v03_from_cfg(cfg)
+            net = SSTSAMTrackV03(model_config, cfg, initialize_pretrained=not resume_exists)
+            if resume_exists:
+                print("SST-SAMTrack v0.3 resume found; base weights skipped")
+            else:
+                aq_path = os.environ.get("AQATRACK_CHECKPOINT") or cfg.MODEL.PRETRAIN.AQATRACK_PATH
+                if not aq_path:
+                    raise ValueError("v0.3 fresh training requires an audited AQATrack checkpoint")
+                net.pretrain_report = load_aqatrack(net, aq_path,
+                    Path(settings.save_dir) / "v03_aqatrack_mapping.json")
+                print("v0.3 AQATrack transfer:", net.pretrain_report["loaded_keys"], "keys")
+        else:
+            model_config = (model_config_from_resume(resume_checkpoints[-1], cfg)
+                            if resume_exists else model_config_from_cfg(cfg))
+            net = SSTSAMTrack(model_config, initialize_pretrained=not resume_exists)
+            if resume_exists:
+                print("SST-SAMTrack resume found; base pretrained transfer skipped")
+            else:
+                report = load_from_cfg(net, cfg.MODEL.PRETRAIN)
+                print("Pretrained transfer:", {k: v.get("loaded_keys", v.get("matched", 0))
+                                               for k, v in report["sources"].items()})
     else:
         raise ValueError("illegal script name")
 
@@ -185,7 +224,13 @@ def run(settings):
     # Optimizer, parameters, and learning rates
     optimizer, lr_scheduler = get_optimizer_scheduler(net, cfg)
     use_amp = getattr(cfg.TRAIN, "AMP", False)
-    trainer = LTRTrainer(actor, [loader_train], optimizer, settings, lr_scheduler, use_amp=use_amp)
+    loaders = [loader_train]
+    if settings.script_name == 'sst_samtrack' and settings.has_independent_validation:
+        loaders.append(loader_val)
+    trainer = LTRTrainer(actor, loaders, optimizer, settings, lr_scheduler, use_amp=use_amp)
 
     # train process
-    trainer.train(cfg.TRAIN.EPOCH, load_latest=True, fail_safe=True)
+    # SST runs must propagate an actual training error to the checked launcher.
+    # The inherited fail_safe path catches the exception even when no retry remains.
+    trainer.train(cfg.TRAIN.EPOCH, load_latest=True,
+                  fail_safe=(settings.script_name != 'sst_samtrack'))

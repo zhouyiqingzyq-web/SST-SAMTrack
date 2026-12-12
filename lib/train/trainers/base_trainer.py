@@ -141,7 +141,11 @@ class BaseTrainer:
                 'training_config': copy.deepcopy(self.actor.cfg),
                 'seed': getattr(self.settings, 'seed', None),
                 'data_split_digest': getattr(self.settings, 'data_split_digest', None),
-                'sam2_load_report': net.backbone.load_report,
+                'validation_root': getattr(self.settings, 'validation_root', None),
+                'sam2_load_report': (getattr(net.backbone, 'load_report', None)
+                                     if hasattr(net, 'backbone') else
+                                     getattr(getattr(net, 'sam_prior', None), 'load_report', None)),
+                'pretrain_report': getattr(net, 'pretrain_report', None),
             }
 
         directory = '{}/{}'.format(self._checkpoint_dir, self.settings.project_path)
@@ -250,7 +254,12 @@ class BaseTrainer:
             if metadata.get('data_split_digest') is not None and (
                     metadata['data_split_digest'] != getattr(self.settings, 'data_split_digest', None)):
                 raise ValueError('SST-SAMTrack resume data split changed')
-            if metadata.get('sam2_load_report') != net.backbone.load_report:
+            if metadata.get('validation_root') != getattr(self.settings, 'validation_root', None):
+                raise ValueError('SST-SAMTrack resume validation split changed')
+            current_sam_report = (getattr(net.backbone, 'load_report', None)
+                                  if hasattr(net, 'backbone') else
+                                  getattr(getattr(net, 'sam_prior', None), 'load_report', None))
+            if current_sam_report is not None and metadata.get('sam2_load_report') != current_sam_report:
                 raise ValueError('SST-SAMTrack resume SAM2 initialization changed')
 
         # Load all fields
@@ -273,6 +282,11 @@ class BaseTrainer:
 
         # Update the epoch in lr scheduler
         if actor_type == 'SSTSAMTrackActor':
+            if hasattr(net, 'backbone'):
+                net.backbone.load_report = metadata.get('sam2_load_report')
+            elif hasattr(net, 'sam_prior'):
+                net.sam_prior.load_report = metadata.get('sam2_load_report')
+            net.pretrain_report = metadata.get('pretrain_report')
             self.global_step = metadata['global_step']
             if metadata['scheduler'] is not None and self.lr_scheduler is not None:
                 self.lr_scheduler.load_state_dict(metadata['scheduler'])

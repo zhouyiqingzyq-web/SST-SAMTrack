@@ -1,0 +1,230 @@
+"""Watch completed Trainer checkpoints and run the inherited GPU evaluator once each."""
+
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+PROJECT = Path(__file__).resolve().parents[1]
+
+
+def log(message):
+    print("[{}] {}".format(datetime.now().astimezone().isoformat(timespec="seconds"),
+                           message), flush=True)
+
+
+def atomic_json(path, data):
+    temp = path.with_suffix(path.suffix + ".tmp")
+    temp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    temp.replace(path)
+
+
+def completed_checkpoint_digest(checkpoint):
+    sidecar = Path(str(checkpoint) + ".sha256")
+    if not sidecar.is_file():
+        return None
+    expected = sidecar.read_text().strip()
+    if not re.fullmatch(r"[0-9a-f]{64}", expected):
+        return None
+    digest = hashlib.sha256()
+    with checkpoint.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(8 * 1024 * 1024), b""):
+            digest.update(chunk)
+    if digest.hexdigest() != expected:
+        return None
+    return expected
+
+
+def gpu_free_mib(gpu_index):
+    command = ["nvidia-smi", "--id={}".format(gpu_index),
+               "--query-gpu=memory.free", "--format=csv,noheader,nounits"]
+    result = subprocess.run(command, capture_output=True, text=True, check=True)
+    return int(result.stdout.strip().splitlines()[0])
+
+
+def run_command(command, environment, output, timeout_seconds):
+    with output.open("w") as stream:
+        stream.write("Command: {}\n".format(" ".join(command)))
+        stream.flush()
+        completed = subprocess.run(command, cwd=PROJECT, env=environment,
+                                   stdout=stream, stderr=subprocess.STDOUT,
+                                   timeout=timeout_seconds, check=False)
+    return completed.returncode
+
+
+def evaluate(args, checkpoint, epoch, digest, monitor_dir):
+    save_name = "{}_ep{:04d}".format(args.save_prefix, epoch)
+    epoch_dir = monitor_dir / "epoch_{:04d}".format(epoch)
+    epoch_dir.mkdir(exist_ok=True)
+    metrics_path = epoch_dir / "metrics.json"
+    status_path = epoch_dir / "status.json"
+    environment = os.environ.copy()
+    environment.update({
+        "CUDA_VISIBLE_DEVICES": str(args.gpu),
+        "SAM2_ROOT": str(args.sam2_root),
+        "SST_HOT2020_TEST": str(args.test_root),
+        "SST_SAVE_DIR": str(args.run_dir),
+        "MPLBACKEND": "Agg",
+        "MPLCONFIGDIR": str(monitor_dir / "matplotlib_cache"),
+    })
+    started = datetime.now(timezone.utc).isoformat()
+    status = {
+        "status": "RUNNING", "epoch": epoch, "checkpoint": str(checkpoint),
+        "checkpoint_sha256": digest, "physical_gpu": args.gpu,
+        "started_at_utc": started, "test_root": str(args.test_root),
+        "test_log": str(epoch_dir / "test.log"),
+        "metrics_log": str(epoch_dir / "metrics.log"),
+        "metrics_json": str(metrics_path),
+    }
+    atomic_json(status_path, status)
+
+    test_command = [str(args.python), "tracking/test_epoch.py",
+                    "--tracker_name", "sst_samtrack", "--tracker_param", args.tracker_param,
+                    "--save_name", save_name, "--dataset_name", "sst_hot2020",
+                    "--num_gpus", "1", "--threads", "0",
+                    "--checkpoint_path", str(checkpoint), "--device", "cuda"]
+    metrics_command = [str(args.python), "-m", "tools.summarize_epoch_metrics",
+                       "--run-dir", str(args.run_dir), "--save-name", save_name,
+                       "--tracker-param", args.tracker_param,
+                       "--epoch", str(epoch), "--checkpoint", str(checkpoint),
+                       "--checkpoint-sha256", digest,
+                       "--test-root", str(args.test_root),
+                       "--output", str(metrics_path)]
+    log("epoch {}: checkpoint verified; evaluating {} on physical GPU {}".format(
+        epoch, args.test_root, args.gpu))
+    try:
+        test_code = run_command(test_command, environment, epoch_dir / "test.log",
+                                args.timeout_seconds)
+        if test_code:
+            raise RuntimeError("original test runner exited {}".format(test_code))
+        metric_code = run_command(metrics_command, environment, epoch_dir / "metrics.log",
+                                  args.timeout_seconds)
+        if metric_code:
+            raise RuntimeError("original metric extraction exited {}".format(metric_code))
+        if not metrics_path.is_file():
+            raise RuntimeError("metric extraction did not create metrics.json")
+        metrics = json.loads(metrics_path.read_text())
+        status["status"] = "PASS"
+        status["auc_percent"] = metrics["auc_percent"]
+        status["dp20_percent"] = metrics["dp20_percent"]
+        status["sequence_count"] = metrics["sequence_count"]
+        log("epoch {} PASS: AUC {:.2f}%, DP@20 {:.2f}% over {} sequences".format(
+            epoch, metrics["auc_percent"], metrics["dp20_percent"],
+            metrics["sequence_count"]))
+    except Exception as exc:
+        status["status"] = "FAIL"
+        status["error"] = str(exc)
+        log("epoch {} FAIL: {}".format(epoch, exc))
+    finally:
+        status["finished_at_utc"] = datetime.now(timezone.utc).isoformat()
+        atomic_json(status_path, status)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run-dir", type=Path, required=True)
+    parser.add_argument("--config", default="base_plus_gpu_imec16_b4_s20k")
+    parser.add_argument("--tracker-param", default="base_plus")
+    parser.add_argument("--checkpoint-type", choices=("SSTSAMTrack", "SSTSAMTrackV03"),
+                        default="SSTSAMTrack")
+    parser.add_argument("--save-prefix", default="imec16_s20k")
+    parser.add_argument("--test-root", type=Path, required=True)
+    parser.add_argument("--sam2-root", type=Path, required=True)
+    parser.add_argument("--python", type=Path, required=True)
+    parser.add_argument("--gpu", type=int, default=1)
+    parser.add_argument("--min-free-mib", type=int, default=8192)
+    parser.add_argument("--poll-seconds", type=int, default=15)
+    parser.add_argument("--timeout-seconds", type=int, default=21600)
+    parser.add_argument("--max-epoch", type=int, default=30)
+    parser.add_argument("--once", action="store_true")
+    args = parser.parse_args()
+    args.run_dir = args.run_dir.resolve()
+    args.test_root = args.test_root.resolve()
+    args.sam2_root = args.sam2_root.resolve()
+    args.python = args.python.resolve()
+    checkpoint_name = re.compile(r"^" + re.escape(args.checkpoint_type) + r"_ep(\d{4})\.pth\.tar$")
+    if args.gpu == 2:
+        parser.error("physical GPU 2 is reserved for training")
+    for path in (args.run_dir, args.test_root, args.sam2_root, args.python):
+        if not path.exists():
+            parser.error("missing required path: {}".format(path))
+    if args.poll_seconds < 1 or args.max_epoch < 1:
+        parser.error("poll-seconds and max-epoch must be positive")
+
+    checkpoint_dir = (args.run_dir / "checkpoints" / "train" /
+                      "sst_samtrack" / args.config)
+    monitor_dir = args.run_dir / "epoch_eval_monitor"
+    monitor_dir.mkdir(parents=True, exist_ok=True)
+    lock_file = (monitor_dir / "monitor.lock").open("w")
+    try:
+        fcntl.flock(lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        parser.error("an epoch evaluation monitor is already running")
+    lock_file.write(str(os.getpid()) + "\n")
+    lock_file.flush()
+    log("watching {} (max epoch {}); test on physical GPU {}".format(
+        checkpoint_dir, args.max_epoch, args.gpu))
+    last_memory_log = 0.0
+    training_finished_seen = None
+    while True:
+        pending = []
+        unready = []
+        for checkpoint in sorted(checkpoint_dir.glob(args.checkpoint_type + "_ep*.pth.tar")):
+            match = checkpoint_name.fullmatch(checkpoint.name)
+            if match is None:
+                continue
+            epoch = int(match.group(1))
+            if epoch > args.max_epoch:
+                continue
+            status_file = monitor_dir / "epoch_{:04d}".format(epoch) / "status.json"
+            if status_file.exists():
+                try:
+                    if json.loads(status_file.read_text()).get("status") in ("PASS", "FAIL"):
+                        continue
+                except (OSError, ValueError):
+                    pass
+            digest = completed_checkpoint_digest(checkpoint)
+            if digest is not None:
+                pending.append((checkpoint.resolve(), epoch, digest))
+            else:
+                unready.append(checkpoint)
+        if pending:
+            try:
+                free_mib = gpu_free_mib(args.gpu)
+            except (OSError, subprocess.CalledProcessError, ValueError) as exc:
+                log("GPU memory query failed; will retry: {}".format(exc))
+                free_mib = 0
+            if free_mib >= args.min_free_mib:
+                checkpoint, epoch, digest = pending[0]
+                evaluate(args, checkpoint, epoch, digest, monitor_dir)
+                continue
+            if time.monotonic() - last_memory_log > 300:
+                log("evaluation waits: GPU {} has {} MiB free, requires {} MiB".format(
+                    args.gpu, free_mib, args.min_free_mib))
+                last_memory_log = time.monotonic()
+        if args.once:
+            log("one scan finished")
+            return
+        if (args.run_dir / "exit_status.txt").exists():
+            if training_finished_seen is None:
+                training_finished_seen = time.monotonic()
+            if not pending and not unready:
+                log("training process ended; no ready checkpoints remain")
+                return
+            if unready and time.monotonic() - training_finished_seen > 300:
+                log("training ended but checkpoint sidecars remain absent or invalid: {}".format(
+                    ", ".join(str(p) for p in unready)))
+                return
+        time.sleep(args.poll_seconds)
+
+
+if __name__ == "__main__":
+    main()

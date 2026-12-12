@@ -39,7 +39,7 @@ class HSI3D(BaseVideoDataset):
         super().__init__('HSI3D', root, image_loader)
 
         # self.sequence_list = self._build_sequence_list(vid_ids, split)
-        rootDir = env_settings().hot2020_dir
+        rootDir = root if root else env_settings().hot2020_dir
         print ('rootDir = ', rootDir)
         # raise Exception
         self.HOTDataRootDir = rootDir

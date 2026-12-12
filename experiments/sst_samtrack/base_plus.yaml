@@ -32,6 +32,16 @@ DATA:
     DATASETS_RATIO:
     - 1
 MODEL:
+  PRETRAIN:
+    SAM2_ENABLED: true
+    SAM2_PATH: ""
+    SAM2_TEMPORAL: false
+    AQATRACK_ENABLED: false
+    AQATRACK_PATH: ""
+    AQATRACK_SCOPE: center_tail
+    VIPT_ENABLED: false
+    VIPT_PATH: ""
+    VIPT_SCOPE: center_tail
   BACKBONE:
     STRIDE: 16
     TYPE: sam2.1_hiera_base_plus

@@ -1,0 +1,22 @@
+# v0.3 implemented architecture
+
+`sst_samtrack_v03` is separate from the v0.2 model. Modes V1–V6 use the same inherited CSSTrack data, Actor, Trainer, CenterPredictor, online crop/decode and evaluation runner. The exact modes are in `experiments/sst_samtrack/v03_*.yaml`.
+
+| Mode | Implemented path |
+| --- | --- |
+| V1 | One fixed three-band group → AQATrack tracking HiViT joint Z/X blocks → complete 512-channel AQATrack CenterPredictor. |
+| V2 | Target-conditioned group weights shared by template and all searches; shared HiViT per group; learned visual group weighting. No native spectral residual reaches prediction. |
+| V3 | V2 plus native full-band Conv3d windows, DaSSP-style spectral prompts before HiViT main blocks 5 and 12, reverse visual-to-spectral updates and learned complementary fusion. |
+| V4 | V3 plus a single SAM2.1 Hiera/FPN encoding per image and tracking-query spatial prior injection before main block 12. |
+| V5 | V3 plus template-query token extraction and parallel cross-search SCTM; online history contains only previously processed frames. |
+| V6 | V4 and V5 combined. |
+
+The 20 pretrained HiViT main blocks remain intact. At blocks 5 and 12, each group pair's joint visual tokens generate Q/K and the aligned native spectral tokens generate V. A reverse attention update writes the next spectral state. The updated visual tokens enter the following pretrained blocks; the updated spectral tokens feed the next prompt and final group fusion. The SAM prior uses template FPN tokens and each search FPN tokens once per image, concatenated in the same `direct` Z/X layout. Tracking tokens query those prior tokens; SAM does not predict boxes.
+
+TCSA derives a target/background descriptor from the initial template and first-frame box. Its masked group weights are fixed for that sequence and reused for every search. Learnable smooth group centers are initialized at distinct positions relative to each sample's valid-band count, then shifted by the target descriptor. This addresses the measured near-uniform, near-identical groups in the earlier Pilot without adding a hard band threshold or extra loss. An independent `Conv3d(1,128,(3,16,16),stride=(1,16,16))` path preserves ordered native bands; only all-valid 3-band windows participate in the learned spectral aggregation. A separate learned SAM projection produces one three-channel input per image. Invalid padded bands are zeroed before every projection and masked in logits. V2 omits the unused native and SAM subbranches; V3/V5 omit only the unused SAM projection; V4/V6 use both. New configurations record `projection_version=smooth_centers`; old checkpoints without this field are reconstructed from their saved TCSA parameter keys and use the original `uniform` projection when center parameters are absent. The training resume and online tracker use this same reconstruction rule.
+
+For V5/V6, the fixed target anchor comes from an independent template HiViT stem and native spectral tokens before any Z/X joint block. The same anchor queries each search's pre-temporal dense features to produce visual and spectral target tokens without a preliminary predicted box or search GT. Training's inherited four Search slots attend to the anchor and other slots within each sample. Online inference attends only to the anchor and the finite FIFO of previously processed searches; token insertion occurs after final localization. `sst_samtrack.online.OnlineTracker` supplies the inherited predicted-box crop, Hann decoding and coordinate mapping.
+
+All modes share one final Center Head. A V1 no-hook parity check against the original tracking HiViT gave exact FP32 equality. V2–V6 are newly initialized internal adaptations; their effectiveness requires their own training and independent validation.
+
+The inherited CSSTrack three-channel input normalization can now be enabled with checkpointed `MODEL.V03.HIVIT_INPUT_NORM`. It applies ImageNet mean/std to each learned pseudo-color group immediately before HiViT, while the native spectral and SAM inputs keep their separately audited radiometric paths. The original V1 run and its checkpoints have this flag off and remain strictly loadable. An isolated V1 normalized control uses the flag on; its relative tracking value is determined only on the five-sequence internal validation split. The wrapper's no-hook parity test concerns HiViT after preprocessing and is unchanged.

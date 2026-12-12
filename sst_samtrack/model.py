@@ -64,11 +64,12 @@ class TemplateSearch(nn.Module):
 
 
 class SSTSAMTrack(nn.Module):
-    def __init__(self, config: ModelConfig):
+    def __init__(self, config: ModelConfig, initialize_pretrained: bool = True):
         super().__init__()
         self.config = config
         self.spectral = TCSA(config.c_max, config.spectral_dim, condition=config.target_condition, native=config.native_spectral)
-        self.backbone = SAM2StageEncoder(config.sam2_root, config.variant, config.checkpoint,
+        self.backbone = SAM2StageEncoder(config.sam2_root, config.variant,
+                                         config.checkpoint if initialize_pretrained else None,
                                          config.frozen_backbone, config.bssi, config.s_to_v, config.v_to_s,
                                          config.bssi_stages, config.spectral_dim)
         self.match = TemplateSearch()

@@ -2,8 +2,7 @@
 import torch
 
 from lib.test.tracker.basetracker import BaseTracker
-from lib.config.sst_samtrack.config import model_config_from_cfg
-from sst_samtrack.model import SSTSAMTrack
+from sst_samtrack.model import ModelConfig, SSTSAMTrack
 from sst_samtrack.online import OnlineTracker
 
 
@@ -12,9 +11,15 @@ class SSTSAMTrackTracker(BaseTracker):
         super().__init__(params)
         if not params.checkpoint:
             raise ValueError("SST-SAMTrack requires --checkpoint_path")
-        device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-        model = SSTSAMTrack(model_config_from_cfg(params.cfg))
+        requested_device = getattr(params, "device", "auto")
+        if requested_device == "auto":
+            device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        else:
+            device = torch.device(requested_device)
+            if device.type == "cuda" and not torch.cuda.is_available():
+                raise RuntimeError("CUDA evaluation requested but no usable GPU is visible")
         import hashlib
+        import os
         from pathlib import Path
         checkpoint_path = Path(params.checkpoint)
         sidecar = Path(str(checkpoint_path) + ".sha256")
@@ -28,15 +33,32 @@ class SSTSAMTrackTracker(BaseTracker):
         if digest != sidecar.read_text().strip():
             raise ValueError("SST-SAMTrack checkpoint hash mismatch")
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
-        if checkpoint.get("net_type") != "SSTSAMTrack":
-            raise ValueError("checkpoint is not a full SST-SAMTrack trainer checkpoint")
-        import dataclasses
+        is_v03 = bool(params.cfg.MODEL.V03.ENABLED)
+        required_type = "SSTSAMTrackV03" if is_v03 else "SSTSAMTrack"
+        if checkpoint.get("net_type") != required_type:
+            raise ValueError("checkpoint architecture differs from selected SST-SAMTrack configuration")
         metadata = checkpoint.get("sst_samtrack") or {}
-        if metadata.get("model_config") != dataclasses.asdict(model.config):
-            raise ValueError("tracker model configuration differs from checkpoint")
-        if metadata.get("sam2_load_report") != model.backbone.load_report:
-            raise ValueError("tracker SAM2 initialization differs from checkpoint")
+        if "model_config" not in metadata:
+            raise ValueError("checkpoint lacks full SST-SAMTrack model configuration")
+        if is_v03:
+            from sst_samtrack_v03.model import SSTSAMTrackV03
+            from sst_samtrack_v03.config import model_config_from_checkpoint
+            model_config = model_config_from_checkpoint(checkpoint)
+            if model_config.mode != params.cfg.MODEL.V03.MODE:
+                raise ValueError("v0.3 mode differs from checkpoint")
+            model_config.sam2_root = os.environ.get("SAM2_ROOT", model_config.sam2_root)
+            model = SSTSAMTrackV03(model_config, params.cfg, initialize_pretrained=False)
+        else:
+            model_config = ModelConfig(**metadata["model_config"])
+            if model_config.variant != params.cfg.MODEL.SST.VARIANT:
+                raise ValueError("tracker model variant differs from checkpoint")
+            model_config.sam2_root = os.environ.get("SAM2_ROOT", model_config.sam2_root)
+            model = SSTSAMTrack(model_config, initialize_pretrained=False)
         model.load_state_dict(checkpoint["net"], strict=True)
+        if is_v03 and hasattr(model, "sam_prior"):
+            model.sam_prior.load_report = metadata.get("sam2_load_report")
+        elif not is_v03:
+            model.backbone.load_report = metadata.get("sam2_load_report")
         self.online = OnlineTracker(model, device=device,
                                     template_size=params.template_size,
                                     search_size=params.search_size,

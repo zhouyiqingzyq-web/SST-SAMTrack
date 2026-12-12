@@ -1,24 +1,17 @@
-# Repository upload manifest
+# GitHub 同步范围
 
-The repository contains source, configuration, tests, task specifications, audit documents, the visible conversation transcript, and text validation logs/results. The following locally generated model checkpoints are excluded from normal Git because each file is larger than GitHub’s 100 MB per-file limit. Existing SHA-256 sidecars are included where available. The local files remain untouched.
+目标私有仓库：`zhouyiqingzyq-web/SST-SAMTrack`。
 
-| Local path | Bytes |
-| --- | ---: |
-| `output/cpu_probe/step_000001.pt` | 320,489,247 |
-| `output/cpu_probe/step_000002.pt` | 320,489,247 |
-| `output/gradient_probe/step_000001.pt` | 320,489,247 |
-| `output/gradient_probe_v2/step_000001.pt` | 320,489,247 |
-| `output/trainer_resume_cpu/checkpoints/train/sst_samtrack/resume_probe/SSTSAMTrack_ep0001.pth.tar` | 340,833,041 |
-| `output/trainer_resume_cpu_b2/checkpoints/train/sst_samtrack/resume_probe/SSTSAMTrack_ep0001.pth.tar` | 340,833,041 |
-| `output/trainer_resume_cpu_b2_grad/checkpoints/train/sst_samtrack/resume_probe/SSTSAMTrack_ep0001.pth.tar` | 340,833,041 |
-| `output/trainer_resume_imec25_cpu/checkpoints/train/sst_samtrack/resume_probe/SSTSAMTrack_ep0001.pth.tar` | 340,833,041 |
-| `output/trainer_resume_metadata_cpu/checkpoints/train/sst_samtrack/resume_probe/SSTSAMTrack_ep0001.pth.tar` | 340,837,073 |
-| `output/trainer_resume_split_guard_cpu/checkpoints/train/sst_samtrack/resume_probe/SSTSAMTrack_ep0001.pth.tar` | 340,837,073 |
-| `output/v02_four_search_cpu_probe/step_000001.pt` | 340,822,437 |
-| `output/v02_official_head_probe/step_000001.pt` | 340,822,437 |
+同步根目录规范与 README，以及 `docs/`、`experiments/`、`lib/`、`sst_samtrack/`、`sst_samtrack_v03/`、`tests/`、`tools/`、`tracking/` 内的源码和文本文件，以及 `data_splits/` 下的 `manifest.json`。`docs/conversation_transcript.md` 收录本地会话日志中可取得的用户和助手可见正文；它不是聊天服务端的完整导出。
 
-Excluded checkpoint count: 12.
+以下本地内容保留在原位，不纳入普通 Git 同步：
 
-The external `output/imec25_subset/airplane15` data symlink and its target are excluded. TensorBoard event files and generated pickle plots are excluded; text JSON, JSONL, TXT and LOG validation artifacts under `output/` are included. SAM2.1 pretrained weights and raw datasets are external to this workspace and are not bundled.
+| 内容 | 原因 |
+| --- | --- |
+| `output/`（约 18 GB） | 包含训练 checkpoint、正在写入的运行文件和大量实验产物；单个权重常超过 GitHub 100 MB 文件上限。关键验证结果已在 `docs/` 记录。 |
+| `pretrained_models/`、`*.pt`、`*.pth`、`*.pth.tar` | 原始预训练权重和训练权重。 |
+| `tensorboard/` | 生成的事件文件。 |
+| `data_splits/*/train/`、`data_splits/*/val/` | 指向服务器原始数据集的绝对路径软链接。 |
+| 缓存文件、虚拟环境、凭据 | 不属于可复现源码。 |
 
-Conversation coverage: `docs/conversation_transcript.md` contains the locally available user and assistant visible messages through the repository upload request. It does not include tool output, hidden reasoning, environment metadata, or the response after that request.
+远端已有历史保留；同步仅添加或更新本地现有的上述文件，不删除远端其他文件。
