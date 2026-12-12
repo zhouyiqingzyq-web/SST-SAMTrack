@@ -248,12 +248,12 @@ P9：同一完整 v0.4 checkpoint 分域和 ALL 评价，原 OPE，统一坐标/
 
 ## 11. 消融与科学问题（训练对应配置）
 
-所有结构消融均独立对应训练，保持 split、seed（资源允许多次）、样本预算、更新步数、head 策略、裁剪、评价协议一致。不要推理直接禁用模块来代替正式消融；诊断开关只能标为诊断。先最小可用组合，后完整模型。
+E1 保留 E0 的 linear pooling，避免引入窗口 Attention 时同时改变聚合规则；masked mean 作为额外单独对照。所有结构消融均独立对应训练，保持 split、seed（资源允许多次）、样本预算、更新步数、head 策略、裁剪、评价协议一致。不要推理直接禁用模块来代替正式消融；诊断开关只能标为诊断。先最小可用组合，后完整模型。
 
 | 编号 | 原生光谱机制 | ViT | 交互 | 目的 |
 |---|---|---|---|---|
 | E0 | v0.3原3D+linear pooling | 无 | 原BSSI | 现有V6匹配对照 |
-| E1 | 3D+window attention+masked mean | 无 | 原兼容BSSI | 窗口关联 |
+| E1 | E0原3D+window attention+原linear pooling | 无 | 原兼容BSSI | 仅改变窗口关联 |
 | E2 | E1+target-conditioned aggregation | 无 | 原兼容BSSI | 目标条件 |
 | E3 | E2 | 4层随机冻结 ViT | 同E4单向及adapter | 相同结构/可训练预算的预训练对照 |
 | E4 | E2 | 4层ViPT冻结 | 光谱→HiViT | 预训练迁移 |
@@ -297,4 +297,4 @@ P9：同一完整 v0.4 checkpoint 分域和 ALL 评价，原 OPE，统一坐标/
 
 关键核对：当前 HiViT 20 个 main blocks，before-block hook 5/12；当前 SAM prior 是 FPN pyramid[2] 单层 256 维，而非 Stage3/4 两层；当前 QueryEncoder 的目标视觉 token/anchor 为512维（内部 attention 投影可为256），光谱128维，保留实际接口。当前 YAML HEAD.NUM_CHANNELS=256 为内部 hidden，不是512维输入被改为256。当前 v0.3 原生光谱窗口的目标条件缺失，GroupFusion 线性 q 项在组轴 softmax 中抵消，不意味着上游 q 没有作用。首轮优先 G=2、ViT 连续前4层、SAM Tiny，完整12层为对照；先保持原有归一化、采样、Head、SCTM。所有新设置均待实验验证。
 
-先完成 P0—P5 并记录证据，再推进真实 GPU overfit/pilot/resume/online/full train；正式选择 checkpoint 和超参只使用训练内部 validation。任何 v0.4 指标在真实运行前均为 NOT RUN。只在用户明确授权的私有仓库中操作，不上传本地权重、数据或未经许可的日志。此次文档提交本身不表示源码、训练或实验已实施。
+严格按第10节的 P0—P9 编号执行：P4 为真实 GPU 前反传、P5 为 overfit/pilot、P6 为 resume、P7 为 online、P8 为正式训练、P9 为正式评价；补充矩阵与此编号一致；正式选择 checkpoint 和超参只使用训练内部 validation。任何 v0.4 指标在真实运行前均为 NOT RUN。只在用户明确授权的私有仓库中操作，不上传本地权重、数据或未经许可的日志。此次文档提交本身不表示源码、训练或实验已实施。

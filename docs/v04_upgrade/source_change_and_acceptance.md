@@ -72,22 +72,22 @@
 | 编号 | 验收项 | 证据/失败处置 |
 |---|---|---|
 | P0 | 本地 git、权重、数据、许可证和真实 GPU 权限 | 源 SHA / 文件 SHA256 / split manifest / GPU matmul+backward；不杀已有任务 |
-| P1 | v0.3 parity、旧 checkpoint 加载 | 原输出对比、真实配置、strict；失败不得覆盖旧实现 |
-| P2 | 原生光谱3域编码、mask、q 非线性 | 三种真实域数据、无效波段扰动不变性、有限梯度、全有效窗口权重和 |
-| P3 | ViPT 严格迁移、CE off、ViT wrapper parity | key/shape/dtype/index/value equality；dense token 数/位置，4/12 结构实际审计 |
-| P4 | BSSI stage/组一致性 | hook 计数、组 snapshot、无组顺序依赖、reverse 影响最终输出、SAM 编码次数 |
-| P5 | 混合域 loader/actor/online 数据契约 | B≥3含三域、B>1 T4 顺序、domain路由、单独 vs mixed eval 一致、无跨样本串扰 |
-| P6 | 真实 GPU B1/2/4、4 Search 前反传 | frozen unchanged、各新增模块 grad/update、optimizer 无遗漏、显存 allocated/reserved、AMP 验证 |
-| P7 | 100步真实样本 overfit、200样本组 pilot | 固定数据、loss/IoU趋势、梯度/实际更新、域采样计数；失败先诊断 |
-| P8 | checkpoint 保存/恢复/续训及在线真实视频 | optimizer/scheduler/scaler步数，B>1、T1/T4、未来隔离、缓存 reset、无 base 重载 |
-| P9 | 正式对照及 HOT2023 ALL 统一训练/测试 | 同协议原始结果、内部 val 选择、同checkpoint三域+ALL OPE；无资源则 BLOCKED |
+| P1 | 旧版回归、ViPT 严格迁移、CE off、ViT wrapper parity | 原输出及旧 checkpoint strict；key/shape/dtype/index/value equality；dense token 数与位置 |
+| P2 | 原生三域真实编码、mask、q、域路由及混合 batch | 真实三种域、padding 扰动/NaN、全有效权重和、固定输入 q 权重变化、单独 vs mixed eval、B/T/G 契约 |
+| P3 | BSSI stage/组一致性及冻结层梯度路径 | hook 计数、共享 snapshot、组置换、reverse 影响预测、SAM 编码次数；无ViT/Prompt回归 |
+| P4 | 继承原 Actor/Trainer 的真实 GPU B1/2/4、T4 前反传 | B≥3三域 mixed 验证、B>1预测GT顺序、frozen unchanged、梯度与更新、缺席域 adapter、optimizer 无遗漏、显存、AMP |
+| P5 | 100步真实样本 overfit、200样本组 pilot | 固定数据、loss/IoU趋势、梯度、实际更新、域采样计数；失败先诊断，预留续训机会 |
+| P6 | checkpoint 保存/恢复/续训 | optimizer/scheduler/scaler/RNG/epoch/step/实际参数更新；无 base 权重重载；旧 checkpoint regression |
+| P7 | 三域真实视频在线跟踪与时序隔离 | 每域至少一完整序列；T1/T4、未来隔离、缓存 reset、预测后 append、同帧 mask 与无 frame IDs |
+| P8 | 正式对照及 HOT2023 ALL 联合训练 | 同协议 IMEC16 及三域真实 pilot 后正式训练；内部 val 选择；记录完整配置、权重和实际运行状态 |
+| P9 | 同一完整 checkpoint 三域+ALL正式测试 | 原 OPE 和官方聚合；真实 AUC/DP/效率；无资源则 BLOCKED |
 
 ## 6. 实验对照（非已有结果）
 
 | 实验 | 控制变量 |
 |---|---|
 | v0.3 normalized V6 | 当前真实 G2 IMEC16 基线，不覆盖 |
-| E1 / E2 | 窗口注意力；再加真正目标条件聚合 |
+| E1 / E2 | E1 保留 E0 的 linear pooling 仅加窗口注意力；E2 再加真正目标条件聚合；masked mean 独立对照 |
 | E3 / E4 | 同构随机/ViPT预训练 ViT，先单向 prompt，公平参数训练预算 |
 | E5 | 双向阶段交互 |
 | E6 | 4 vs 12 层，必要时2/6 |
