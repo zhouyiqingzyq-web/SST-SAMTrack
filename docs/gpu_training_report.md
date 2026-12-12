@@ -88,3 +88,13 @@ The first V6 G=2 Pilot checkpoint produced nearly identical learned spectral gro
 
 The optional original-CSSTrack HiViT input normalization is now checkpointed in the model config. The raw-input V1 run continues unchanged, while a normalized V1 control is **RUNNING** in `tmux sst_v03_v1_norm_imec16` on physical GPU 1 with original Trainer PID `3774638`. Its output is `output/v03_v1_norm_imec16/`, configuration `experiments/sst_samtrack/v03_v1_norm_imec16.yaml`, train log `logs/sst_samtrack-v03_v1_norm_imec16.log`, and checkpoint directory `checkpoints/train/sst_samtrack/v03_v1_norm_imec16/`. Its GPU 3 five-sequence internal-validation monitor is `tmux sst_v03_v1_norm_internal_val`. At observation, epoch 1 reached iteration `1100/5000` with finite running-average Loss `1.78878` and IoU `0.63781`; these early train values are not a generalization result. The normalized V6 full model also passed a real four-Search gradient gate, 100 fixed-real-sample updates (Loss `3.267648→0.314753`, IoU `0.310097→0.921787`), a 200-sample Pilot (200 updates, `98.48` seconds, `3,919,425,536` peak allocated bytes), and full GPU resume plus one update to global step 201. Evidence is in `output/v03_v6_g2_norm_*` and `docs/v03_validation_report.md`.
 
+
+## v0.3 V6 逐轮保存重启（2026-12-12）
+
+用户要求停止原 `v03_v6_norm_imec16` 作业并改为每个 epoch 保存 checkpoint。原训练在第 5 轮约 1100/5000 iteration 停止，尚无该运行的 checkpoint；原输出、日志和配置均保留。仅向已核实属于该作业的进程组 `3830177` 及旧监控进程组 `4077502` 发送 SIGTERM，未触碰其他 GPU 进程。
+
+新配置：`experiments/sst_samtrack/v03_v6_norm_imec16_each_epoch.yaml`，仅将 `TRAIN.SAVE_EVERY_EPOCH` 从 `false` 改为 `true`；训练样本数仍为每轮 20000，Batch=4，30 轮。独立运行目录：`output/v03_v6_norm_imec16_each_epoch`，入口脚本：该目录下 `run.sh`。实际使用 `SSTtrack_newenv` Python 和物理 GPU 2，从头训练。环境日志验证 CUDA 前向和反向均有限。核查时训练 PID `4084559`，第 1 轮已持续产生迭代日志；状态 **RUNNING**，尚未生成第一轮 checkpoint。已有同结构 checkpoint 约 468 MB，30 轮估计约 14 GB；重启前磁盘可用约 37 GiB。
+
+### 2026-12-12 14:52 进程中断与恢复
+
+原长运行命令会话中的训练和监控进程在没有 `exit_status.txt` 的情况下消失。最后完整 checkpoint 是第 1 轮，SHA-256 sidecar 与文件实算值一致；训练日志停在第 2 轮约 1500/5000。中断原因尚未由日志证明，不能视为正常训练完成。已通过用户级 systemd 服务 `sst-samtrack-v03-each-epoch-train.service` 从第 1 轮 checkpoint 恢复；入口日志出现 `SST-SAMTrack v0.3 resume found; base weights skipped` 以及新的第 2 轮迭代。中断前第 2 轮未保存的参数更新不能恢复，故从该轮起重新训练。

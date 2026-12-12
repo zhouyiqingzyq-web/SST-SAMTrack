@@ -1,0 +1,152 @@
+DATA:
+  MAX_SAMPLE_INTERVAL: 400
+  MEAN:
+  - 0.485
+  - 0.456
+  - 0.406
+  NATIVE_SCALE: 1023.0
+  SEARCH:
+    CENTER_JITTER: 3.5
+    FACTOR: 4.0
+    NUMBER: 4
+    SCALE_JITTER: 0.5
+    SIZE: 256
+  STD:
+  - 0.229
+  - 0.224
+  - 0.225
+  TEMPLATE:
+    CENTER_JITTER: 0
+    FACTOR: 2.0
+    SCALE_JITTER: 0
+    SIZE: 128
+  TRAIN:
+    DATASETS_NAME:
+    - HOT2023_RedNIR
+    - HOT2023_VIS
+    - HOT2023_NIR
+    DATASETS_RATIO:
+    - 1
+    - 1
+    - 1
+    SAMPLE_PER_EPOCH: 20000
+  V04_MANIFEST: /data/zhouyiqing/tmp/SST-SAMTrack/docs/v04_hot2023_train_manifest.json
+  VAL:
+    DATASETS_NAME:
+    - HOT2023_RedNIR
+    - HOT2023_VIS
+    - HOT2023_NIR
+    DATASETS_RATIO:
+    - 1
+    - 1
+    - 1
+    SAMPLE_PER_EPOCH: 1000
+MODEL:
+  BACKBONE:
+    STRIDE: 16
+    TYPE: hivit_base
+  EXTRA_MERGER: false
+  HEAD:
+    NUM_CHANNELS: 256
+    TYPE: CENTER
+  PRETRAIN:
+    AQATRACK_ENABLED: true
+    AQATRACK_PATH: /data/zhouyiqing/tmp/samurai/CSSTrack_SAM2/CSSTrack-HOT2020/pretrained_models/AQATrack-ep150-full-256.pth.tar
+    AQATRACK_SCOPE: center_tail
+    SAM2_ENABLED: false
+    SAM2_PATH: ''
+    SAM2_TEMPORAL: false
+    VIPT_ENABLED: false
+    VIPT_PATH: ''
+    VIPT_SCOPE: center_tail
+  RETURN_INTER: false
+  SST:
+    BSSI: true
+    BSSI_STAGES:
+    - 3
+    - 4
+    CONTEXT_DROP: 0.1
+    C_MAX: 25
+    FROZEN_BACKBONE: true
+    HISTORY: 4
+    NATIVE_SPECTRAL: true
+    SPECTRAL_BIAS: true
+    SPECTRAL_DIM: 128
+    S_TO_V: true
+    TARGET_CONDITION: true
+    TEMPORAL: true
+    TIME_BIAS: false
+    TRAIN_MODE: joint_bidirectional
+    VARIANT: base_plus
+    V_TO_S: true
+  TRANSFORMER_DEC:
+    DEC_LAYERS: 3
+    DIM_FEEDFORWARD: 512
+    DROPOUT: 0.1
+    ENC_LAYERS: 0
+    NHEADS: 8
+  V03:
+    CONTEXT_DROP: 0.1
+    C_MAX: 25
+    ENABLED: false
+    FROZEN_HIVIT: true
+    GROUP_COUNT: 2
+    HISTORY: 4
+    HIVIT_INPUT_NORM: true
+    MODE: V6
+    PROMPT_BLOCKS:
+    - 5
+    - 12
+    SAM2_ROOT: /data/zhouyiqing/tmp/samurai/SAMURI_old/sam2
+    SAM_CHECKPOINT: /data/zhouyiqing/tmp/SST-SAMTrack/pretrained_models/sam2.1_hiera_tiny.pt
+    SAM_VARIANT: tiny
+    SPECTRAL_DIM: 128
+  V04:
+    REVISION: implicit_slot
+    CONTEXT_DROP: 0.1
+    C_MAX: 25
+    DOMAIN_ADAPTER: true
+    ENABLED: true
+    FROZEN_HIVIT: true
+    FROZEN_VIT: true
+    GROUP_COUNT: 2
+    HISTORY: 3
+    HIVIT_INPUT_NORM: true
+    PROMPT_BLOCKS:
+    - 5
+    - 12
+    REVERSE_PROMPT: true
+    SAM2_ROOT: /data/zhouyiqing/tmp/samurai/SAMURI_old/sam2
+    SAM_CHECKPOINT: /data/zhouyiqing/tmp/SST-SAMTrack/pretrained_models/sam2.1_hiera_tiny.pt
+    SAM_VARIANT: tiny
+    SPECTRAL_DIM: 128
+    TARGET_AGGREGATION: true
+    VIPT_CHECKPOINT: /data/zhouyiqing/tmp/HyperDasspSMP/DaSSP-Net/pretrained_model/ViPT_all.tar
+    VIT_DEPTH: 4
+    WINDOW_ATTN_DEPTH: 1
+TEST:
+  EPOCH: 30
+  SEARCH_FACTOR: 4.0
+  SEARCH_SIZE: 256
+  TEMPLATE_FACTOR: 2.0
+  TEMPLATE_SIZE: 128
+TRAIN:
+  AMP: false
+  BACKBONE_MULTIPLIER: 0.1
+  BATCH_SIZE: 2
+  DROP_PATH_RATE: 0.1
+  EPOCH: 30
+  GIOU_WEIGHT: 2.0
+  GRAD_CLIP_NORM: 0.1
+  L1_WEIGHT: 5.0
+  LR: 0.0001
+  LR_DROP_EPOCH: 24
+  NUM_WORKER: 4
+  OPTIMIZER: ADAMW
+  PRINT_INTERVAL: 50
+  SAVE_EVERY_EPOCH: true
+  SCHEDULER:
+    DECAY_RATE: 0.1
+    TYPE: step
+  VAL_EPOCH_INTERVAL: 10
+  WEIGHT_DECAY: 0.0001

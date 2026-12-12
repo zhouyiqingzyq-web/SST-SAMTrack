@@ -1,6 +1,7 @@
 """Summarize one complete SST checkpoint evaluation with the inherited metric code."""
 
 import argparse
+import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,13 +23,26 @@ def main():
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--checkpoint-sha256", required=True)
     parser.add_argument("--test-root", required=True, type=Path)
+    parser.add_argument("--dataset-name", default="sst_hot2020")
+    parser.add_argument("--sequence")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
 
-    dataset = get_dataset("sst_hot2020")
+    sidecar = Path(str(args.checkpoint) + ".sha256")
+    expected_digest = sidecar.read_text().strip()
+    digest = hashlib.sha256()
+    with args.checkpoint.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(8 * 1024 * 1024), b""):
+            digest.update(chunk)
+    if digest.hexdigest() != expected_digest or expected_digest != args.checkpoint_sha256:
+        raise ValueError("checkpoint SHA-256 does not match sidecar and requested digest")
+
+    dataset = get_dataset(args.dataset_name)
+    if args.sequence is not None:
+        dataset = [item for item in dataset if item.name == args.sequence]
     if not dataset:
-        raise RuntimeError("independent IMEC16 test split is empty")
-    trackers = trackerlist("sst_samtrack", args.tracker_param, "sst_hot2020", args.save_name)
+        raise RuntimeError("requested evaluation sequence split is empty")
+    trackers = trackerlist("sst_samtrack", args.tracker_param, args.dataset_name, args.save_name)
     results_dir = Path(trackers[0].results_dir)
     for sequence in dataset:
         result = results_dir / (sequence.name + ".txt")
@@ -69,13 +83,35 @@ def main():
             "average_overlap_percent": float(eval_data["avg_overlap_all"][i][0] * 100),
         })
 
+    per_domain = {}
+    if args.dataset_name in ("sst_hot2023_all", "sst_hot2023_internal_all"):
+        for domain in ("rednir", "vis", "nir"):
+            indices = torch.tensor([sequence.dataset.endswith("_" + domain)
+                                    for sequence in dataset], dtype=torch.bool)
+            if not bool(indices.any()):
+                if args.sequence is not None:
+                    continue
+                raise RuntimeError("HOT2023 ALL is missing domain " + domain)
+            domain_auc_curve, domain_auc = get_auc_curve(success[indices], valid[indices])
+            domain_precision_curve, domain_dp20 = get_prec_curve(
+                precision[indices], valid[indices])
+            per_domain[domain] = {
+                "sequence_count": int(indices.sum()),
+                "auc_percent": float(domain_auc[0]),
+                "dp20_percent": float(domain_dp20[0]),
+                "op50_percent": float(domain_auc_curve[0, op50_index]),
+                "op75_percent": float(domain_auc_curve[0, op75_index]),
+                "success_curve_percent": domain_auc_curve[0].tolist(),
+                "precision_curve_percent": domain_precision_curve[0].tolist(),
+            }
+
     report = {
         "status": "PASS",
         "epoch": args.epoch,
         "checkpoint": str(args.checkpoint.resolve()),
         "checkpoint_sha256": args.checkpoint_sha256,
         "test_root": str(args.test_root.resolve()),
-        "dataset": "sst_hot2020 (local IMEC16 split at test_root)",
+        "dataset": args.dataset_name,
         "sequence_count": len(dataset),
         "auc_percent": float(auc[0]),
         "dp20_percent": float(dp20[0]),
@@ -86,6 +122,7 @@ def main():
         "precision_thresholds_pixels": eval_data["threshold_set_center"],
         "precision_curve_percent": precision_curve[0].tolist(),
         "per_sequence": per_sequence,
+        "per_domain": per_domain,
         "result_dir": str(results_dir),
         "eval_data_pickle": str((args.run_dir / "test" / "result_plots" /
                                  args.save_name / "eval_data.pkl").resolve()),

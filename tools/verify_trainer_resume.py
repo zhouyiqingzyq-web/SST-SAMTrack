@@ -25,11 +25,28 @@ from sst_samtrack.pretrained import load_from_cfg, model_config_from_resume
 def build_trainer(output, resume=False, device="cpu", project_name="resume_probe",
                   config_name="base_plus", resume_checkpoint=None):
     is_v03 = bool(cfg.MODEL.V03.ENABLED)
-    checkpoint_type = "SSTSAMTrackV03" if is_v03 else "SSTSAMTrack"
+    is_v04 = bool(cfg.MODEL.V04.ENABLED)
+    if is_v03 and is_v04:
+        raise ValueError("v0.3 and v0.4 cannot be enabled together")
+    checkpoint_type = ("SSTSAMTrackV04" if is_v04 else
+                       "SSTSAMTrackV03" if is_v03 else "SSTSAMTrack")
     saved = (Path(resume_checkpoint) if resume_checkpoint is not None else
              output / "checkpoints" / "train/sst_samtrack" / project_name /
              (checkpoint_type + "_ep0001.pth.tar"))
-    if is_v03:
+    if is_v04:
+        from sst_samtrack_v04.model import SSTSAMTrackV04
+        from sst_samtrack_v04.config import (model_config_from_cfg as v04_from_cfg,
+                                             model_config_from_checkpoint)
+        from sst_samtrack_v03.pretrained import load_aqatrack
+        from sst_samtrack_v04.spectral_vit import load_vipt_blocks
+        model_config = (model_config_from_checkpoint(torch.load(saved, map_location="cpu", weights_only=False))
+                        if resume else v04_from_cfg(cfg))
+        net = SSTSAMTrackV04(model_config, cfg, initialize_pretrained=not resume)
+        if not resume:
+            aq = load_aqatrack(net, cfg.MODEL.PRETRAIN.AQATRACK_PATH)
+            vi = load_vipt_blocks(net.spectral_vit, cfg.MODEL.V04.VIPT_CHECKPOINT)
+            net.pretrain_report = {"aqatrack": aq, "vipt": vi, "sam2": net.sam_prior.load_report}
+    elif is_v03:
         from sst_samtrack_v03.model import SSTSAMTrackV03
         from sst_samtrack_v03.config import (model_config_from_cfg as v03_from_cfg,
                                               model_config_from_checkpoint)

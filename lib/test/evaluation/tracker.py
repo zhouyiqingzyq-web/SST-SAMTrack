@@ -77,9 +77,22 @@ class Tracker:
         params.checkpoint = checkpoint_path
         if self.name == 'sst_samtrack':
             self._native_scale = params.cfg.DATA.NATIVE_SCALE
+            active_dataset = (seq.dataset if self.dataset_name in
+                              ('sst_hot2023_all', 'sst_hot2023_internal_all') else self.dataset_name)
             self._native_bands = {'sst_hot2020': 16, 'sst_imec25': 25,
-                                  'sst_hsi15': 15}[self.dataset_name]
-            self._native_cell = {16: 4, 25: 5, 15: None}[self._native_bands]
+                                  'sst_hsi15': 15, 'sst_hot2023_rednir': 15,
+                                  'sst_hot2023_vis': 16, 'sst_hot2023_nir': 25,
+                                  'sst_hot2023_internal_rednir': 15,
+                                  'sst_hot2023_internal_vis': 16,
+                                  'sst_hot2023_internal_nir': 25}[active_dataset]
+            self._native_cell = (4 if active_dataset.endswith('rednir') else
+                                 {16: 4, 25: 5, 15: None}[self._native_bands])
+            params.spectral_domain = {'sst_hsi15': 0, 'sst_hot2023_rednir': 0,
+                                      'sst_hot2020': 1, 'sst_hot2023_vis': 1,
+                                      'sst_imec25': 2, 'sst_hot2023_nir': 2,
+                                      'sst_hot2023_internal_rednir': 0,
+                                      'sst_hot2023_internal_vis': 1,
+                                      'sst_hot2023_internal_nir': 2}[active_dataset]
 
         debug_ = debug
         if debug is None:

@@ -6,6 +6,8 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import torch
 
 from lib.config.sst_samtrack.config import cfg, update_config_from_file
@@ -36,10 +38,13 @@ class FixedProcessedBatchLoader:
 
 def _parameter_probe(model):
     if hasattr(model, "hivit"):
+        temporal_probe = (model.query_temporal.encoder.visual_query.weight
+                          if getattr(model.config, "revision", "legacy") == "implicit_slot"
+                          else next(model.query_temporal.parameters()))
         return {name: next(module.parameters()) for name, module in (
             ("tcsa", model.tcsa), ("bssi", model.prompts),
-            ("sam_injection", model.sam_injection),
-            ("sctm", model.query_temporal), ("head", model.head))}
+            ("sam_injection", model.sam_injection), ("head", model.head))} | {
+                "sctm": temporal_probe}
     return {
         "tcsa": next(model.spectral.parameters()),
         "bssi": next(model.backbone.interactions.parameters()),
@@ -58,7 +63,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--stage", choices=("overfit", "pilot", "resume"), required=True)
     parser.add_argument("--config", required=True)
-    parser.add_argument("--data-root", required=True)
+    parser.add_argument("--data-root")
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     if not torch.cuda.is_available():
@@ -73,11 +78,15 @@ def main():
         raise ValueError("pilot YAML must contain exactly 200 real samples")
     if args.stage == "resume" and cfg.DATA.TRAIN.SAMPLE_PER_EPOCH != 200:
         raise ValueError("resume must use the pilot YAML")
-    os.environ["SST_HOT2020_TRAIN"] = str(Path(args.data_root).resolve())
+    if not cfg.MODEL.V04.ENABLED:
+        if not args.data_root:
+            raise ValueError("--data-root is required for the legacy single-domain stages")
+        os.environ["SST_HOT2020_TRAIN"] = str(Path(args.data_root).resolve())
     output = Path(args.output).resolve()
     project_name = Path(args.config).stem
     checkpoint_dir = output / "checkpoints" / "train" / "sst_samtrack" / project_name
-    net_type = "SSTSAMTrackV03" if cfg.MODEL.V03.ENABLED else "SSTSAMTrack"
+    net_type = ("SSTSAMTrackV04" if cfg.MODEL.V04.ENABLED else
+                "SSTSAMTrackV03" if cfg.MODEL.V03.ENABLED else "SSTSAMTrack")
     checkpoint = checkpoint_dir / (net_type + "_ep0001.pth.tar")
     if args.stage != "resume" and checkpoint.exists():
         raise FileExistsError("fresh GPU gate output already has a checkpoint: " + str(checkpoint))

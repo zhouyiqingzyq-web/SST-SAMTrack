@@ -25,8 +25,13 @@ class OnlineTracker:
         global_box = box / box.new_tensor([image.shape[-1], image.shape[-2], image.shape[-1], image.shape[-2]])
         padded, valid = pad_bands(crop, self.model.config.c_max)
         domain_tensor = torch.tensor([domain], device=self.device)
-        self.template_state, self.history = self.model.encode_template(padded[None], local, valid[None].to(self.device),
-                                                                        domain_tensor, crop_box_image=global_box[None])
+        if getattr(self.model.config, "revision", "legacy") == "implicit_slot":
+            self.template_state, self.history = self.model.encode_template(
+                padded[None], band_mask=valid[None].to(self.device), domain=domain_tensor)
+        else:
+            self.template_state, self.history = self.model.encode_template(
+                padded[None], local, valid[None].to(self.device),
+                domain_tensor, crop_box_image=global_box[None])
         self.previous = box
         self.frame_id = 0
         return {"target_bbox": list(map(float, bbox_xywh))}

@@ -6,6 +6,7 @@ from lib.config.csstrack.config import cfg as baseline_cfg, _update_config
 cfg = deepcopy(baseline_cfg)
 cfg.DATA.NATIVE_SCALE = 1023.0
 cfg.DATA.ANNOTATION_SCALE = 1.0
+cfg.DATA.V04_MANIFEST = ""
 cfg.TRAIN.SAVE_EVERY_EPOCH = False
 cfg.MODEL.SST = dict(
     VARIANT="tiny", C_MAX=25, SPECTRAL_DIM=128, FROZEN_BACKBONE=True,
@@ -24,6 +25,15 @@ cfg.MODEL.V03 = dict(
     GROUP_COUNT=1, SPECTRAL_DIM=128, PROMPT_BLOCKS=[5, 12],
     SAM2_ROOT="", SAM_VARIANT="tiny", SAM_CHECKPOINT="",
     CONTEXT_DROP=0.1, HISTORY=4, HIVIT_INPUT_NORM=False,
+)
+cfg.MODEL.V04 = dict(
+    ENABLED=False, REVISION="legacy", C_MAX=25, GROUP_COUNT=2, SPECTRAL_DIM=128,
+    WINDOW_ATTN_DEPTH=1, TARGET_AGGREGATION=True, DOMAIN_ADAPTER=True,
+    VIT_DEPTH=4, FROZEN_VIT=True, FROZEN_HIVIT=True,
+    PROMPT_BLOCKS=[5, 12], REVERSE_PROMPT=True,
+    SAM2_ROOT="", SAM_VARIANT="tiny", SAM_CHECKPOINT="",
+    VIPT_CHECKPOINT="", CONTEXT_DROP=.1, HISTORY=4,
+    HIVIT_INPUT_NORM=True,
 )
 
 

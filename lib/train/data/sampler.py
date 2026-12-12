@@ -2,6 +2,8 @@ import random
 import torch.utils.data
 from lib.utils import TensorDict
 import numpy as np
+import torch
+import torch.nn.functional as F
 
 
 def no_processing(data):
@@ -22,7 +24,7 @@ class TrackingSampler(torch.utils.data.Dataset):
 
     def __init__(self, datasets, p_datasets, samples_per_epoch, max_gap,
                  num_search_frames, num_template_frames=1, processing=no_processing, frame_sample_mode='causal',
-                 train_cls=False, pos_prob=0.5):
+                 train_cls=False, pos_prob=0.5, multi_domain=False, c_max=25):
         """
         args:
             datasets - List of datasets to be used for training
@@ -35,18 +37,21 @@ class TrackingSampler(torch.utils.data.Dataset):
             frame_sample_mode - Either 'causal' or 'interval'. If 'causal', then the test frames are sampled in a causally,
                                 otherwise randomly within the interval.
         """
-        self.datasets = datasets[0]
+        self.multi_domain = multi_domain
+        self.c_max = c_max
+        self.datasets = datasets if multi_domain else datasets[0]
         self.train_cls = train_cls  # whether we are training classification
         self.pos_prob = pos_prob  # probability of sampling positive class when making classification
 
         # If p not provided, sample uniformly from all videos
         if p_datasets is None:
-            p_datasets = [len(d) for d in self.datasets]
+            p_datasets = [len(d) for d in datasets]
 
         # Normalize
         p_total = sum(p_datasets)
         self.p_datasets = [x / p_total for x in p_datasets]
-        self.p_datasets = [1.0]
+        if not multi_domain:
+            self.p_datasets = [1.0]
         # print ('self.datasets = ', len(self.datasets))
         # print ('self.p_datasets = ', self.p_datasets)
         # raise Exception
@@ -109,7 +114,8 @@ class TrackingSampler(torch.utils.data.Dataset):
         valid = False
         while not valid:
             # Select a dataset
-            dataset = self.datasets # random.choices(self.datasets, self.p_datasets)[0]
+            dataset = (random.choices(self.datasets, self.p_datasets)[0]
+                       if self.multi_domain else self.datasets)
 
             is_video_dataset = dataset.is_video_sequence()
 
@@ -171,6 +177,16 @@ class TrackingSampler(torch.utils.data.Dataset):
                 # make data augmentation
                 data = self.processing(data)
 
+                if self.multi_domain and data['valid']:
+                    channels = data['template_images'].shape[1]
+                    if channels != dataset.bands or channels > self.c_max:
+                        raise ValueError('native domain band count changed during processing')
+                    for key in ('template_images', 'search_images'):
+                        data[key] = F.pad(data[key], (0, 0, 0, 0, 0, self.c_max - channels))
+                    data['band_mask'] = (torch.arange(self.c_max) < channels)[None]
+                    data['domain_id'] = torch.tensor([dataset.domain_id], dtype=torch.long)
+                    data['num_bands'] = torch.tensor([channels], dtype=torch.long)
+
                 # check whether data is valid
                 valid = data['valid']
             except:
@@ -193,7 +209,8 @@ class TrackingSampler(torch.utils.data.Dataset):
         label = None
         while not valid:
             # Select a dataset
-            dataset = self.datasets # random.choices(self.datasets, self.p_datasets)[0]
+            dataset = (random.choices(self.datasets, self.p_datasets)[0]
+                       if self.multi_domain else self.datasets)
 
             is_video_dataset = dataset.is_video_sequence()
 

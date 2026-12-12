@@ -31,18 +31,31 @@ class SSTSAMTrackActor(BaseActor):
         c_max = self.net.module.config.c_max if hasattr(self.net, "module") else self.net.config.c_max
         if channels > c_max:
             raise ValueError("native channel count exceeds c_max")
-        if channels < c_max:
-            template = F.pad(template, (0, 0, 0, 0, 0, c_max - channels))
-            searches = F.pad(searches, (0, 0, 0, 0, 0, c_max - channels))
-        band_mask = torch.arange(c_max, device=template.device)[None] < channels
-        band_mask = band_mask.expand(batch, -1)
-        domain = torch.zeros(batch, device=template.device, dtype=torch.long)
-        z_xywh = data["template_anno"][0]
-        z_xyxy = box_xywh_to_xyxy(z_xywh)
+        is_v04 = bool(self.cfg.MODEL.V04.ENABLED)
+        if is_v04:
+            if channels != c_max or 'band_mask' not in data or 'domain_id' not in data:
+                raise ValueError('v0.4 requires pre-collation padding and domain metadata')
+            band_mask = data['band_mask'].squeeze(0).bool()
+            domain = data['domain_id'].squeeze(0).long()
+            if band_mask.shape != (batch, c_max) or domain.shape != (batch,):
+                raise ValueError('v0.4 per-sample band/domain layout mismatch')
+        else:
+            if channels < c_max:
+                template = F.pad(template, (0, 0, 0, 0, 0, c_max - channels))
+                searches = F.pad(searches, (0, 0, 0, 0, 0, c_max - channels))
+            band_mask = torch.arange(c_max, device=template.device)[None] < channels
+            band_mask = band_mask.expand(batch, -1)
+            domain = torch.zeros(batch, device=template.device, dtype=torch.long)
         ids = data.get("search_frame_ids")
         if ids is not None:
             ids = ids.permute(1, 0).long()
-        output = self.net(template, searches, z_xyxy, band_mask, domain, frame_ids=ids)
+        if is_v04 and self.cfg.MODEL.V04.REVISION == "implicit_slot":
+            output = self.net(template, searches, band_mask=band_mask,
+                              domain=domain, frame_ids=ids)
+        else:
+            z_xywh = data["template_anno"][0]
+            z_xyxy = box_xywh_to_xyxy(z_xywh)
+            output = self.net(template, searches, z_xyxy, band_mask, domain, frame_ids=ids)
         pred_boxes = torch.cat([part["pred_boxes"].reshape(batch, -1, 4) for part in output], 0)
         return {"pred_boxes": pred_boxes,
                 "score_map": torch.cat([part["score_map"] for part in output], 0)}

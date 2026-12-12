@@ -21,13 +21,18 @@ def read_hsi(path, bands, mosaic_cell=None, scale=65535.0):
             raise ValueError(f"band count mismatch in {path}: {array.shape}")
     elif path.suffix.lower() in {".png", ".tif", ".tiff"}:
         raw = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
-        if raw is None or raw.ndim != 2 or mosaic_cell is None or mosaic_cell ** 2 != bands:
+        if raw is None or raw.ndim != 2 or mosaic_cell is None or not (
+                mosaic_cell ** 2 == bands or (mosaic_cell == 4 and bands == 15)):
             raise ValueError(f"explicit square mosaic cell required for {path}")
         h, w = raw.shape
         if h % mosaic_cell or w % mosaic_cell:
             raise ValueError(f"mosaic dimensions not divisible by cell: {path}")
         array = raw.reshape(h // mosaic_cell, mosaic_cell, w // mosaic_cell, mosaic_cell)
-        array = array.transpose(1, 3, 0, 2).reshape(bands, h // mosaic_cell, w // mosaic_cell)
+        array = array.transpose(1, 3, 0, 2).reshape(mosaic_cell ** 2, h // mosaic_cell, w // mosaic_cell)
+        if bands == 15:
+            # HOT2023 Red-NIR stores a 4x4 mosaic with the last cell unused.
+            # Preserve the physical order of the first fifteen cells.
+            array = array[:15]
     else:
         raise ValueError(f"unsupported HSI format: {path}")
     if array.shape[0] != bands or not np.isfinite(array).all():

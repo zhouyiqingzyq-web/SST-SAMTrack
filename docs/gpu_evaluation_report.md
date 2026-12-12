@@ -49,3 +49,19 @@ The `base_plus` test parameter constructs the same architecture and strictly loa
 
 The original sections below describe v0.2 evaluation. A v0.3 Pilot checkpoint completed the inherited GPU online Evaluation Runner on the **training-internal** five-sequence split: AUC 17.33%, DP@20 24.76% (`output/v03_v6_g2_internal_val/metrics.json`). This is a 200-sample diagnostic. No v0.3 final-test AUC, DP@20 or FPS has been measured. The original 35-sequence IMEC16 test split must not be used to tune v0.3 architecture or epoch selection.
 
+
+## v0.3 V6 训练 checkpoint 自动评估监控（2026-12-12）
+
+- 当前训练配置 `experiments/sst_samtrack/v03_v6_norm_imec16.yaml` 和运行快照均为 `TRAIN.SAVE_EVERY_EPOCH: false`；`BaseTrainer.train()` 仅在 epoch 可被 10 整除时保存，因此本次运行计划保存第 10、20、30 轮，不是逐轮保存。
+- 训练进程 PID `3830278` 在物理 GPU 2 继续运行；核查时日志已进入第 5 轮，尚无 checkpoint。
+- 独立评估监控 PID `4077504` 已于 2026-12-12 13:44 +08:00 启动，使用 `SSTtrack_newenv`，物理 GPU 1，要求至少 12288 MiB 空闲显存才开始评估。监控在 checkpoint 的 SHA-256 sidecar 完整且匹配后才测试，避免读取尚未写完的权重。
+- 监控日志：`output/v03_v6_norm_imec16/epoch_eval_monitor/monitor.log`。每轮评估输出：`epoch_XXXX/status.json`、`metrics.json`、`test.log`、`metrics.log`。评估使用独立 IMEC16 test split 及原跟踪测试入口和指标工具。
+- 记录时评估状态：**RUNNING（等待第 10 轮权重）**；AUC、DP@20 **NOT RUN**。第 1–9 轮未保存权重，无法回溯评估。
+
+## v0.3 V6 逐轮保存重启后的自动评估（2026-12-12）
+
+旧监控已随旧训练停止。新监控 PID `4085791` 使用物理 GPU 1，在 `output/v03_v6_norm_imec16_each_epoch/checkpoints/train/sst_samtrack/v03_v6_norm_imec16_each_epoch/` 轮询第 1–30 轮权重。每轮 checkpoint 必须具备匹配的 SHA-256 sidecar，且 GPU 1 空闲显存至少 12288 MiB 才触发原在线测试入口和 AUC、DP@20 指标提取。测试根目录为独立 IMEC16 test split。日志与逐轮结果位于 `output/v03_v6_norm_imec16_each_epoch/epoch_eval_monitor/`。核查时状态 **RUNNING（等待第 1 轮权重）**，AUC 与 DP@20 **NOT RUN**。
+
+### 2026-12-12 14:52 第 1 轮评估中断与恢复
+
+第 1 轮权重已完整保存并校验，原评估运行到测试序列中途后进程消失，`status.json` 留在 `RUNNING` 且没有 `metrics.json`，因此不报告 AUC/DP@20。已通过用户级 systemd 服务 `sst-samtrack-v03-each-epoch-eval.service` 重新启动监控；脚本从第 1 轮完整重跑在线测试，仍使用物理 GPU 1。服务状态核查为 `active/running`。该服务独立于 Codex 命令会话。

@@ -70,11 +70,16 @@ def evaluate(args, checkpoint, epoch, digest, monitor_dir):
     environment.update({
         "CUDA_VISIBLE_DEVICES": str(args.gpu),
         "SAM2_ROOT": str(args.sam2_root),
-        "SST_HOT2020_TEST": str(args.test_root),
         "SST_SAVE_DIR": str(args.run_dir),
         "MPLBACKEND": "Agg",
         "MPLCONFIGDIR": str(monitor_dir / "matplotlib_cache"),
     })
+    if args.dataset_name == "sst_hot2023_internal_all":
+        environment["SST_V04_MANIFEST"] = str(args.manifest)
+    elif args.dataset_name == "sst_hot2023_all":
+        environment["SST_HOT2023_VALIDATION"] = str(args.test_root)
+    else:
+        environment["SST_HOT2020_TEST"] = str(args.test_root)
     started = datetime.now(timezone.utc).isoformat()
     status = {
         "status": "RUNNING", "epoch": epoch, "checkpoint": str(checkpoint),
@@ -88,7 +93,7 @@ def evaluate(args, checkpoint, epoch, digest, monitor_dir):
 
     test_command = [str(args.python), "tracking/test_epoch.py",
                     "--tracker_name", "sst_samtrack", "--tracker_param", args.tracker_param,
-                    "--save_name", save_name, "--dataset_name", "sst_hot2020",
+                    "--save_name", save_name, "--dataset_name", args.dataset_name,
                     "--num_gpus", "1", "--threads", "0",
                     "--checkpoint_path", str(checkpoint), "--device", "cuda"]
     metrics_command = [str(args.python), "-m", "tools.summarize_epoch_metrics",
@@ -97,6 +102,7 @@ def evaluate(args, checkpoint, epoch, digest, monitor_dir):
                        "--epoch", str(epoch), "--checkpoint", str(checkpoint),
                        "--checkpoint-sha256", digest,
                        "--test-root", str(args.test_root),
+                       "--dataset-name", args.dataset_name,
                        "--output", str(metrics_path)]
     log("epoch {}: checkpoint verified; evaluating {} on physical GPU {}".format(
         epoch, args.test_root, args.gpu))
@@ -133,8 +139,11 @@ def main():
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--config", default="base_plus_gpu_imec16_b4_s20k")
     parser.add_argument("--tracker-param", default="base_plus")
-    parser.add_argument("--checkpoint-type", choices=("SSTSAMTrack", "SSTSAMTrackV03"),
+    parser.add_argument("--checkpoint-type", choices=("SSTSAMTrack", "SSTSAMTrackV03", "SSTSAMTrackV04"),
                         default="SSTSAMTrack")
+    parser.add_argument("--dataset-name", choices=("sst_hot2020", "sst_hot2023_internal_all", "sst_hot2023_all"),
+                        default="sst_hot2020")
+    parser.add_argument("--manifest", type=Path)
     parser.add_argument("--save-prefix", default="imec16_s20k")
     parser.add_argument("--test-root", type=Path, required=True)
     parser.add_argument("--sam2-root", type=Path, required=True)
@@ -150,6 +159,18 @@ def main():
     args.test_root = args.test_root.resolve()
     args.sam2_root = args.sam2_root.resolve()
     args.python = args.python.resolve()
+    if args.dataset_name == "sst_hot2023_internal_all":
+        if args.checkpoint_type != "SSTSAMTrackV04" or args.manifest is None:
+            parser.error("v0.4 internal HOT2023 evaluation requires V04 checkpoint type and --manifest")
+        args.manifest = args.manifest.resolve(strict=True)
+        manifest = json.loads(args.manifest.read_text())
+        if Path(manifest["root"]).resolve() != args.test_root or args.test_root.name != "training":
+            parser.error("internal evaluation requires manifest root equal to HOT2023 training root")
+        if not all(manifest["domains"][domain]["val"] for domain in ("RedNIR", "VIS", "NIR")):
+            parser.error("internal manifest must contain all three domain validation splits")
+    if args.dataset_name == "sst_hot2023_all":
+        if args.checkpoint_type != "SSTSAMTrackV04" or args.test_root.name != "validation":
+            parser.error("official HOT2023 evaluation requires V04 checkpoints and validation root")
     checkpoint_name = re.compile(r"^" + re.escape(args.checkpoint_type) + r"_ep(\d{4})\.pth\.tar$")
     if args.gpu == 2:
         parser.error("physical GPU 2 is reserved for training")

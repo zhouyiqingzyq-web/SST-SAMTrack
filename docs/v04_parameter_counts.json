@@ -1,0 +1,47 @@
+{
+  "total": 130484681,
+  "trainable": 8960385,
+  "frozen": 121524296,
+  "modules": {
+    "tcsa": {
+      "total": 356977,
+      "trainable": 356977
+    },
+    "hivit": {
+      "total": 65953152,
+      "trainable": 0
+    },
+    "spectral_vit": {
+      "total": 28699648,
+      "trainable": 348160
+    },
+    "vit_to_native": {
+      "total": 99968,
+      "trainable": 99968
+    },
+    "prompts": {
+      "total": 143556,
+      "trainable": 143556
+    },
+    "group_fusion": {
+      "total": 462338,
+      "trainable": 462338
+    },
+    "sam_prior": {
+      "total": 27219136,
+      "trainable": 0
+    },
+    "sam_injection": {
+      "total": 100033,
+      "trainable": 100033
+    },
+    "query_temporal": {
+      "total": 2745227,
+      "trainable": 2744707
+    },
+    "head": {
+      "total": 4704645,
+      "trainable": 4704645
+    }
+  }
+}
