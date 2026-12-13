@@ -50,7 +50,11 @@ class SSTSAMTrackTracker(BaseTracker):
             model_config = model_config_from_checkpoint(checkpoint)
             if (model_config.group_count != params.cfg.MODEL.V04.GROUP_COUNT or
                     model_config.vit_depth != params.cfg.MODEL.V04.VIT_DEPTH or
-                    model_config.revision != params.cfg.MODEL.V04.REVISION):
+                    model_config.revision != params.cfg.MODEL.V04.REVISION or
+                    model_config.scfa_enabled != params.cfg.MODEL.V04.SCFA_ENABLED or
+                    (model_config.scfa_enabled and (
+                        model_config.scfa_type != params.cfg.MODEL.V04.SCFA_TYPE or
+                        model_config.scfa_inner_dim != params.cfg.MODEL.V04.SCFA_INNER_DIM))):
                 raise ValueError("v0.4 evaluation architecture differs from checkpoint")
             model_config.sam2_root = os.environ.get("SAM2_ROOT", model_config.sam2_root)
             model = SSTSAMTrackV04(model_config, params.cfg, initialize_pretrained=False)

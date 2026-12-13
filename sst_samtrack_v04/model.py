@@ -15,6 +15,7 @@ from .spectral import TCSAV04, ImplicitTCSAV04
 from .implicit_temporal import ImplicitQueryTemporal, TemporalHistory
 from .spectral_vit import SpectralViTEncoder
 from .interaction import StageBSSI, NonlinearGroupFusion
+from .spectral_sam_adapter import SpectralConditionedFoundationAdapter
 
 
 @dataclass
@@ -37,6 +38,10 @@ class V04Config:
     history: int = 4
     hivit_input_norm: bool = True
     revision: str = "legacy"
+    scfa_enabled: bool = False
+    scfa_type: str = "spectral_query"
+    scfa_inner_dim: int = 64
+    scfa_init_scale: float = .01
 
 
 @dataclass
@@ -55,6 +60,8 @@ class SSTSAMTrackV04(nn.Module):
         self.config = config
         if config.revision not in ("legacy", "implicit_slot"):
             raise ValueError("unknown v0.4 TCSA/SCTM revision")
+        if config.scfa_type != "spectral_query":
+            raise ValueError("only audited spectral_query SCFA is supported")
         cfg = cfg or baseline_cfg
         if (config.c_max != 25 or config.spectral_dim != 128 or
                 config.prompt_blocks != (5, 12) or config.group_count < 1 or
@@ -79,6 +86,9 @@ class SSTSAMTrackV04(nn.Module):
         self.sam_prior = SAMSpatialPrior(config.sam2_root, config.sam_variant,
                                          config.sam_checkpoint if initialize_pretrained else None)
         self.sam_injection = SAMTrackingInjection()
+        self.scfa = (SpectralConditionedFoundationAdapter(
+            spectral_dim=config.spectral_dim, inner_dim=config.scfa_inner_dim,
+            init_scale=config.scfa_init_scale) if config.scfa_enabled else None)
         if config.revision == "implicit_slot":
             self.query_temporal = ImplicitQueryTemporal(config.spectral_dim,
                                                         config.context_drop, config.history)
@@ -114,7 +124,13 @@ class SSTSAMTrackV04(nn.Module):
         _, g, _, h, w = groups.shape
         stems = self.hivit.encode_template_stem(groups.reshape(b * g, 3, h, w))
         stems = stems.reshape(b, g, stems.shape[1], stems.shape[2])
-        prior = self.sam_prior(spectral.sam_image)
+        if self.scfa is None:
+            prior = self.sam_prior(spectral.sam_image)
+        else:
+            prior, grid = self.sam_prior(spectral.sam_image, return_grid=True)
+            expected = spectral.sam_image.shape[-2] // 16, spectral.sam_image.shape[-1] // 16
+            if tuple(grid) != expected or spectral.native.shape[1] != expected[0] * expected[1]:
+                raise ValueError("template SAM FPN and native spectral grid differ")
         if self.config.revision == "implicit_slot":
             history = TemporalHistory()
             template_box = None
@@ -153,12 +169,22 @@ class SSTSAMTrackV04(nn.Module):
             raise ValueError("v0.4 requires 64+256 dense direct tokens")
         low = torch.cat((repeated.native, search_native), 1)
         vit = self.spectral_vit.prepare(repeated.native, search_native)
-        search_prior = self.sam_prior(search_sam)
+        if self.scfa is None:
+            search_prior = self.sam_prior(search_sam)
+        else:
+            search_prior, grid = self.sam_prior(search_sam, return_grid=True)
+            expected = h // 16, w // 16
+            if tuple(grid) != expected or search_native.shape[1] != expected[0] * expected[1]:
+                raise ValueError("search SAM FPN and native spectral grid differ")
         prior = torch.cat((state.sam_prior.repeat_interleave(t, 0), search_prior), 1)
+        if self.scfa is not None and (prior.shape != (b * t, nz + nx, 256) or
+                                      low.shape != (b * t, nz + nx, self.config.spectral_dim)):
+            raise ValueError("SCFA joint template/search token layout differs")
         vit_ends = (2, 4) if self.config.vit_depth == 4 else (6, 12)
         hivit_starts = (0, 5)
         hivit_ends = (5, 12)
         vit_start = 0
+        spectral_final = None
         for stage in range(2):
             visual = self.hivit.run_range(visual, hivit_starts[stage], hivit_ends[stage])
             vit = self.spectral_vit.run_range(vit, vit_start, vit_ends[stage])
@@ -167,14 +193,25 @@ class SSTSAMTrackV04(nn.Module):
             shared = low + self.deep_scale * self.vit_to_native(vit)
             grouped, vit = self.prompts[stage](grouped, shared, vit)
             if stage == 1:
-                prior_groups = prior[:, None].expand(b * t, g, nz + nx, 256)
+                if self.scfa is not None:
+                    # This is the final, reverse-BSSI-updated ViT state. Read
+                    # it once and reuse the same S for SCFA, fusion and SCTM.
+                    spectral_final = low + self.deep_scale * self.vit_to_native(
+                        self.spectral_vit.finish(vit))
+                    adapted_z = self.scfa(spectral_final[:, :nz], prior[:, :nz])
+                    adapted_x = self.scfa(spectral_final[:, nz:], prior[:, nz:])
+                    active_prior = torch.cat((adapted_z, adapted_x), 1)
+                else:
+                    active_prior = prior
+                prior_groups = active_prior[:, None].expand(b * t, g, nz + nx, 256)
                 grouped = self.sam_injection(grouped.reshape(b * t * g, nz + nx, 512),
                                               prior_groups.reshape(b * t * g, nz + nx, 256))
                 grouped = grouped.reshape(b * t, g, nz + nx, 512)
             visual = grouped.reshape(b * t * g, nz + nx, 512)
         visual = self.hivit.finish(self.hivit.run_range(visual, 12, 20))
         visual = visual.reshape(b, t, g, nz + nx, 512)[:, :, :, -nx:]
-        spectral = (low + self.deep_scale * self.vit_to_native(self.spectral_vit.finish(vit)))
+        spectral = (spectral_final if spectral_final is not None else
+                    low + self.deep_scale * self.vit_to_native(self.spectral_vit.finish(vit)))
         spectral = spectral[:, -nx:].reshape(b, t, nx, self.config.spectral_dim)
         fused, spectral, weights = self.group_fusion(visual, spectral, state.spectral.query)
         return fused, spectral, weights

@@ -63,8 +63,18 @@ def main():
         gradients[name] = any(p.grad is not None and torch.isfinite(p.grad).all().item()
                               and p.grad.abs().sum().item() > 0
                               for p in module.parameters() if p.requires_grad)
+    if model.scfa is not None:
+        gradients['scfa'] = all(p.grad is not None and torch.isfinite(p.grad).all().item()
+                                and p.grad.abs().sum().item() > 0 for p in model.scfa.parameters())
+    scfa_grad_norms = ({name: float(param.grad.float().norm()) if param.grad is not None else None
+                        for name, param in model.scfa.named_parameters()}
+                       if model.scfa is not None else None)
     frozen = model.hivit.backbone.pos_embed_x.detach().clone()
+    frozen_vit = model.spectral_vit.blocks[0].attn.qkv.weight.detach().clone()
+    frozen_sam = next(model.sam_prior.trunk.parameters()).detach().clone()
     trainable = model.head.predictor.conv5_ctr.weight.detach().clone()
+    scfa_before = ({name: param.detach().clone() for name, param in model.scfa.named_parameters()}
+                   if model.scfa is not None else None)
     torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.TRAIN.GRAD_CLIP_NORM)
     optimizer.step()
     torch.cuda.synchronize()
@@ -74,7 +84,13 @@ def main():
         'batch': args.batch, 'searches': settings.num_search,
         'domain_ids': sample['domain_id'].tolist(), 'num_bands': sample['num_bands'].tolist(),
         'loss': float(loss.detach()), 'stats': stats, 'gradients': gradients,
+        'scfa_grad_norms': scfa_grad_norms,
+        'scfa_parameter_delta_l1': ({name: float((param.detach() - scfa_before[name]).abs().sum())
+                                     for name, param in model.scfa.named_parameters()}
+                                    if model.scfa is not None else None),
         'frozen_unchanged': torch.equal(frozen, model.hivit.backbone.pos_embed_x),
+        'frozen_vit_unchanged': torch.equal(frozen_vit, model.spectral_vit.blocks[0].attn.qkv.weight),
+        'frozen_sam_unchanged': torch.equal(frozen_sam, next(model.sam_prior.trunk.parameters())),
         'head_updated': not torch.equal(trainable, model.head.predictor.conv5_ctr.weight),
         'aq_keys': aq['loaded_keys'], 'vipt_keys': vi['loaded_keys'],
         'elapsed_s': time.monotonic() - start,

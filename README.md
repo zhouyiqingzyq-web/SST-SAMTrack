@@ -95,3 +95,7 @@ The user approved preserving that run and then starting a fresh 1–30 v0.2 run 
 ## Ablation switches
 
 `model.target_condition`, `native_spectral`, `bssi`, `s_to_v`, `v_to_s`, `bssi_stages`, `temporal`, and `spectral_bias` are independently configurable. Use copies of the YAML files and keep data/schedule/seed identical across comparisons. SAM2 temporal weight transfer is not claimed: its 64-dimensional KV memory and one-head RoPE attention do not match the current 256-dimensional eight-head ROI-token SCTM.
+
+## v0.4 SCFA candidate (2026-12-13)
+
+The independent [SCFA revision report](docs/v04_scfa_revision/README.md) documents the explicit native-spectrum conditioning of SAM2 FPN tokens inside BSSI. The existing `implicit_slot` checkpoints and logs remain separate. Seven focused tests, strict old/new checkpoint reconstruction, a full-model zero-residual identity test, real GPU mixed-domain four-Search updates, 100 fixed-sample updates, a 200-sample Pilot, checkpoint continuation and one internal online diagnostic video per HOT2023 domain have passed. These diagnostics are not official validation performance. An independent 30-epoch Batch 4 run is **RUNNING** on physical GPU 2 at `output/v04_hot2023_implicit_slot_scfa_b4_gpu2/`; the configuration saves every epoch. See its log and [validation report](docs/v04_scfa_revision/validation_report.md) for observed progress and remaining work.

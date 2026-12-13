@@ -41,10 +41,14 @@ def _parameter_probe(model):
         temporal_probe = (model.query_temporal.encoder.visual_query.weight
                           if getattr(model.config, "revision", "legacy") == "implicit_slot"
                           else next(model.query_temporal.parameters()))
-        return {name: next(module.parameters()) for name, module in (
+        probes = {name: next(module.parameters()) for name, module in (
             ("tcsa", model.tcsa), ("bssi", model.prompts),
             ("sam_injection", model.sam_injection), ("head", model.head))} | {
                 "sctm": temporal_probe}
+        if getattr(model, "scfa", None) is not None:
+            probes["scfa_q"] = model.scfa.q.weight
+            probes["scfa_alpha"] = model.scfa.alpha
+        return probes
     return {
         "tcsa": next(model.spectral.parameters()),
         "bssi": next(model.backbone.interactions.parameters()),
@@ -160,6 +164,8 @@ def main():
                ("SCTM", model.query_temporal), ("CenterHead", model.head)) if hasattr(model, "hivit") else (
                ("TCSA", model.spectral), ("BSSI", model.backbone.interactions),
                ("SCTM", model.temporal), ("CenterHead", model.head))
+    if getattr(model, "scfa", None) is not None:
+        modules += (("SCFA", model.scfa),)
     for name, module in modules:
         values = [param.grad for param in module.parameters() if param.grad is not None]
         if not values or any(not torch.isfinite(grad).all() for grad in values):

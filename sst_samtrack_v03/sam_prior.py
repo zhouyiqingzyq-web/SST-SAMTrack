@@ -22,13 +22,15 @@ class SAMSpatialPrior(nn.Module):
         for parameter in self.parameters():
             parameter.requires_grad_(False)
 
-    def forward(self, image):
+    def forward(self, image, return_grid=False):
         if image.ndim != 4 or image.shape[1] != 3:
             raise ValueError("SAM prior requires [B,3,H,W]")
         # Autograd remains enabled so the TCSA SAM projection can learn
         # through frozen Hiera and FPN parameters.
         pyramid, _ = self.neck(self.trunk((image-self.pixel_mean)/self.pixel_std))
-        return pyramid[2].flatten(2).transpose(1,2)
+        feature = pyramid[2]
+        tokens = feature.flatten(2).transpose(1,2)
+        return (tokens, feature.shape[-2:]) if return_grid else tokens
 
     def train(self, mode=True):
         super().train(mode)

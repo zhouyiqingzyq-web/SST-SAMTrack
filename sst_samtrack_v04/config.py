@@ -20,7 +20,10 @@ def model_config_from_cfg(cfg):
         sam_checkpoint=os.environ.get("SAM2_CHECKPOINT") or item.SAM_CHECKPOINT,
         context_drop=item.CONTEXT_DROP, history=item.HISTORY,
         hivit_input_norm=item.HIVIT_INPUT_NORM,
-        revision=item.REVISION)
+        revision=item.REVISION,
+        scfa_enabled=item.SCFA_ENABLED, scfa_type=item.SCFA_TYPE,
+        scfa_inner_dim=item.SCFA_INNER_DIM,
+        scfa_init_scale=item.SCFA_INIT_SCALE)
 
 
 def model_config_from_checkpoint(saved):
@@ -31,4 +34,9 @@ def model_config_from_checkpoint(saved):
         raise ValueError("v0.4 checkpoint lacks full model configuration/state")
     config = dict(metadata["model_config"])
     config["prompt_blocks"] = tuple(config["prompt_blocks"])
+    # Historical v0.4 checkpoints did not contain SCFA parameters.
+    config.setdefault("scfa_enabled", False)
+    config.setdefault("scfa_type", "spectral_query")
+    config.setdefault("scfa_inner_dim", 64)
+    config.setdefault("scfa_init_scale", .01)
     return V04Config(**config)
