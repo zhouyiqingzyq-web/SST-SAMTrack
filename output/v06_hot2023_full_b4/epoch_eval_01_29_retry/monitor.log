@@ -1,0 +1,8 @@
+[2026-12-14T14:23:10+08:00] watching /data/zhouyiqing/tmp/SST-SAMTrack/output/v06_hot2023_full_b4/checkpoints/train/sst_samtrack/v06_hot2023_full_b4 (epochs 1-29); test on physical GPU 0
+[2026-12-14T14:23:16+08:00] epoch 1: checkpoint verified; evaluating /data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/HOT2023/validation on physical GPU 0
+[2026-12-14T15:10:28+08:00] epoch 1 PASS: AUC 57.76%, DP@20 80.14% over 87 sequences
+[2026-12-14T15:10:35+08:00] epoch 2: checkpoint verified; evaluating /data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/HOT2023/validation on physical GPU 0
+[2026-12-14T15:57:31+08:00] epoch 2 PASS: AUC 58.04%, DP@20 81.95% over 87 sequences
+[2026-12-14T15:57:42+08:00] epoch 3: checkpoint verified; evaluating /data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/HOT2023/validation on physical GPU 0
+[2026-12-14T16:44:01+08:00] epoch 3 PASS: AUC 53.71%, DP@20 75.96% over 87 sequences
+[2026-12-14T16:44:15+08:00] epoch 4: checkpoint verified; evaluating /data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/HOT2023/validation on physical GPU 0

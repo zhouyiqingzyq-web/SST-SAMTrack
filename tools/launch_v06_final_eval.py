@@ -21,6 +21,7 @@ def main():
     parser.add_argument('--min-epoch', type=int, default=30)
     parser.add_argument('--max-epoch', type=int, default=30)
     parser.add_argument('--monitor-name', default='epoch_eval_monitor')
+    parser.add_argument('--save-prefix', default='v06_full')
     args = parser.parse_args()
     if Path(sys.executable).resolve() != SST_PYTHON.resolve():
         raise RuntimeError('Use SSTtrack_newenv Python')
@@ -30,6 +31,8 @@ def main():
         raise ValueError('invalid evaluation epoch range')
     if not args.monitor_name.replace('_', '').isalnum():
         raise ValueError('monitor name must use letters, numbers and underscores')
+    if not args.save_prefix.replace('_', '').isalnum():
+        raise ValueError('save prefix must use letters, numbers and underscores')
     config = PROJECT / 'experiments/sst_samtrack' / (args.config + '.yaml')
     for required in (config, args.run_dir, VALIDATION, SAM2_ROOT):
         if not required.exists():
@@ -48,7 +51,7 @@ def main():
     command = [str(SST_PYTHON), '-u', 'tools/monitor_epoch_eval.py',
                '--run-dir', str(run_dir), '--config', args.config,
                '--tracker-param', args.config, '--checkpoint-type', 'SSTSAMTrackV06',
-               '--dataset-name', 'sst_hot2023_all', '--save-prefix', 'v06_full',
+               '--dataset-name', 'sst_hot2023_all', '--save-prefix', args.save_prefix,
                '--test-root', str(VALIDATION), '--sam2-root', str(SAM2_ROOT),
                '--python', str(SST_PYTHON), '--gpu', str(args.gpu),
                '--min-epoch', str(args.min_epoch), '--max-epoch', str(args.max_epoch),

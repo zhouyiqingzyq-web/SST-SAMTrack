@@ -56,7 +56,19 @@ At the user's request, a second independent monitor was started for **epochs 1�
   --monitor-name epoch_eval_01_02
 ```
 
-Its progress and metrics appear under `$SST_SAVE_DIR/epoch_eval_01_02/`; prediction files use distinct `v06_full_ep0001` and `v06_full_ep0002` names. The following manual rerun is only for epoch 30:
+Its progress and metrics appear under `$SST_SAVE_DIR/epoch_eval_01_02/`; prediction files use distinct `v06_full_ep0001` and `v06_full_ep0002` names.
+
+Both first attempts failed when an online prediction was clipped to zero width or height. After the one-pixel online crop guard was added, a fresh detached monitor was started on GPU 0 to retry epochs 1–2 and evaluate later saved epochs 3–29. It uses separate status and prediction names, leaving the failed logs and the epoch-30 monitor intact:
+
+```bash
+"$SST_PY" tools/launch_v06_final_eval.py --config v06_hot2023_full_b4 \
+  --run-dir "$SST_SAVE_DIR" --gpu 0 --min-epoch 1 --max-epoch 29 \
+  --monitor-name epoch_eval_01_29_retry --save-prefix v06_full_retry
+```
+
+The active monitor log is `$SST_SAVE_DIR/epoch_eval_01_29_retry/monitor.log`. The official validation results must be read from completed `epoch_NNNN/metrics.json` files; a `RUNNING` status or partial prediction files do not provide a valid AUC/DP@20.
+
+The following manual rerun is only for epoch 30:
 
 ```bash
 export SST_CKPT="$SST_SAVE_DIR/checkpoints/train/sst_samtrack/v06_hot2023_full_b4/SSTSAMTrackV06_ep0030.pth.tar"

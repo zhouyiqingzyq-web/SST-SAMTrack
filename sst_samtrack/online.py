@@ -55,7 +55,7 @@ class OnlineTracker:
         half_side = 0.5 * self.search_size / resize_factor
         xywh = clip_box([float(cx + cx_prev - half_side - 0.5 * w),
                          float(cy + cy_prev - half_side - 0.5 * h), float(w), float(h)],
-                        image.shape[-2], image.shape[-1], margin=0 if v06 else 10)
+                        image.shape[-2], image.shape[-1], margin=1 if v06 else 10)
         box = box_pixel_xyxy(torch.tensor(xywh, device=image.device, dtype=image.dtype))
         global_norm = box / box.new_tensor([image.shape[-1], image.shape[-2], image.shape[-1], image.shape[-2]])
         final_local = image_to_crop(global_norm, extent).clamp(0, 1)
