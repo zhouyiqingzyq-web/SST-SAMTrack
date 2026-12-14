@@ -1,0 +1,838 @@
+{
+  "snapshot_time_cst": "2026-12-14T20:34:23.674634+08:00",
+  "archive": "docs/v061/log_snapshots/2026-12-14_2034_CST/v061_noncheckpoint_outputs.tar.gz",
+  "archive_sha256": "3929124a90a598450d1df09790aa74e4b24ed818cc7a70ca3a0019fae10f315f",
+  "files": [
+    {
+      "path": "output/v061_e6_hot2023_full_b4/environment.json",
+      "bytes": 400,
+      "sha256": "2f8365324b20cd76b8e95dd12c406913229b335dae090c963b6baf155502c9af"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/epoch_eval_01_02/epoch_0001/metrics.json",
+      "bytes": 33688,
+      "sha256": "c9e23eecafe28b9915d1b296454ad117892f1f8f2e7e3df65385cd5502483239"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/epoch_eval_01_02/epoch_0001/metrics.log",
+      "bytes": 1090,
+      "sha256": "322cad42f1f2a90f45a71214d7c5301bd71f0af9183c9abfac0bb32644c0c02a"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/epoch_eval_01_02/epoch_0001/status.json",
+      "bytes": 985,
+      "sha256": "a08d4667f8b4a464be7988241c2b39f55a2e73c8cd3dc2f892e813011d204a33"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/epoch_eval_01_02/epoch_0001/test.log",
+      "bytes": 5591568,
+      "sha256": "146255860b07d6b1cc4f936ad05d1695dca8523dfe1f45cfc42e4adb2e171dce"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/epoch_eval_01_02/epoch_0002/status.json",
+      "bytes": 833,
+      "sha256": "b92028ed2ca2d1622db3cf950d503bab0abbcdfee8b7b7336a1c4c2d3480901b"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/epoch_eval_01_02/epoch_0002/test.log",
+      "bytes": 3021201,
+      "sha256": "463106502a77d391a2551c304080e4442af7e4b977a9498edce6cd4bfa787563"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/epoch_eval_01_02/launch_metadata.json",
+      "bytes": 1198,
+      "sha256": "30b53aaa88115e49249bbe6b3f167a5a9e13210fc71cd175ecfe6288fbe81258"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/epoch_eval_01_02/monitor.log",
+      "bytes": 585,
+      "sha256": "2b02ad3e7f70b0b468e6ed0dfcee8fd52b26bec99d10a77037e69aadab1ff8bc"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/epoch_eval_monitor/launch_metadata.json",
+      "bytes": 1203,
+      "sha256": "f67361115206a036be62044b97636ce01b1d1056106e41f40789a9d7ad38ddcd"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/epoch_eval_monitor/monitor.log",
+      "bytes": 196,
+      "sha256": "13fae988a9e96c7c50737c3aad3fcd2f837a3c177b2f6a4094764d6348db957c"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/launch.log",
+      "bytes": 248620,
+      "sha256": "31efe841000647f489ec44122390087b2b0c5d5ddfde6f02e4ba080013688eb3"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/launch_metadata.json",
+      "bytes": 553,
+      "sha256": "ff030e0ebb3d700f491d57a669223ef3c8046316d0542f0783f54cb8ff2279e1"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/logs/sst_samtrack-v061_e6_hot2023_full_b4.log",
+      "bytes": 72340,
+      "sha256": "3b1e9177f606fef8e5d97cdbcbfb0fe80c734bbe9aa10b257cbaa3d66e3dbc0b"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__basketball3.txt",
+      "bytes": 10852,
+      "sha256": "9c4eeeb6740929073d7c708cc4eece3e8eb6a1d71c9b63c7c8a8d5b7be9cdf0e"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car11.txt",
+      "bytes": 1413,
+      "sha256": "66d289a08a30d57766024b083bf6f625574544623734b3a4c3bf46040c3b209f"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car12.txt",
+      "bytes": 2554,
+      "sha256": "40e3608fb4da9572217909ca30d17585741727337e8722ddf7da8fb2d6a344e4"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car49.txt",
+      "bytes": 1973,
+      "sha256": "45d433aad3afefc22b55f2eeda4037968cb9b205e1ec0c056e5728100061c093"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car50.txt",
+      "bytes": 1958,
+      "sha256": "c442e8e05bd751dc19aa3ea5bbf489a30939c1b50b480d9c14debfd00592931a"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car51.txt",
+      "bytes": 1408,
+      "sha256": "11e9b5eea6f7c2b13a78d11d97f872e947783ba50b82a6276ba1335a1f41f937"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car52.txt",
+      "bytes": 1263,
+      "sha256": "d28ce331044cce78201ac8de01b80f1dbd0ff28c01bdfc2c92d0fbe31374c732"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car53.txt",
+      "bytes": 1942,
+      "sha256": "598a388f938ac66f20335dd24f5e772b4c21b69d3e80168223b9e2f6d719a687"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car59.txt",
+      "bytes": 2519,
+      "sha256": "918b3176b8d9ffc3f6928da3f90c457b10fb6964729f1db0adb07475a257ce75"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car60.txt",
+      "bytes": 1091,
+      "sha256": "c148287ceaf7b50a53a5890bd25de339bb9daa1de54216ffff0f4bc56343c2cd"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car61.txt",
+      "bytes": 1716,
+      "sha256": "b40d4d5ac50a79281627bde6a9ee41bb96f7396aeb2623c93b44a39cadf62128"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car62.txt",
+      "bytes": 1988,
+      "sha256": "22ea0b2497b61f5d28b8359d98f021d4e55f14c1aac4dcc046eb388d4258c4fa"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car63.txt",
+      "bytes": 2046,
+      "sha256": "be8caa7c60a87d6ca916135b7a6bcca8ab1eea6d2bdbdbe564bb96c980b8eaeb"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car64.txt",
+      "bytes": 940,
+      "sha256": "0d699c15bf29f7af70c44d3974b6d55dd698024ed265c1917216d356ab936c3c"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car76.txt",
+      "bytes": 1946,
+      "sha256": "1e441a9c9a525e114c84307df8c176a7ca3e0d95a721edd673361703361c1b78"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car77.txt",
+      "bytes": 1314,
+      "sha256": "3732d7c3b8407908e5842d01bf800475c2ee178977a932793c79e505990d0b85"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car78.txt",
+      "bytes": 1684,
+      "sha256": "3f9e298458d8552d92444c9871a34591bf01511f8e75610156ffe5da7534f6ce"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car79.txt",
+      "bytes": 1846,
+      "sha256": "2d46c575fbfbc5e8397e4531a8f3e921221c182d5420594a873965beec8616f7"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car80.txt",
+      "bytes": 2296,
+      "sha256": "8a979827dfb531e6ed9409b88b9921f76a5bcb8f5a4f100dc003464eecdc753a"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car81.txt",
+      "bytes": 1565,
+      "sha256": "44b8505834d3748b617c082bdbce41338b940a3e782f325e406d872640f2f04e"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car82.txt",
+      "bytes": 1470,
+      "sha256": "282b88c7968a3ed2c7bd9fe4810a4e4b17de891c03a013e1a9dc77fe620e2207"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car83.txt",
+      "bytes": 1692,
+      "sha256": "322aac2944bb7f457b453cd5bd113a9fc37a170416cb6bf1d80f176059f527e6"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car84.txt",
+      "bytes": 2464,
+      "sha256": "29e0e90b09828ed1fcca5372f20295d78e9386e9d57683a5c2fda91708413e98"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__car85.txt",
+      "bytes": 2168,
+      "sha256": "426c128cf7717825be3b1a5f891ec8ef1236999be4f2df524730ebbd4d536d55"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__pedestrian7.txt",
+      "bytes": 3547,
+      "sha256": "e529efac52818b084694783e02d5846d2d32462447bc8eb307acd64a3021c599"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__rider11.txt",
+      "bytes": 1995,
+      "sha256": "f3615c8b20a4cdec8cca714d912177a25d72081adb0a9ae34c96578f54ffb73c"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__rider16.txt",
+      "bytes": 2572,
+      "sha256": "23ccd285ee0701909e3cfd435e1ee31bded0a025d5083632c4afe1a0f4a934b0"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__rider17.txt",
+      "bytes": 2123,
+      "sha256": "f77e5ed7d4563611ee4726a1bf69fd5e966bfe2d1dccdac8de273bcd8c4b7485"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__rider18.txt",
+      "bytes": 1678,
+      "sha256": "64a8bebf71e7ac52d70354d21ee7888e8fc97035668a0bde1074cf11aec1b286"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/nir__rider19.txt",
+      "bytes": 2220,
+      "sha256": "e495f2dcf1264adeb80f4639bb276e0177f702b54f8adefe062a437f505b77a0"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/rednir__ball&mirror9.txt",
+      "bytes": 3465,
+      "sha256": "ffcda4da75805aa086902097eaa93cd2e7203897de13931a6e232664aa0e3a18"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/rednir__cards16.txt",
+      "bytes": 5561,
+      "sha256": "94970147c04c8cb2989ce21788fc0a70510a432fb14f9693b8a3456b75b8edc2"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/rednir__cards19.txt",
+      "bytes": 4171,
+      "sha256": "e9af18114a0fcd00f4e28dc7bbfececc9b99cba06b948227e561b1fa392a1e9f"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/rednir__dice2.txt",
+      "bytes": 6047,
+      "sha256": "92af2d98198d11f5e257e42e2200ce3740769295f67297ca4fc2c542be456121"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/rednir__duck5.txt",
+      "bytes": 4229,
+      "sha256": "da5cead0f3df81745c27ab753b970c35829fcf3c43c00098bb3c2816eee68f48"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/rednir__partylights6.txt",
+      "bytes": 3427,
+      "sha256": "c87adaddcfea7dc746746a033c081d118825cda12bd2ed9b7625eaa32cdafcc5"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/rednir__pool10.txt",
+      "bytes": 3101,
+      "sha256": "7c8d2ed77691be26ad32e024bf85b9b4f771d7280009b37e26072c9836077d05"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/rednir__pool11.txt",
+      "bytes": 3330,
+      "sha256": "affd10926419caed940a06a0870d4170edcf2e591e9ced967d8f99b9cdc272ec"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/rednir__rainystreet10.txt",
+      "bytes": 3792,
+      "sha256": "216e69d2640b093cdd5b9b650225939b4f4b10dbd1be5b58d69d539e4d8db557"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/rednir__rainystreet16.txt",
+      "bytes": 5461,
+      "sha256": "26eca4a99182b0202bf4a8669fc9c694aa6ec9073a45e73ce81febacd96bac0f"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/rednir__whitecup1.txt",
+      "bytes": 5491,
+      "sha256": "62c339417abe32d069f3c05349804d3681a9cdfa55a8372bebe9d2fcd397d60d"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__ball&mirror9.txt",
+      "bytes": 3490,
+      "sha256": "00a5fe3635854f655107f4d0562684255b7bd3db70a2450b334d0872ca2c4ca0"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__ball.txt",
+      "bytes": 8157,
+      "sha256": "621db646126b34d5c1718c540e201d1489a2141ef7b8e9adec4ca880f5f7d04f"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__basketball.txt",
+      "bytes": 2497,
+      "sha256": "a68d7e15adbd6e59134719388a021716f8847c42f41e084ca0007bc31ae26ad2"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__board.txt",
+      "bytes": 5938,
+      "sha256": "4265af52c8915cb866a5dec612cb1bb445f7cb704c0d540f7303b0d9fb7c6365"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__book.txt",
+      "bytes": 7803,
+      "sha256": "b3603f5e5f4e640bcd739521122100aa7865a626478498cacfc55201f13969a5"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__bus.txt",
+      "bytes": 1662,
+      "sha256": "e3ac3bb7d597d8253ffbe000349b118acefceb90c902ac79b602e455e75f95ed"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__bus2.txt",
+      "bytes": 3912,
+      "sha256": "7ee2ab6dd86b1598bdbc173677b22ae0384e05dd31f957a9315efabab407d077"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__campus.txt",
+      "bytes": 12252,
+      "sha256": "510a5bbaf8378d80e22b1d333ffca1cb6d1aff268941e9ac811b90595a586570"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__car.txt",
+      "bytes": 1307,
+      "sha256": "fc4d7d113ea3abee053871dfe5af2466fe8aadc940c0f00889bc46a09d32814d"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__car2.txt",
+      "bytes": 1679,
+      "sha256": "2ccef78100800ae2019af2c429fe1a4d534d78ff9778965be6c897ef9f16bc9d"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__car3.txt",
+      "bytes": 4644,
+      "sha256": "e69869dc9f71679c79a9d88fdeb12057f067e8cdeb39e60d0d3ff2422f5d61de"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__card.txt",
+      "bytes": 12086,
+      "sha256": "5cb3db51d7a7cdec0560454ba2d8ab288971cc3a3ac21a84a6fe3f2d967a5c8c"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__cards16.txt",
+      "bytes": 5515,
+      "sha256": "6159ede166d780ded6dc1beb8ad7b92506fe971c509ea8bf8298e257e15de147"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__cards19.txt",
+      "bytes": 4180,
+      "sha256": "6c29ef5f5cd1e76a12b6929f71b4b24bc7700cb9f73a5e830b53f15bc6c5f944"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__coin.txt",
+      "bytes": 1900,
+      "sha256": "5f0fabbb3efd953241512e52ef9b8aba5fc90b00346cb99530cd73e8bc14f2b1"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__coke.txt",
+      "bytes": 9508,
+      "sha256": "78574918ac4a9b7975a105f0f53eeef916a9d37a7da95981c887282619d2a5c7"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__dice2.txt",
+      "bytes": 6300,
+      "sha256": "8bf69200edbd0dcaeb3639bb061f5d25e27156724fa8cb8436f7419167484e7e"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__drive.txt",
+      "bytes": 9072,
+      "sha256": "c6f85b0053a8a747bf38fe78bdbe8582d7dfe69dbe08d444c58a27a9a935b991"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__duck5.txt",
+      "bytes": 4241,
+      "sha256": "b99f276a98ead711f39f1a83c23675b9d4d67bff01fc9b99822d1d35e0aea184"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__excavator.txt",
+      "bytes": 6626,
+      "sha256": "7ee08b892d5de4917b0419820460505a617d01781f7ceb2e8f8a76195e61a67f"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__face.txt",
+      "bytes": 3633,
+      "sha256": "713faa4b801ee0e8faa1bba4efab9219faa92278b8221451352c7bed76b0a5a9"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__face2.txt",
+      "bytes": 14443,
+      "sha256": "26c63b46503efa1dd6e670b1ba97a9b060474ec0e3609c57197a044cb37a66e6"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__forest.txt",
+      "bytes": 6890,
+      "sha256": "770d44b5b99a39a77163b468e965f5f7d1a00e499038bd6fbd1ff49d33d172dd"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__forest2.txt",
+      "bytes": 4719,
+      "sha256": "34214eb0cb315b8e92128bfda7ba8e134f549600d7c2c7cd3585a5eda150fb35"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__fruit.txt",
+      "bytes": 7431,
+      "sha256": "88a7049eececd8ad07501e83305e7a18b4e6e6d23ff86323edf88d24627870b4"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__hand.txt",
+      "bytes": 2561,
+      "sha256": "d781d2fb59b43b12851e663132bd7117545a8cfabaf26bee9aa80611cfa4cb7b"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__kangaroo.txt",
+      "bytes": 1603,
+      "sha256": "7d328f04a212284f65c84ceed376e4e0900fdd03870e649b21ef2cb2935c98f3"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__paper.txt",
+      "bytes": 3613,
+      "sha256": "79b6cc8c656ccf06349dff31d7eb5ba483fdfde1a9bca16ad8be8791b0a9247c"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__partylights6.txt",
+      "bytes": 3418,
+      "sha256": "8aeb303cee822f758f431bf3a96b83ee14aab178743912c00a004e8bebbecbab"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__pedestrain.txt",
+      "bytes": 3857,
+      "sha256": "4fb4b5dd2d8ebe3e48bc39cc0c8d348102a246378aab6e49b7ba863fcd181f48"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__pedestrian2.txt",
+      "bytes": 5082,
+      "sha256": "1c43dfbea6a559523928c8e839041d56c2c039a496827f6140911e67526b911d"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__player.txt",
+      "bytes": 12621,
+      "sha256": "5cbe47505daf212814fb87ffd8220c38e9c471f3a1047a4d618388e73e295f6f"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__playground.txt",
+      "bytes": 11339,
+      "sha256": "05d84e5f8896ec8ccd02107dd571f0238b95268a592e1d40b387945b9c0b1c1b"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__pool10.txt",
+      "bytes": 3147,
+      "sha256": "db6eb118020adc195fd3aa5e27ebaad1b46be30aad79763de0f0419109a3990c"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__pool11.txt",
+      "bytes": 3146,
+      "sha256": "23564c13f57904621b5e89bc093c210d4c76df33128c45c6db4c888cddf000f7"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__rainystreet10.txt",
+      "bytes": 3792,
+      "sha256": "354d7981f370993d90920c17d0fdac8635000d3edd8eaac9df6c4a79f376a3bc"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__rainystreet16.txt",
+      "bytes": 5388,
+      "sha256": "a1f2fdca4ee3a0f27106847ad0e84eab08b746e95ac249293c8a18ccc0895ab9"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__rider1.txt",
+      "bytes": 4703,
+      "sha256": "dfcba1bd385a5afa42835eae871c0b46d8e626d362a4c2e239f3953d0f5ca9f9"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__rider2.txt",
+      "bytes": 2939,
+      "sha256": "1c8e36e535ef173bd26194e00abce34397e208cb23cd12f7a0658a87d28beb3f"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__rubik.txt",
+      "bytes": 6838,
+      "sha256": "53d26fdaea8719ef625e23ca8d577e7a69a2935840c81f687ebec3c453fe5b4c"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__student.txt",
+      "bytes": 5217,
+      "sha256": "8142b4a2420dc6534b64934fbb9c977bf5b95ef002004eec2a3faf820adbc0c2"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__toy1.txt",
+      "bytes": 4534,
+      "sha256": "c281e454c6f75856189092ba26480c54e22a2956c957011a3c8b998f87187f71"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__toy2.txt",
+      "bytes": 7715,
+      "sha256": "acfa40ef9ecec0ec29ae852efa290be3f89e3eb100e735a519a6712a6ee8c2df"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__trucker.txt",
+      "bytes": 3101,
+      "sha256": "040afe4e6b586fdcee9239bdd6265a2f74564a1bf2da38cb546ac751ba0c9db5"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__whitecup1.txt",
+      "bytes": 5461,
+      "sha256": "6e6a987fa419c60c06ba4a51c2f9dcb0cce7223092b0c5f020f46b716c2a9167"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0001/vis__worker.txt",
+      "bytes": 14989,
+      "sha256": "4ef9e321afb7a29a6bb303ab4791869576d987f99452b7f7bb7e48f029def101"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/rednir__ball&mirror9.txt",
+      "bytes": 3492,
+      "sha256": "a24daca1fce0912e62df4aaa3acff815f86807553e0ae0ba78bfd8583de541e8"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/rednir__cards16.txt",
+      "bytes": 5794,
+      "sha256": "f622a4b9635a45770d849243db2756e5dc600dc729c1a2314695d76ca1d7fcc6"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/rednir__cards19.txt",
+      "bytes": 4158,
+      "sha256": "a3473c5f143f7cb500dbf6ac8b56d4e995ee5dc148f5b5625aeba8c66cc1aa0e"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/rednir__dice2.txt",
+      "bytes": 6045,
+      "sha256": "7fc3361fe83bee7cacca2e16a1442a3383a2ccde05dd4d0ec1c2be47831163ce"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/rednir__duck5.txt",
+      "bytes": 4223,
+      "sha256": "a29dd2df21a912f54966089ca105d4ffede851004c50f69d27a38bcd9313539e"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/rednir__partylights6.txt",
+      "bytes": 3422,
+      "sha256": "08473bcce25fd17f46f4cc29aa5254134065536229ec0f4d2be0cb4fa61637ed"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/rednir__pool10.txt",
+      "bytes": 3319,
+      "sha256": "aa429939bd6a17f22f6de648d981de50a72e89870ec8c9f6838a883fd8601842"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/rednir__pool11.txt",
+      "bytes": 3251,
+      "sha256": "5ef7ebaeda3a3de9fa645ccb79c79df48fe6cb5401ed6a1e39dc20fb32d1560c"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/rednir__rainystreet10.txt",
+      "bytes": 3793,
+      "sha256": "b028d644b311bdc45d3cc097c9eeecba49060ca5c03d17747bb999756d129f08"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/rednir__rainystreet16.txt",
+      "bytes": 5406,
+      "sha256": "6b4d7aeaa24f769ed7a12af9de4a9caab913526802d27aa367c7aecce5b30dc0"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/rednir__whitecup1.txt",
+      "bytes": 5483,
+      "sha256": "1147d39175c37b89d045a314dc356a2b601ba6ff7952d905b9db083e27cd7c2f"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__ball&mirror9.txt",
+      "bytes": 3490,
+      "sha256": "7b7b976d9a20059b25be440d2e3775d07e643a327130286c6956062db29384d9"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__ball.txt",
+      "bytes": 8158,
+      "sha256": "7f18ee78c172ce88d3909aaa3c24c74c17978a32755d400292c722eff2af4600"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__basketball.txt",
+      "bytes": 2486,
+      "sha256": "c6b49dc27155729841c8b7c774f5b2cdd464607c0cec3474af4e3213e350c023"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__board.txt",
+      "bytes": 5936,
+      "sha256": "6b21119ddf311c9fb51f22780dfb19da7d9a7d62885b7ff76232821920d559d8"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__book.txt",
+      "bytes": 7799,
+      "sha256": "cf21f0392e12ddf438720fc451f2c942125d494fd86b088e11b946407fb4563b"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__bus.txt",
+      "bytes": 1663,
+      "sha256": "5a20a3d880cdb17b90af68a9e3e7973106466065e0a35d06651beed4343e24c2"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__bus2.txt",
+      "bytes": 3912,
+      "sha256": "dc208f1c9995c3c3985ecd4e89898b086a4d3bcf4b89533026d4dcc8f6e91e4a"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__campus.txt",
+      "bytes": 12261,
+      "sha256": "621e60642f0702e6eba78f801a4bccbea19b730f8401d862898a705cbe8778aa"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__car.txt",
+      "bytes": 1310,
+      "sha256": "ddec4faefbcbaa2ddaa1112576633c96d9c69554a0757abd658813ce9890e174"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__car2.txt",
+      "bytes": 1685,
+      "sha256": "e18d220f839fe42e5d021232682c313b54dfc1e05c1a1d71ced0fc505ef2cc31"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__car3.txt",
+      "bytes": 4588,
+      "sha256": "b69af53487642f5fc1affd0669a79f0aef187a6f1c0741c5c9e550e5a962bf51"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__card.txt",
+      "bytes": 12084,
+      "sha256": "f1bdd82357fdac9697277234f4bf44afc63b5c2fdd0124096f7fd33efafe2a48"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__cards16.txt",
+      "bytes": 5625,
+      "sha256": "d4a86e3703368829da7522e15e00327e351375aed9b6aadccc54ad900aa76dc7"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__cards19.txt",
+      "bytes": 4161,
+      "sha256": "925ef25876758d53eb5298826ab3ecc1f90019d90054a51de625f1b4ae6abdb6"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__coin.txt",
+      "bytes": 1906,
+      "sha256": "25d238d8a247827130157793350cb9870230833949deec308c3077c9ecb687a9"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__coke.txt",
+      "bytes": 9542,
+      "sha256": "64b1b2707012f8afd3aa0b19932861381090e4777307ad380c7813f4b1f4d88f"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__dice2.txt",
+      "bytes": 6300,
+      "sha256": "5467108bc074eda20c6fdcfadf25a54913d44b89d5653631b0915c629a6784f9"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__drive.txt",
+      "bytes": 9081,
+      "sha256": "f01d15e10a83b1c019c3ca35677e3c80da1695956bc676dd09cfad346f8cd816"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__duck5.txt",
+      "bytes": 4222,
+      "sha256": "9fd32b2b26d804355ec220623df54e0bcdcf8bb6e4a1e19ba5b2f370ff751fa4"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__excavator.txt",
+      "bytes": 6534,
+      "sha256": "05a09072c86d01caf3ab3576485b1a7c266a19ec64e97302b99e93f8626e6c6d"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__face.txt",
+      "bytes": 3632,
+      "sha256": "8805589b9f8a8e96048ce69be02c1ffed367322fb3245e71a9fbac75c54d83e5"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__face2.txt",
+      "bytes": 14443,
+      "sha256": "43c7b1c3ce937923740d09afc5febe66a62fe9824224dba3ee916486e35a75d1"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__forest.txt",
+      "bytes": 6890,
+      "sha256": "f71c146d05bfb26ab934cdb7df56bec73d9c8a3f2e423c646360b2255a78a888"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__forest2.txt",
+      "bytes": 4719,
+      "sha256": "0a6fa38cf387e80271461ae8e0b48eb13968f3a88c4133f545ffa9d72f4157f5"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__fruit.txt",
+      "bytes": 7389,
+      "sha256": "4133437840fef7eadcc3d89650734a96d46669ab8ac3f27f71e6c1f57eb7bb71"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__hand.txt",
+      "bytes": 2538,
+      "sha256": "9b6e7e6484dfff97ad4fcd292488c31254ff9afbda8de056c4507776b3a29fc1"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/test/tracking_results/sst_samtrack/v061_e6_hot2023_full_b4/sst_hot2023_all/v061_e6_ep01_02_ep0002/vis__kangaroo.txt",
+      "bytes": 1603,
+      "sha256": "72dacb50bbd4ca7ab0c87fe519bb44a362c045fe9c94419a21a1db024988a9b7"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/v061_aqatrack_mapping.json",
+      "bytes": 328,
+      "sha256": "b5abc17cd5b03974c6a7e33eb231eabd3dc970bcdb5c1e4e6ab37b45076430ce"
+    },
+    {
+      "path": "output/v061_e6_hot2023_full_b4/v061_vipt_mapping.json",
+      "bytes": 11415,
+      "sha256": "90a9898df26fd17c38965dac73e29a0625a89d30443241e0f064e83b14936018"
+    },
+    {
+      "path": "output/v061_e6_pilot_b4/launch.log",
+      "bytes": 21221,
+      "sha256": "451af47ee89c952b411f01027257dc2663f9b56059b2f595bedf56c4479de2b8"
+    },
+    {
+      "path": "output/v061_e6_pilot_b4/logs/sst_samtrack-v061_e6_pilot_b4.log",
+      "bytes": 480,
+      "sha256": "7e2373c419acaedeb83d8a83b79b6c47c8b5e0a9d50a42feece30b484c285900"
+    },
+    {
+      "path": "output/v061_e6_pilot_b4/resume.log",
+      "bytes": 21046,
+      "sha256": "7f831d654eb1341ee6a908a8f427769ccd28204d85b2debcd8511ed45f6f7140"
+    },
+    {
+      "path": "output/v061_e6_pilot_b4/test/tracking_results/sst_samtrack/v061_e6_pilot_b4/sst_hot2023_all/v061_pilot_runner_smoke/nir__car64.txt",
+      "bytes": 941,
+      "sha256": "59ebcbe31229f503ef612169da2f3ab8838872a455bd7b88c035aefb6a47ab7c"
+    },
+    {
+      "path": "output/v061_e6_pilot_b4/v061_aqatrack_mapping.json",
+      "bytes": 328,
+      "sha256": "b5abc17cd5b03974c6a7e33eb231eabd3dc970bcdb5c1e4e6ab37b45076430ce"
+    },
+    {
+      "path": "output/v061_e6_pilot_b4/v061_vipt_mapping.json",
+      "bytes": 11415,
+      "sha256": "90a9898df26fd17c38965dac73e29a0625a89d30443241e0f064e83b14936018"
+    },
+    {
+      "path": "output/v061_validation/cstp_enhanced_gpu2_b4.log",
+      "bytes": 17040,
+      "sha256": "e5f510fa585ee12c9ed76809f9416564c093436aea4bda4e70785b7d7c64c5b4"
+    },
+    {
+      "path": "output/v061_validation/cstp_enhanced_online_gpu3.log",
+      "bytes": 632,
+      "sha256": "afbbba69ca64e6eea8ed17bdb64fbac21b6befdb564e0b10fff6bc0a4dfdcbc9"
+    },
+    {
+      "path": "output/v061_validation/e2_gpu3_b1.log",
+      "bytes": 13758,
+      "sha256": "05911acb4bdf39f1f75d90b3f95ba5f06d7a216568edcbd4e986715acbb8fe73"
+    },
+    {
+      "path": "output/v061_validation/e6_bssa_diagnostics_gpu2.log",
+      "bytes": 17798,
+      "sha256": "de6d6f6274db48cea109b6b3aabe4bdd815b07cf2eb651180a2685c3e4885946"
+    },
+    {
+      "path": "output/v061_validation/e6_cg0_gpu3.log",
+      "bytes": 16420,
+      "sha256": "e7aed90940d7ec693d9200812af7f028ee31567631206cd1e9558e9592467547"
+    },
+    {
+      "path": "output/v061_validation/e6_gpu3_b1.log",
+      "bytes": 16418,
+      "sha256": "dd639d63d9af5c8b52ebcdd94cf9c02c0bb3449aa16062d322a032fcd4c5bcdc"
+    },
+    {
+      "path": "output/v061_validation/e6_gpu3_b2.log",
+      "bytes": 16420,
+      "sha256": "3060b3604f3604aa8d63d5c83a4d3465aa7add3958d6e47a69568865c9c8c67f"
+    },
+    {
+      "path": "output/v061_validation/e6_gpu3_b4.log",
+      "bytes": 16428,
+      "sha256": "a55e712c4b5ca9c17ef0b10b51e180b909713523983187504839115fb15548bb"
+    },
+    {
+      "path": "output/v061_validation/e6_online_gpu3.log",
+      "bytes": 632,
+      "sha256": "a66825048c2e6c4362417e9cba1d0b33ffb35e759df392694bab86eb892aeed2"
+    },
+    {
+      "path": "output/v061_validation/e6_overfit100_gpu3.log",
+      "bytes": 17874,
+      "sha256": "ceb20f3e3d00b75b06cb25f80846da277afd1954860368e9649055108339c5c7"
+    },
+    {
+      "path": "output/v061_validation/e6_pilot_online_gpu3.log",
+      "bytes": 873,
+      "sha256": "3f92315644b19cd29a397b4f2a7274206a3586e3bfe43d6af8d3ddee20652567"
+    },
+    {
+      "path": "output/v061_validation/e6_pilot_runner_smoke_gpu3.log",
+      "bytes": 13696,
+      "sha256": "c9dd34bfe3233f41da2b4c572176c75d1969a43f1b00591cdbefa0765f7d1437"
+    },
+    {
+      "path": "output/v061_validation/parameter_counts.log",
+      "bytes": 30572,
+      "sha256": "7053194fac7b0e6efb75ac084e71300c123e5a2d362294169bdb79509b816226"
+    },
+    {
+      "path": "output/v061_validation/unit_regression.log",
+      "bytes": 1075,
+      "sha256": "493bdb733164c0788b37167746de0b3df95b1ad0b009d54d6765610d414e8ed9"
+    },
+    {
+      "path": "output/v061_validation/v061_cstp_enhanced_b1_gpu3.log",
+      "bytes": 15671,
+      "sha256": "afa9fd4b0dba86f23cb5f0316bea05cc35806a9c174cede4280c4d5baf632140"
+    },
+    {
+      "path": "output/v061_validation/v061_e3_top12_legacy6_b1_gpu3.log",
+      "bytes": 16781,
+      "sha256": "c1ba4a765831daa8afeb1035f8f8a131db79c68941d726f8de09ee6b573a7c70"
+    },
+    {
+      "path": "output/v061_validation/v061_e4_top12_uniform6_b1_gpu3.log",
+      "bytes": 16413,
+      "sha256": "9f9b29fc7137a2646b498c37faf11e7b0c894644d6e9d83ff8ea257bddbdc1ce"
+    },
+    {
+      "path": "output/v061_validation/v061_e5_top12_progressive6_b1_gpu3.log",
+      "bytes": 16415,
+      "sha256": "25736478dd0ef8716aa9d7ec2ddc3608ae625b3d51b1d909e9913d4dd49e2c44"
+    },
+    {
+      "path": "output/v061_validation/v06_legacy_resume_regression_gpu2.log",
+      "bytes": 29535,
+      "sha256": "d8f2d9d49d03f09a0470ebd4fa8c052f0dc287639e03e682f77d6139c0e7ea77"
+    }
+  ],
+  "excluded": "checkpoints, weights, matplotlib cache, pkl, PID and lock files; active logs are a point-in-time snapshot"
+}

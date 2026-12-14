@@ -1,0 +1,7 @@
+# v0.6.1 architecture
+
+The v0.6 frontend and online crop protocol remain in use. `CSSDynamicBandSelector` replaces the v0.6 two-head descriptor selector only in the separate `SSTSAMTrackV061` class. One relation ranks all valid physical bands; Top-12 yields three HiViT groups and one SAM2 group. Native/ViPT continues to see all valid bands. The relation also drives native-image self-expression CG and continuous differentiable Context.
+
+After the existing two BSSA stages, paired HiViT, ViPT and SAM Template tokens are retained. The baseline CSTP produces 12 causal tokens. `FeaturePack` passes current Search, stable Native Template, pair-conditioned Template, true ordered band indices, and CSTP state to the 256-D decoder. The six independent standard decoder layers use 1536 current Search tokens for layers 1–2, 384 Template plus 12 temporal tokens for layers 3–4, and all 1932 tokens for layers 5–6. A zero-initialized residual projection aggregates the three stage outputs before the inherited 16×16 anchor-free Center Head.
+
+The optional enhanced CSTP consumes the same aligned `FeaturePack`. Three groups of four learned queries attend to corresponding Template and complete Group Search tokens; a standard spatial decoder accesses all source tokens, followed by a standard temporal decoder over the previous 12 tokens and stable Native Template. Its state remains `[B,12,256]`. It has its own configuration and must be trained separately from the baseline.

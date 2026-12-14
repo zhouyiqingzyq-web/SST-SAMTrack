@@ -37,9 +37,11 @@ class SSTSAMTrackTracker(BaseTracker):
         is_v04 = bool(params.cfg.MODEL.V04.ENABLED)
         is_v05 = bool(params.cfg.MODEL.V05.ENABLED)
         is_v06 = bool(params.cfg.MODEL.V06.ENABLED)
-        if sum((is_v03, is_v04, is_v05, is_v06)) > 1:
+        is_v061 = bool(params.cfg.MODEL.V061.ENABLED)
+        if sum((is_v03, is_v04, is_v05, is_v06, is_v061)) > 1:
             raise ValueError("versioned SST-SAMTrack test configurations are mutually exclusive")
-        required_type = ("SSTSAMTrackV06" if is_v06 else
+        required_type = ("SSTSAMTrackV061" if is_v061 else
+                         "SSTSAMTrackV06" if is_v06 else
                          "SSTSAMTrackV05" if is_v05 else
                          "SSTSAMTrackV04" if is_v04 else
                          "SSTSAMTrackV03" if is_v03 else "SSTSAMTrack")
@@ -48,7 +50,24 @@ class SSTSAMTrackTracker(BaseTracker):
         metadata = checkpoint.get("sst_samtrack") or {}
         if "model_config" not in metadata:
             raise ValueError("checkpoint lacks full SST-SAMTrack model configuration")
-        if is_v06:
+        if is_v061:
+            from sst_samtrack_v061.model import SSTSAMTrackV061
+            from sst_samtrack_v061.config import model_config_from_checkpoint
+            model_config = model_config_from_checkpoint(checkpoint)
+            expected = params.cfg.MODEL.V061
+            if (model_config.decoder_mode != expected.DECODER_MODE or
+                    model_config.usstd_depth != expected.USSTD_DEPTH or
+                    model_config.usstd_dim != expected.USSTD_DIM or
+                    model_config.usstd_heads != expected.USSTD_HEADS or
+                    model_config.center_reg_mode != expected.CENTER_REG_MODE or
+                    model_config.aggregate_stages != expected.AGGREGATE_STAGES or
+                    model_config.cstp_mode != expected.CSTP_MODE or
+                    model_config.cstp_spatial_depth != getattr(expected, 'CSTP_SPATIAL_DEPTH', 1) or
+                    model_config.cstp_temporal_depth != getattr(expected, 'CSTP_TEMPORAL_DEPTH', 1) or
+                    model_config.cg_weight != expected.CG_WEIGHT):
+                raise ValueError('v0.6.1 evaluation architecture differs from checkpoint')
+            model = SSTSAMTrackV061(model_config, params.cfg, initialize_pretrained=False)
+        elif is_v06:
             from sst_samtrack_v06.model import SSTSAMTrackV06
             from sst_samtrack_v06.config import model_config_from_checkpoint
             model_config = model_config_from_checkpoint(checkpoint)
@@ -101,7 +120,7 @@ class SSTSAMTrackTracker(BaseTracker):
             model_config.sam2_root = os.environ.get("SAM2_ROOT", model_config.sam2_root)
             model = SSTSAMTrack(model_config, initialize_pretrained=False)
         model.load_state_dict(checkpoint["net"], strict=True)
-        if (is_v03 or is_v04 or is_v05 or is_v06) and hasattr(model, "sam_prior"):
+        if (is_v03 or is_v04 or is_v05 or is_v06 or is_v061) and hasattr(model, "sam_prior"):
             model.sam_prior.load_report = metadata.get("sam2_load_report")
         elif not is_v03:
             model.backbone.load_report = metadata.get("sam2_load_report")
@@ -110,8 +129,8 @@ class SSTSAMTrackTracker(BaseTracker):
                                     search_size=params.search_size,
                                     factor=params.search_factor,
                                     template_factor=params.template_factor)
-        self.domain_id = (getattr(params, "spectral_domain", None) if (is_v04 or is_v05 or is_v06) else 0)
-        if (is_v04 or is_v05 or is_v06) and self.domain_id is None:
+        self.domain_id = (getattr(params, "spectral_domain", None) if (is_v04 or is_v05 or is_v06 or is_v061) else 0)
+        if (is_v04 or is_v05 or is_v06 or is_v061) and self.domain_id is None:
             raise ValueError("v0.4 evaluation requires an explicitly registered spectral domain")
         self.save_all_boxes = params.save_all_boxes
 

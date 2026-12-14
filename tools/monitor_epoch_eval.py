@@ -139,7 +139,7 @@ def main():
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--config", default="base_plus_gpu_imec16_b4_s20k")
     parser.add_argument("--tracker-param", default="base_plus")
-    parser.add_argument("--checkpoint-type", choices=("SSTSAMTrack", "SSTSAMTrackV03", "SSTSAMTrackV04", "SSTSAMTrackV05", "SSTSAMTrackV06"),
+    parser.add_argument("--checkpoint-type", choices=("SSTSAMTrack", "SSTSAMTrackV03", "SSTSAMTrackV04", "SSTSAMTrackV05", "SSTSAMTrackV06", "SSTSAMTrackV061"),
                         default="SSTSAMTrack")
     parser.add_argument("--dataset-name", choices=("sst_hot2020", "sst_hot2023_internal_all", "sst_hot2023_all"),
                         default="sst_hot2020")
@@ -173,7 +173,7 @@ def main():
         if not all(manifest["domains"][domain]["val"] for domain in ("RedNIR", "VIS", "NIR")):
             parser.error("internal manifest must contain all three domain validation splits")
     if args.dataset_name == "sst_hot2023_all":
-        if args.checkpoint_type not in ("SSTSAMTrackV04", "SSTSAMTrackV05", "SSTSAMTrackV06") or args.test_root.name != "validation":
+        if args.checkpoint_type not in ("SSTSAMTrackV04", "SSTSAMTrackV05", "SSTSAMTrackV06", "SSTSAMTrackV061") or args.test_root.name != "validation":
             parser.error("official HOT2023 evaluation requires V04/V05/V06 checkpoints and validation root")
     checkpoint_name = re.compile(r"^" + re.escape(args.checkpoint_type) + r"_ep(\d{4})\.pth\.tar$")
     if args.gpu == 2:

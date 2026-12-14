@@ -158,20 +158,22 @@ def run(settings):
         is_v04 = bool(cfg.MODEL.V04.ENABLED)
         is_v05 = bool(cfg.MODEL.V05.ENABLED)
         is_v06 = bool(cfg.MODEL.V06.ENABLED)
-        if sum((is_v03, is_v04, is_v05, is_v06)) > 1:
+        is_v061 = bool(cfg.MODEL.V061.ENABLED)
+        if sum((is_v03, is_v04, is_v05, is_v06, is_v061)) > 1:
             raise ValueError("versioned SST-SAMTrack configurations are mutually exclusive")
-        checkpoint_type = ("SSTSAMTrackV06" if is_v06 else
+        checkpoint_type = ("SSTSAMTrackV061" if is_v061 else
+                           "SSTSAMTrackV06" if is_v06 else
                            "SSTSAMTrackV05" if is_v05 else
                            "SSTSAMTrackV04" if is_v04 else
                            "SSTSAMTrackV03" if is_v03 else "SSTSAMTrack")
         resume_checkpoints = sorted(checkpoint_dir.glob(checkpoint_type + "_ep*.pth.tar"))
         resume_exists = bool(resume_checkpoints)
-        if is_v06 or is_v05 or is_v04:
+        if is_v061 or is_v06 or is_v05 or is_v04:
             from sst_samtrack_v04.model import SSTSAMTrackV04
             from sst_samtrack_v04.config import (model_config_from_cfg as v04_from_cfg,
                                                   model_config_from_checkpoint as v04_from_checkpoint)
             from sst_samtrack_v03.pretrained import load_aqatrack
-            if is_v06:
+            if is_v061 or is_v06:
                 from sst_samtrack_v06.pretrained import load_aqatrack_hivit
             from sst_samtrack_v04.spectral_vit import load_vipt_blocks
             if is_v05:
@@ -182,14 +184,21 @@ def run(settings):
                 from sst_samtrack_v06.model import SSTSAMTrackV06
                 from sst_samtrack_v06.config import (model_config_from_cfg as v06_from_cfg,
                                                       model_config_from_checkpoint as v06_from_checkpoint)
+            if is_v061:
+                from sst_samtrack_v061.model import SSTSAMTrackV061
+                from sst_samtrack_v061.config import (model_config_from_cfg as v061_from_cfg,
+                                                       model_config_from_checkpoint as v061_from_checkpoint)
             if resume_exists:
                 saved = torch.load(resume_checkpoints[-1], map_location="cpu", weights_only=False)
-                model_config = (v06_from_checkpoint(saved) if is_v06 else
+                model_config = (v061_from_checkpoint(saved) if is_v061 else
+                                v06_from_checkpoint(saved) if is_v06 else
                                 v05_from_checkpoint(saved) if is_v05 else v04_from_checkpoint(saved))
             else:
-                model_config = (v06_from_cfg(cfg) if is_v06 else
+                model_config = (v061_from_cfg(cfg) if is_v061 else
+                                v06_from_cfg(cfg) if is_v06 else
                                 v05_from_cfg(cfg) if is_v05 else v04_from_cfg(cfg))
-            net = (SSTSAMTrackV06(model_config, cfg, initialize_pretrained=not resume_exists)
+            net = (SSTSAMTrackV061(model_config, cfg, initialize_pretrained=not resume_exists)
+                   if is_v061 else SSTSAMTrackV06(model_config, cfg, initialize_pretrained=not resume_exists)
                    if is_v06 else SSTSAMTrackV05(model_config, cfg, initialize_pretrained=not resume_exists)
                    if is_v05 else SSTSAMTrackV04(model_config, cfg, initialize_pretrained=not resume_exists))
             if resume_exists:
@@ -199,9 +208,9 @@ def run(settings):
                 vi_path = os.environ.get("VIPT_CHECKPOINT") or cfg.MODEL.V04.VIPT_CHECKPOINT
                 if not aq_path or not vi_path or not model_config.sam_checkpoint:
                     raise ValueError("v0.4 fresh training requires AQATrack, ViPT and SAM2 checkpoints")
-                version = 'v06' if is_v06 else 'v05' if is_v05 else 'v04'
+                version = 'v061' if is_v061 else 'v06' if is_v06 else 'v05' if is_v05 else 'v04'
                 aq_report = (load_aqatrack_hivit(net, aq_path,
-                    Path(settings.save_dir) / (version + "_aqatrack_mapping.json")) if is_v06 else
+                    Path(settings.save_dir) / (version + "_aqatrack_mapping.json")) if (is_v06 or is_v061) else
                     load_aqatrack(net, aq_path,
                     Path(settings.save_dir) / (version + "_aqatrack_mapping.json")))
                 vi_report = load_vipt_blocks(net.spectral_vit, vi_path,

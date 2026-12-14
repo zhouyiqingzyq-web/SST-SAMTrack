@@ -249,10 +249,37 @@ class BaseTrainer:
             if metadata is None:
                 raise ValueError('SST-SAMTrack checkpoint lacks resume metadata')
             import dataclasses
-            if metadata['model_config'] != dataclasses.asdict(net.config):
+            saved_model_config = metadata['model_config']
+            current_model_config = dataclasses.asdict(net.config)
+            if net_type == 'SSTSAMTrackV06':
+                from sst_samtrack_v06.model import V06Config
+                saved_model_config = dataclasses.asdict(V06Config(**saved_model_config))
+            if net_type == 'SSTSAMTrackV061':
+                from sst_samtrack_v061.model import V061Config
+                saved_model_config = dataclasses.asdict(V061Config(**saved_model_config))
+            if saved_model_config != current_model_config:
                 raise ValueError('SST-SAMTrack resume model configuration changed')
             if metadata.get('training_config') is not None and metadata['training_config'] != self.actor.cfg:
-                raise ValueError('SST-SAMTrack resume training configuration changed')
+                from copy import deepcopy
+                old_config = deepcopy(metadata['training_config'])
+                new_config = deepcopy(self.actor.cfg)
+                if ('V061' not in old_config.MODEL and 'V061' in new_config.MODEL and
+                        not new_config.MODEL.V061.ENABLED):
+                    # Adding a disabled version registry must not invalidate
+                    # strict resume of older V03–V06 checkpoints.
+                    old_config.MODEL.V061 = deepcopy(new_config.MODEL.V061)
+                if (net_type == 'SSTSAMTrackV06' and 'CG_WEIGHT' not in old_config.MODEL.V06 and
+                        new_config.MODEL.V06.CG_WEIGHT == 1.0):
+                    old_config.MODEL.V06.CG_WEIGHT = 1.0
+                if net_type == 'SSTSAMTrackV061':
+                    for name in ('CSTP_SPATIAL_DEPTH', 'CSTP_TEMPORAL_DEPTH'):
+                        old_config.MODEL.V061.setdefault(name, 1)
+                extend_v061 = (net_type == 'SSTSAMTrackV061' and
+                               new_config.TRAIN.EPOCH > old_config.TRAIN.EPOCH)
+                if extend_v061:
+                    old_config.TRAIN.EPOCH = new_config.TRAIN.EPOCH
+                if old_config != new_config:
+                    raise ValueError('SST-SAMTrack resume training configuration changed')
             if metadata.get('data_split_digest') is not None and (
                     metadata['data_split_digest'] != getattr(self.settings, 'data_split_digest', None)):
                 raise ValueError('SST-SAMTrack resume data split changed')

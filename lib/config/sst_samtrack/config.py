@@ -50,6 +50,12 @@ cfg.MODEL.V06 = dict(
     ENABLED=False, STAGE="p1_usstd", USSTD_DIM=256,
     USSTD_DEPTH=2, USSTD_HEADS=8, CENTER_REG_MODE="gt_center", CG_WEIGHT=1.0,
 )
+cfg.MODEL.V061 = dict(
+    ENABLED=False, USSTD_DIM=256, USSTD_DEPTH=6, USSTD_HEADS=8,
+    CENTER_REG_MODE="gt_center", CG_WEIGHT=1.0,
+    DECODER_MODE="progressive6", AGGREGATE_STAGES=True,
+    CSTP_MODE="original", CSTP_SPATIAL_DEPTH=1, CSTP_TEMPORAL_DEPTH=1,
+)
 
 
 def update_config_from_file(filename, base_cfg=None):

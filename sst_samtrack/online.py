@@ -48,7 +48,7 @@ class OnlineTracker:
         output, context = self.model.forward_step(padded[None], self.template_state, self.history,
                                                   valid[None].to(self.device), torch.tensor([domain], device=self.device),
                                                   torch.tensor([self.frame_id], device=self.device))
-        v06 = type(self.model).__name__ == 'SSTSAMTrackV06'
+        v06 = type(self.model).__name__ in ('SSTSAMTrackV06', 'SSTSAMTrackV061')
         pred = self.model.head.decode(output, use_hann=not v06)[0]
         cx_prev, cy_prev = (previous[0] + previous[2]) / 2, (previous[1] + previous[3]) / 2
         cx, cy, w, h = pred * (self.search_size / resize_factor)
