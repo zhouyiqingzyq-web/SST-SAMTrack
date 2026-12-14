@@ -18,6 +18,7 @@ def update_settings(settings, cfg):
         settings.v04_enabled = bool(cfg.MODEL.V04.ENABLED)
         settings.v04_manifest = cfg.DATA.V04_MANIFEST
         settings.v05_enabled = bool(cfg.MODEL.V05.ENABLED)
+        settings.v06_enabled = bool(cfg.MODEL.V06.ENABLED)
         settings.v05_manifest = cfg.DATA.V05_MANIFEST
     settings.print_interval = cfg.TRAIN.PRINT_INTERVAL
     settings.search_area_factor = {'template': cfg.DATA.TEMPLATE.FACTOR,
@@ -39,7 +40,7 @@ def names2datasets(name_list: list, settings, image_loader, split='train'):
     datasets = []
     if settings.script_name == 'sst_samtrack':
         import os
-        if getattr(settings, 'v05_enabled', False):
+        if getattr(settings, 'v05_enabled', False) or getattr(settings, 'v06_enabled', False):
             import json
             from pathlib import Path
             if split != 'train' or settings.data_protocol != 'official_full_train':
@@ -126,14 +127,14 @@ def names2datasets(name_list: list, settings, image_loader, split='train'):
 def build_dataloaders(cfg, settings):
     if settings.script_name == 'sst_samtrack' and cfg.TRAIN.TRAIN_ONLY:
         if cfg.DATA.PROTOCOL != 'official_full_train' or not (
-                getattr(settings, 'v05_enabled', False) or getattr(settings, 'v04_enabled', False)):
+                getattr(settings, 'v05_enabled', False) or getattr(settings, 'v06_enabled', False) or getattr(settings, 'v04_enabled', False)):
             raise ValueError('v0.5 requires TRAIN_ONLY and official_full_train')
         settings.data_protocol = cfg.DATA.PROTOCOL
         from pathlib import Path
         import hashlib
-        manifest_path = cfg.DATA.V05_MANIFEST if getattr(settings, 'v05_enabled', False) else cfg.DATA.V04_MANIFEST
+        manifest_path = cfg.DATA.V05_MANIFEST if (getattr(settings, 'v05_enabled', False) or getattr(settings, 'v06_enabled', False)) else cfg.DATA.V04_MANIFEST
         settings.manifest_sha256 = hashlib.sha256(Path(manifest_path).read_bytes()).hexdigest()
-    elif settings.script_name == 'sst_samtrack' and getattr(settings, 'v05_enabled', False):
+    elif settings.script_name == 'sst_samtrack' and (getattr(settings, 'v05_enabled', False) or getattr(settings, 'v06_enabled', False)):
         raise ValueError('v0.5 requires TRAIN_ONLY and official_full_train')
     # Data transform
     if settings.script_name == 'sst_samtrack':
@@ -189,13 +190,13 @@ def build_dataloaders(cfg, settings):
                                             num_template_frames=settings.num_template, processing=data_processing_train,
                                             frame_sample_mode=sampler_mode, train_cls=train_cls,
                                             multi_domain=(getattr(settings, 'v04_enabled', False) or
-                                                          getattr(settings, 'v05_enabled', False)),
+                                                          getattr(settings, 'v05_enabled', False) or getattr(settings, 'v06_enabled', False)),
                                             c_max=cfg.MODEL.V04.C_MAX)
     if settings.script_name == 'sst_samtrack':
         import hashlib
         import json
         sources = (dataset_train.datasets if (getattr(settings, 'v04_enabled', False) or
-                                             getattr(settings, 'v05_enabled', False))
+                                             getattr(settings, 'v05_enabled', False) or getattr(settings, 'v06_enabled', False))
                    else [dataset_train.datasets])
         manifest = []
         for source in sources:
@@ -256,7 +257,7 @@ def build_dataloaders(cfg, settings):
                                           num_template_frames=settings.num_template, processing=data_processing_val,
                                           frame_sample_mode=sampler_mode, train_cls=train_cls,
                                           multi_domain=(getattr(settings, 'v04_enabled', False) or
-                                                        getattr(settings, 'v05_enabled', False)),
+                                                        getattr(settings, 'v05_enabled', False) or getattr(settings, 'v06_enabled', False)),
                                           c_max=cfg.MODEL.V04.C_MAX)
     val_sampler = DistributedSampler(dataset_val) if settings.local_rank != -1 else None
     loader_val = LTRLoader('val', dataset_val, training=False, batch_size=cfg.TRAIN.BATCH_SIZE,

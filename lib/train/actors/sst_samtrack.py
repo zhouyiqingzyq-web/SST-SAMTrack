@@ -32,7 +32,8 @@ class SSTSAMTrackActor(BaseActor):
         if channels > c_max:
             raise ValueError("native channel count exceeds c_max")
         is_v05 = bool(self.cfg.MODEL.V05.ENABLED)
-        is_v04 = bool(self.cfg.MODEL.V04.ENABLED) or is_v05
+        is_v06 = bool(self.cfg.MODEL.V06.ENABLED)
+        is_v04 = bool(self.cfg.MODEL.V04.ENABLED) or is_v05 or is_v06
         if is_v04:
             if channels != c_max or 'band_mask' not in data or 'domain_id' not in data:
                 raise ValueError('v0.4 requires pre-collation padding and domain metadata')
@@ -60,11 +61,13 @@ class SSTSAMTrackActor(BaseActor):
         pred_boxes = torch.cat([part["pred_boxes"].reshape(batch, -1, 4) for part in output], 0)
         result = {"pred_boxes": pred_boxes,
                   "score_map": torch.cat([part["score_map"] for part in output], 0)}
-        if is_v05:
+        if is_v05 or is_v06:
             result['size_map'] = torch.cat([part['size_map'] for part in output], 0)
             result['offset_map'] = torch.cat([part['offset_map'] for part in output], 0)
-            if self.cfg.MODEL.V05.SPECTRAL_MATCH:
+            if is_v05 and self.cfg.MODEL.V05.SPECTRAL_MATCH:
                 result['spectral_response'] = torch.cat([part['spectral_response'] for part in output], 0)
+            if is_v06 and self.cfg.MODEL.V06.STAGE in ('p2_nsra', 'p3_bssa', 'p4_cstp', 'full'):
+                result['cg_loss'] = output[0]['cg_loss']
         return result
 
     def compute_losses(self, pred_dict, gt_dict, return_status=True):
@@ -76,7 +79,8 @@ class SSTSAMTrackActor(BaseActor):
             raise ValueError("nonfinite predicted boxes")
         num_queries = pred_boxes.size(1)
         regression_boxes = pred_boxes
-        if bool(self.cfg.MODEL.V05.ENABLED) and self.cfg.MODEL.V05.CENTER_REG_MODE == 'gt_center':
+        if ((bool(self.cfg.MODEL.V05.ENABLED) and self.cfg.MODEL.V05.CENTER_REG_MODE == 'gt_center') or
+                (bool(self.cfg.MODEL.V06.ENABLED) and self.cfg.MODEL.V06.CENTER_REG_MODE == 'gt_center')):
             side = pred_dict['size_map'].shape[-1]
             center = gt_bbox[:, :2] + .5 * gt_bbox[:, 2:]
             cell = (center * side).long().clamp(0, side - 1)
@@ -91,6 +95,8 @@ class SSTSAMTrackActor(BaseActor):
         l1 = self.objective["l1"](pred_xyxy, gt_xyxy)
         location = self.objective["focal"](pred_dict["score_map"], heat)
         loss = self.loss_weight["giou"] * giou + self.loss_weight["l1"] * l1 + self.loss_weight["focal"] * location
+        if bool(self.cfg.MODEL.V06.ENABLED) and self.cfg.MODEL.V06.STAGE in ('p2_nsra', 'p3_bssa', 'p4_cstp', 'full'):
+            loss = loss + self.cfg.MODEL.V06.CG_WEIGHT * pred_dict['cg_loss']
         match_loss = None
         if bool(self.cfg.MODEL.V05.ENABLED) and self.cfg.MODEL.V05.MATCH_LOSS_WEIGHT:
             if 'spectral_response' not in pred_dict:

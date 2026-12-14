@@ -46,6 +46,10 @@ cfg.MODEL.V05 = dict(
     HISTORY=3, SPECTRAL_MATCH=False, DIRECT_SAM_FUSION=False,
     CENTER_REG_MODE="predicted", MATCH_LOSS_WEIGHT=0.0,
 )
+cfg.MODEL.V06 = dict(
+    ENABLED=False, STAGE="p1_usstd", USSTD_DIM=256,
+    USSTD_DEPTH=2, USSTD_HEADS=8, CENTER_REG_MODE="gt_center", CG_WEIGHT=1.0,
+)
 
 
 def update_config_from_file(filename, base_cfg=None):

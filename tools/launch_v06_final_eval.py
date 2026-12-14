@@ -1,0 +1,63 @@
+"""Detach the official v0.6 epoch-30 evaluator on a separate GPU."""
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+
+PROJECT = Path(__file__).resolve().parents[1]
+SST_PYTHON = Path('/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/bin/python')
+VALIDATION = Path('/data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/HOT2023/validation')
+SAM2_ROOT = Path('/data/zhouyiqing/tmp/samurai/SAMURI_old/sam2')
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--config', default='v06_hot2023_full_b4')
+    parser.add_argument('--run-dir', type=Path, default=PROJECT / 'output/v06_hot2023_full_b4')
+    parser.add_argument('--gpu', type=int, default=1)
+    args = parser.parse_args()
+    if Path(sys.executable).resolve() != SST_PYTHON.resolve():
+        raise RuntimeError('Use SSTtrack_newenv Python')
+    if args.gpu == 2:
+        raise ValueError('GPU 2 is reserved for v0.6 training')
+    config = PROJECT / 'experiments/sst_samtrack' / (args.config + '.yaml')
+    for required in (config, args.run_dir, VALIDATION, SAM2_ROOT):
+        if not required.exists():
+            raise FileNotFoundError(required)
+    run_dir = args.run_dir.resolve()
+    monitor_dir = run_dir / 'epoch_eval_monitor'
+    monitor_dir.mkdir(exist_ok=True)
+    pid_file = monitor_dir / 'launcher.pid'
+    if pid_file.exists():
+        try:
+            os.kill(int(pid_file.read_text().strip()), 0)
+        except ProcessLookupError:
+            pass
+        else:
+            raise RuntimeError('evaluation monitor is already running')
+    command = [str(SST_PYTHON), '-u', 'tools/monitor_epoch_eval.py',
+               '--run-dir', str(run_dir), '--config', args.config,
+               '--tracker-param', args.config, '--checkpoint-type', 'SSTSAMTrackV06',
+               '--dataset-name', 'sst_hot2023_all', '--save-prefix', 'v06_full',
+               '--test-root', str(VALIDATION), '--sam2-root', str(SAM2_ROOT),
+               '--python', str(SST_PYTHON), '--gpu', str(args.gpu),
+               '--min-epoch', '30', '--max-epoch', '30', '--poll-seconds', '30']
+    log_path = monitor_dir / 'monitor.log'
+    with log_path.open('ab', buffering=0) as stream:
+        child = subprocess.Popen(command, cwd=PROJECT, stdin=subprocess.DEVNULL,
+                                 stdout=stream, stderr=subprocess.STDOUT,
+                                 start_new_session=True)
+    pid_file.write_text(str(child.pid) + '\n')
+    (monitor_dir / 'launch_metadata.json').write_text(json.dumps({
+        'command': command, 'pid': child.pid, 'log': str(log_path),
+        'physical_gpu': args.gpu, 'test_split': str(VALIDATION),
+        'evaluation_epoch': 30,
+    }, indent=2) + '\n')
+    print(f'evaluation_monitor_pid={child.pid} log={log_path}', flush=True)
+
+
+if __name__ == '__main__':
+    main()

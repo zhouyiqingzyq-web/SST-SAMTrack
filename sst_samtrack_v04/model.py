@@ -141,7 +141,7 @@ class SSTSAMTrackV04(nn.Module):
         state = V04TemplateState(groups, stems, spectral, prior, template_box, domain.clone())
         return state, history
 
-    def _pair_features(self, state, searches, band_mask, domain):
+    def _pair_features(self, state, searches, band_mask, domain, return_pack=False):
         b, t, c, h, w = searches.shape
         g = self.config.group_count
         if (state.groups.shape[0] != b or band_mask.shape != (b, c) or
@@ -212,8 +212,17 @@ class SSTSAMTrackV04(nn.Module):
         visual = visual.reshape(b, t, g, nz + nx, 512)[:, :, :, -nx:]
         spectral = (spectral_final if spectral_final is not None else
                     low + self.deep_scale * self.vit_to_native(self.spectral_vit.finish(vit)))
+        template_spectral = spectral[:, :nz].reshape(b, t, nz, self.config.spectral_dim)
         spectral = spectral[:, -nx:].reshape(b, t, nx, self.config.spectral_dim)
-        fused, spectral, weights = self.group_fusion(visual, spectral, state.spectral.query)
+        if return_pack and getattr(self.config, 'stage', None) == 'p1_usstd':
+            fused, weights = None, None
+        else:
+            fused, spectral, weights = self.group_fusion(visual, spectral, state.spectral.query)
+        if return_pack:
+            return dict(groups=visual, spectral=spectral, template_spectral=template_spectral,
+                        template_condition=state.spectral.query, fused=fused, weights=weights,
+                        sam_search=active_prior[:, -nx:].reshape(b, t, nx, 256),
+                        native_search=low[:, -nx:].reshape(b, t, nx, self.config.spectral_dim))
         return fused, spectral, weights
 
     def forward(self, template, searches, template_box=None, band_mask=None, domain=None,

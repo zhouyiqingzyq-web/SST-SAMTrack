@@ -48,13 +48,14 @@ class OnlineTracker:
         output, context = self.model.forward_step(padded[None], self.template_state, self.history,
                                                   valid[None].to(self.device), torch.tensor([domain], device=self.device),
                                                   torch.tensor([self.frame_id], device=self.device))
-        pred = self.model.head.decode(output, use_hann=True)[0]
+        v06 = type(self.model).__name__ == 'SSTSAMTrackV06'
+        pred = self.model.head.decode(output, use_hann=not v06)[0]
         cx_prev, cy_prev = (previous[0] + previous[2]) / 2, (previous[1] + previous[3]) / 2
         cx, cy, w, h = pred * (self.search_size / resize_factor)
         half_side = 0.5 * self.search_size / resize_factor
         xywh = clip_box([float(cx + cx_prev - half_side - 0.5 * w),
                          float(cy + cy_prev - half_side - 0.5 * h), float(w), float(h)],
-                        image.shape[-2], image.shape[-1], margin=10)
+                        image.shape[-2], image.shape[-1], margin=0 if v06 else 10)
         box = box_pixel_xyxy(torch.tensor(xywh, device=image.device, dtype=image.dtype))
         global_norm = box / box.new_tensor([image.shape[-1], image.shape[-2], image.shape[-1], image.shape[-2]])
         final_local = image_to_crop(global_norm, extent).clamp(0, 1)

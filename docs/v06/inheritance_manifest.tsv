@@ -1,0 +1,10 @@
+component	path	v06_p1_action	status
+HOT2023 data and sampler	lib/train/base_functions.py	reuse official full training 109 sequences	PASS
+Actor and localization losses	lib/train/actors/sst_samtrack.py	reuse with v06 GT-center regression	PASS
+HiViT and ViPT stage execution	sst_samtrack_v04/model.py	reuse audited pretrained frontend	PASS
+SAM prior	sst_samtrack_v03/sam_prior.py	reuse frozen Hiera/FPN and SCFA	PASS
+USSTD and head	sst_samtrack_v06/usstd.py	new versioned modules	PASS
+NSRA dynamic real bands	sst_samtrack_v06/nsra.py	P2 candidate integrated and GPU one-step checked	PARTIAL PASS
+Synchronized three-branch BSSA	sst_samtrack_v06/bssa.py	stage2/3 SAM injection; real GPU B1/B4 and FPN gradient checked	PASS
+CSTP recursive state	sst_samtrack_v06/cstp.py	12-token joint/online parity and cross-step gradient checked	PASS
+Online runner and metrics	lib/test/tracker/sst_samtrack.py	versioned model reconstruction; formal eval pending	PARTIAL

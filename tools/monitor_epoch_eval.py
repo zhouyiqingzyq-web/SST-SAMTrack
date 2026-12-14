@@ -139,7 +139,7 @@ def main():
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--config", default="base_plus_gpu_imec16_b4_s20k")
     parser.add_argument("--tracker-param", default="base_plus")
-    parser.add_argument("--checkpoint-type", choices=("SSTSAMTrack", "SSTSAMTrackV03", "SSTSAMTrackV04", "SSTSAMTrackV05"),
+    parser.add_argument("--checkpoint-type", choices=("SSTSAMTrack", "SSTSAMTrackV03", "SSTSAMTrackV04", "SSTSAMTrackV05", "SSTSAMTrackV06"),
                         default="SSTSAMTrack")
     parser.add_argument("--dataset-name", choices=("sst_hot2020", "sst_hot2023_internal_all", "sst_hot2023_all"),
                         default="sst_hot2020")
@@ -153,6 +153,8 @@ def main():
     parser.add_argument("--poll-seconds", type=int, default=15)
     parser.add_argument("--timeout-seconds", type=int, default=21600)
     parser.add_argument("--max-epoch", type=int, default=30)
+    parser.add_argument("--min-epoch", type=int, default=1,
+                        help="First checkpoint to evaluate; useful for a final-epoch-only official test")
     parser.add_argument("--once", action="store_true")
     args = parser.parse_args()
     args.run_dir = args.run_dir.resolve()
@@ -169,16 +171,16 @@ def main():
         if not all(manifest["domains"][domain]["val"] for domain in ("RedNIR", "VIS", "NIR")):
             parser.error("internal manifest must contain all three domain validation splits")
     if args.dataset_name == "sst_hot2023_all":
-        if args.checkpoint_type not in ("SSTSAMTrackV04", "SSTSAMTrackV05") or args.test_root.name != "validation":
-            parser.error("official HOT2023 evaluation requires V04/V05 checkpoints and validation root")
+        if args.checkpoint_type not in ("SSTSAMTrackV04", "SSTSAMTrackV05", "SSTSAMTrackV06") or args.test_root.name != "validation":
+            parser.error("official HOT2023 evaluation requires V04/V05/V06 checkpoints and validation root")
     checkpoint_name = re.compile(r"^" + re.escape(args.checkpoint_type) + r"_ep(\d{4})\.pth\.tar$")
     if args.gpu == 2:
         parser.error("physical GPU 2 is reserved for training")
     for path in (args.run_dir, args.test_root, args.sam2_root, args.python):
         if not path.exists():
             parser.error("missing required path: {}".format(path))
-    if args.poll_seconds < 1 or args.max_epoch < 1:
-        parser.error("poll-seconds and max-epoch must be positive")
+    if args.poll_seconds < 1 or args.min_epoch < 1 or args.max_epoch < args.min_epoch:
+        parser.error("poll-seconds must be positive and epoch range must be valid")
 
     checkpoint_dir = (args.run_dir / "checkpoints" / "train" /
                       "sst_samtrack" / args.config)
@@ -191,8 +193,8 @@ def main():
         parser.error("an epoch evaluation monitor is already running")
     lock_file.write(str(os.getpid()) + "\n")
     lock_file.flush()
-    log("watching {} (max epoch {}); test on physical GPU {}".format(
-        checkpoint_dir, args.max_epoch, args.gpu))
+    log("watching {} (epochs {}-{}); test on physical GPU {}".format(
+        checkpoint_dir, args.min_epoch, args.max_epoch, args.gpu))
     last_memory_log = 0.0
     training_finished_seen = None
     while True:
@@ -203,7 +205,7 @@ def main():
             if match is None:
                 continue
             epoch = int(match.group(1))
-            if epoch > args.max_epoch:
+            if epoch < args.min_epoch or epoch > args.max_epoch:
                 continue
             status_file = monitor_dir / "epoch_{:04d}".format(epoch) / "status.json"
             if status_file.exists():
@@ -235,7 +237,7 @@ def main():
             log("one scan finished")
             return
         completed = 0
-        for epoch in range(1, args.max_epoch + 1):
+        for epoch in range(args.min_epoch, args.max_epoch + 1):
             status_file = monitor_dir / "epoch_{:04d}".format(epoch) / "status.json"
             if status_file.is_file():
                 try:
@@ -243,8 +245,9 @@ def main():
                         completed += 1
                 except (OSError, ValueError):
                     pass
-        if completed == args.max_epoch:
-            log("all {} requested epochs have terminal evaluation status".format(args.max_epoch))
+        requested_count = args.max_epoch - args.min_epoch + 1
+        if completed == requested_count:
+            log("all {} requested epochs have terminal evaluation status".format(requested_count))
             return
         if (args.run_dir / "exit_status.txt").exists():
             if training_finished_seen is None:
