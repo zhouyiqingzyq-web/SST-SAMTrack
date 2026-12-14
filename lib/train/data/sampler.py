@@ -127,7 +127,7 @@ class TrackingSampler(torch.utils.data.Dataset):
                 search_frame_ids = None
                 gap_increase = 0
 
-                if self.frame_sample_mode == 'causal':
+                if self.frame_sample_mode in ('causal', 'causal_sorted'):
                     # Sample test and train frames in a causal manner, i.e. search_frame_ids > template_frame_ids
                     while search_frame_ids is None:
                         base_frame_id = self._sample_visible_ids(visible, num_ids=1, min_id=self.num_template_frames - 1,
@@ -142,6 +142,13 @@ class TrackingSampler(torch.utils.data.Dataset):
                         search_frame_ids = self._sample_visible_ids(visible, min_id=template_frame_ids[0] + 1,
                                                                   max_id=template_frame_ids[0] + self.max_gap + gap_increase,
                                                                   num_ids=self.num_search_frames)
+                        if search_frame_ids is not None and self.frame_sample_mode == 'causal_sorted':
+                            candidates = [i for i in range(template_frame_ids[0] + 1,
+                                min(len(visible), template_frame_ids[0] + self.max_gap + gap_increase))
+                                if visible[i]]
+                            if len(candidates) >= self.num_search_frames:
+                                search_frame_ids = random.sample(candidates, self.num_search_frames)
+                            search_frame_ids.sort()
                         # Increase gap until a frame is found
                         gap_increase += 5
 
@@ -172,7 +179,9 @@ class TrackingSampler(torch.utils.data.Dataset):
                                    'dataset': dataset.get_name(),
                                    'test_class': meta_obj_test.get('object_class_name')})
                 # Optional metadata only; original sampling order and random draws are unchanged.
-                if dataset.get_name() in ('hsi3d_native', 'hsi_native'):
+                if (dataset.get_name() in ('hsi3d_native', 'hsi_native') or
+                        (dataset.get_name().startswith('hot2023_') and
+                         self.frame_sample_mode == 'causal_sorted')):
                     data['search_frame_ids'] = torch.tensor(search_frame_ids, dtype=torch.long)
                 # make data augmentation
                 data = self.processing(data)

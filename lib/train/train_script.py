@@ -156,35 +156,43 @@ def run(settings):
         checkpoint_dir = Path(settings.save_dir) / "checkpoints" / settings.project_path
         is_v03 = bool(cfg.MODEL.V03.ENABLED)
         is_v04 = bool(cfg.MODEL.V04.ENABLED)
-        if is_v03 and is_v04:
-            raise ValueError("v0.3 and v0.4 configurations are mutually exclusive")
-        checkpoint_type = ("SSTSAMTrackV04" if is_v04 else
+        is_v05 = bool(cfg.MODEL.V05.ENABLED)
+        if sum((is_v03, is_v04, is_v05)) > 1:
+            raise ValueError("v0.3, v0.4 and v0.5 configurations are mutually exclusive")
+        checkpoint_type = ("SSTSAMTrackV05" if is_v05 else
+                           "SSTSAMTrackV04" if is_v04 else
                            "SSTSAMTrackV03" if is_v03 else "SSTSAMTrack")
         resume_checkpoints = sorted(checkpoint_dir.glob(checkpoint_type + "_ep*.pth.tar"))
         resume_exists = bool(resume_checkpoints)
-        if is_v04:
+        if is_v05 or is_v04:
             from sst_samtrack_v04.model import SSTSAMTrackV04
             from sst_samtrack_v04.config import (model_config_from_cfg as v04_from_cfg,
                                                   model_config_from_checkpoint as v04_from_checkpoint)
             from sst_samtrack_v03.pretrained import load_aqatrack
             from sst_samtrack_v04.spectral_vit import load_vipt_blocks
+            if is_v05:
+                from sst_samtrack_v05.model import SSTSAMTrackV05
+                from sst_samtrack_v05.config import (model_config_from_cfg as v05_from_cfg,
+                                                      model_config_from_checkpoint as v05_from_checkpoint)
             if resume_exists:
                 saved = torch.load(resume_checkpoints[-1], map_location="cpu", weights_only=False)
-                model_config = v04_from_checkpoint(saved)
+                model_config = (v05_from_checkpoint(saved) if is_v05 else v04_from_checkpoint(saved))
             else:
-                model_config = v04_from_cfg(cfg)
-            net = SSTSAMTrackV04(model_config, cfg, initialize_pretrained=not resume_exists)
+                model_config = v05_from_cfg(cfg) if is_v05 else v04_from_cfg(cfg)
+            net = (SSTSAMTrackV05(model_config, cfg, initialize_pretrained=not resume_exists)
+                   if is_v05 else SSTSAMTrackV04(model_config, cfg, initialize_pretrained=not resume_exists))
             if resume_exists:
-                print("SST-SAMTrack v0.4 resume found; all base weights skipped")
+                print("SST-SAMTrack resume found; all base weights skipped")
             else:
                 aq_path = os.environ.get("AQATRACK_CHECKPOINT") or cfg.MODEL.PRETRAIN.AQATRACK_PATH
                 vi_path = os.environ.get("VIPT_CHECKPOINT") or cfg.MODEL.V04.VIPT_CHECKPOINT
                 if not aq_path or not vi_path or not model_config.sam_checkpoint:
                     raise ValueError("v0.4 fresh training requires AQATrack, ViPT and SAM2 checkpoints")
+                version = 'v05' if is_v05 else 'v04'
                 aq_report = load_aqatrack(net, aq_path,
-                    Path(settings.save_dir) / "v04_aqatrack_mapping.json")
+                    Path(settings.save_dir) / (version + "_aqatrack_mapping.json"))
                 vi_report = load_vipt_blocks(net.spectral_vit, vi_path,
-                    Path(settings.save_dir) / "v04_vipt_mapping.json")
+                    Path(settings.save_dir) / (version + "_vipt_mapping.json"))
                 net.pretrain_report = {"aqatrack": aq_report, "vipt": vi_report,
                                        "sam2": net.sam_prior.load_report}
                 print("v0.4 pretrained transfer:", aq_report["loaded_keys"],

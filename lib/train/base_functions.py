@@ -17,6 +17,8 @@ def update_settings(settings, cfg):
         settings.annotation_scale = cfg.DATA.ANNOTATION_SCALE
         settings.v04_enabled = bool(cfg.MODEL.V04.ENABLED)
         settings.v04_manifest = cfg.DATA.V04_MANIFEST
+        settings.v05_enabled = bool(cfg.MODEL.V05.ENABLED)
+        settings.v05_manifest = cfg.DATA.V05_MANIFEST
     settings.print_interval = cfg.TRAIN.PRINT_INTERVAL
     settings.search_area_factor = {'template': cfg.DATA.TEMPLATE.FACTOR,
                                    'search': cfg.DATA.SEARCH.FACTOR}
@@ -37,6 +39,31 @@ def names2datasets(name_list: list, settings, image_loader, split='train'):
     datasets = []
     if settings.script_name == 'sst_samtrack':
         import os
+        if getattr(settings, 'v05_enabled', False):
+            import json
+            from pathlib import Path
+            if split != 'train' or settings.data_protocol != 'official_full_train':
+                raise ValueError('v0.5 accepts only official HOT2023 training in the train loader')
+            manifest = json.loads(Path(settings.v05_manifest).read_text())
+            root = Path(os.environ.get('SST_HOT2023_TRAIN_ROOT') or manifest['root']).resolve(strict=True)
+            if root.name != 'training' or manifest['protocol'] != 'official_full_train':
+                raise ValueError('v0.5 manifest must describe official training')
+            if root == Path(manifest['validation_root']).resolve() or manifest['train_sequence_count'] != 109:
+                raise ValueError('v0.5 full training manifest root/count mismatch')
+            expected = ['HOT2023_RedNIR', 'HOT2023_VIS', 'HOT2023_NIR']
+            if name_list != expected:
+                raise ValueError('v0.5 requires all three HOT2023 training domains')
+            for name in expected:
+                domain = name.removeprefix('HOT2023_')
+                directory = root / ('HSI-' + domain)
+                actual = {p.name for p in directory.iterdir() if p.is_dir()}
+                selected = set(manifest['domains'][domain]['sequences'])
+                if actual != selected:
+                    raise ValueError('v0.5 manifest excludes or invents training sequences: ' + domain)
+            return [HOT2023Native(root / ('HSI-' + name.removeprefix('HOT2023_')),
+                                  name.removeprefix('HOT2023_'),
+                                  manifest['domains'][name.removeprefix('HOT2023_')]['sequences'],
+                                  settings.native_scale) for name in expected]
         if getattr(settings, 'v04_enabled', False) and any(
                 name.startswith('HOT2023_') for name in name_list):
             import json
@@ -97,6 +124,17 @@ def names2datasets(name_list: list, settings, image_loader, split='train'):
 
 
 def build_dataloaders(cfg, settings):
+    if settings.script_name == 'sst_samtrack' and cfg.TRAIN.TRAIN_ONLY:
+        if cfg.DATA.PROTOCOL != 'official_full_train' or not (
+                getattr(settings, 'v05_enabled', False) or getattr(settings, 'v04_enabled', False)):
+            raise ValueError('v0.5 requires TRAIN_ONLY and official_full_train')
+        settings.data_protocol = cfg.DATA.PROTOCOL
+        from pathlib import Path
+        import hashlib
+        manifest_path = cfg.DATA.V05_MANIFEST if getattr(settings, 'v05_enabled', False) else cfg.DATA.V04_MANIFEST
+        settings.manifest_sha256 = hashlib.sha256(Path(manifest_path).read_bytes()).hexdigest()
+    elif settings.script_name == 'sst_samtrack' and getattr(settings, 'v05_enabled', False):
+        raise ValueError('v0.5 requires TRAIN_ONLY and official_full_train')
     # Data transform
     if settings.script_name == 'sst_samtrack':
         # Native radiometry cannot use the RGB grayscale/jitter/3-channel Normalize path.
@@ -150,12 +188,14 @@ def build_dataloaders(cfg, settings):
                                             max_gap=cfg.DATA.MAX_SAMPLE_INTERVAL, num_search_frames=settings.num_search,
                                             num_template_frames=settings.num_template, processing=data_processing_train,
                                             frame_sample_mode=sampler_mode, train_cls=train_cls,
-                                            multi_domain=getattr(settings, 'v04_enabled', False),
+                                            multi_domain=(getattr(settings, 'v04_enabled', False) or
+                                                          getattr(settings, 'v05_enabled', False)),
                                             c_max=cfg.MODEL.V04.C_MAX)
     if settings.script_name == 'sst_samtrack':
         import hashlib
         import json
-        sources = (dataset_train.datasets if getattr(settings, 'v04_enabled', False)
+        sources = (dataset_train.datasets if (getattr(settings, 'v04_enabled', False) or
+                                             getattr(settings, 'v05_enabled', False))
                    else [dataset_train.datasets])
         manifest = []
         for source in sources:
@@ -179,6 +219,10 @@ def build_dataloaders(cfg, settings):
                              num_workers=cfg.TRAIN.NUM_WORKER, drop_last=True, stack_dim=1, sampler=train_sampler)
 
     # Validation samplers and loaders
+    if settings.script_name == 'sst_samtrack' and cfg.TRAIN.TRAIN_ONLY:
+        settings.has_independent_validation = False
+        settings.validation_root = None
+        return loader_train, None
     if settings.script_name == 'sst_samtrack' and getattr(settings, 'v04_enabled', False) and cfg.DATA.V04_MANIFEST:
         from pathlib import Path
         settings.has_independent_validation = True
@@ -211,7 +255,8 @@ def build_dataloaders(cfg, settings):
                                           max_gap=cfg.DATA.MAX_SAMPLE_INTERVAL, num_search_frames=settings.num_search,
                                           num_template_frames=settings.num_template, processing=data_processing_val,
                                           frame_sample_mode=sampler_mode, train_cls=train_cls,
-                                          multi_domain=getattr(settings, 'v04_enabled', False),
+                                          multi_domain=(getattr(settings, 'v04_enabled', False) or
+                                                        getattr(settings, 'v05_enabled', False)),
                                           c_max=cfg.MODEL.V04.C_MAX)
     val_sampler = DistributedSampler(dataset_val) if settings.local_rank != -1 else None
     loader_val = LTRLoader('val', dataset_val, training=False, batch_size=cfg.TRAIN.BATCH_SIZE,

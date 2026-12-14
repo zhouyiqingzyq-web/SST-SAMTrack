@@ -72,7 +72,7 @@ def evaluate(args, checkpoint, epoch, digest, monitor_dir):
         "SAM2_ROOT": str(args.sam2_root),
         "SST_SAVE_DIR": str(args.run_dir),
         "MPLBACKEND": "Agg",
-        "MPLCONFIGDIR": str(monitor_dir / "matplotlib_cache"),
+        "MPLCONFIGDIR": str(epoch_dir / "matplotlib_cache"),
     })
     if args.dataset_name == "sst_hot2023_internal_all":
         environment["SST_V04_MANIFEST"] = str(args.manifest)
@@ -139,7 +139,7 @@ def main():
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--config", default="base_plus_gpu_imec16_b4_s20k")
     parser.add_argument("--tracker-param", default="base_plus")
-    parser.add_argument("--checkpoint-type", choices=("SSTSAMTrack", "SSTSAMTrackV03", "SSTSAMTrackV04"),
+    parser.add_argument("--checkpoint-type", choices=("SSTSAMTrack", "SSTSAMTrackV03", "SSTSAMTrackV04", "SSTSAMTrackV05"),
                         default="SSTSAMTrack")
     parser.add_argument("--dataset-name", choices=("sst_hot2020", "sst_hot2023_internal_all", "sst_hot2023_all"),
                         default="sst_hot2020")
@@ -169,8 +169,8 @@ def main():
         if not all(manifest["domains"][domain]["val"] for domain in ("RedNIR", "VIS", "NIR")):
             parser.error("internal manifest must contain all three domain validation splits")
     if args.dataset_name == "sst_hot2023_all":
-        if args.checkpoint_type != "SSTSAMTrackV04" or args.test_root.name != "validation":
-            parser.error("official HOT2023 evaluation requires V04 checkpoints and validation root")
+        if args.checkpoint_type not in ("SSTSAMTrackV04", "SSTSAMTrackV05") or args.test_root.name != "validation":
+            parser.error("official HOT2023 evaluation requires V04/V05 checkpoints and validation root")
     checkpoint_name = re.compile(r"^" + re.escape(args.checkpoint_type) + r"_ep(\d{4})\.pth\.tar$")
     if args.gpu == 2:
         parser.error("physical GPU 2 is reserved for training")
@@ -233,6 +233,18 @@ def main():
                 last_memory_log = time.monotonic()
         if args.once:
             log("one scan finished")
+            return
+        completed = 0
+        for epoch in range(1, args.max_epoch + 1):
+            status_file = monitor_dir / "epoch_{:04d}".format(epoch) / "status.json"
+            if status_file.is_file():
+                try:
+                    if json.loads(status_file.read_text()).get("status") in ("PASS", "FAIL"):
+                        completed += 1
+                except (OSError, ValueError):
+                    pass
+        if completed == args.max_epoch:
+            log("all {} requested epochs have terminal evaluation status".format(args.max_epoch))
             return
         if (args.run_dir / "exit_status.txt").exists():
             if training_finished_seen is None:

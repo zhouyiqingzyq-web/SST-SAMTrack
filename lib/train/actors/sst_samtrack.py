@@ -31,7 +31,8 @@ class SSTSAMTrackActor(BaseActor):
         c_max = self.net.module.config.c_max if hasattr(self.net, "module") else self.net.config.c_max
         if channels > c_max:
             raise ValueError("native channel count exceeds c_max")
-        is_v04 = bool(self.cfg.MODEL.V04.ENABLED)
+        is_v05 = bool(self.cfg.MODEL.V05.ENABLED)
+        is_v04 = bool(self.cfg.MODEL.V04.ENABLED) or is_v05
         if is_v04:
             if channels != c_max or 'band_mask' not in data or 'domain_id' not in data:
                 raise ValueError('v0.4 requires pre-collation padding and domain metadata')
@@ -57,8 +58,14 @@ class SSTSAMTrackActor(BaseActor):
             z_xyxy = box_xywh_to_xyxy(z_xywh)
             output = self.net(template, searches, z_xyxy, band_mask, domain, frame_ids=ids)
         pred_boxes = torch.cat([part["pred_boxes"].reshape(batch, -1, 4) for part in output], 0)
-        return {"pred_boxes": pred_boxes,
-                "score_map": torch.cat([part["score_map"] for part in output], 0)}
+        result = {"pred_boxes": pred_boxes,
+                  "score_map": torch.cat([part["score_map"] for part in output], 0)}
+        if is_v05:
+            result['size_map'] = torch.cat([part['size_map'] for part in output], 0)
+            result['offset_map'] = torch.cat([part['offset_map'] for part in output], 0)
+            if self.cfg.MODEL.V05.SPECTRAL_MATCH:
+                result['spectral_response'] = torch.cat([part['spectral_response'] for part in output], 0)
+        return result
 
     def compute_losses(self, pred_dict, gt_dict, return_status=True):
         gt_bbox = gt_dict["search_anno"].reshape(-1, 4)
@@ -68,14 +75,39 @@ class SSTSAMTrackActor(BaseActor):
         if not torch.isfinite(pred_boxes).all():
             raise ValueError("nonfinite predicted boxes")
         num_queries = pred_boxes.size(1)
-        pred_xyxy = box_cxcywh_to_xyxy(pred_boxes).reshape(-1, 4)
+        regression_boxes = pred_boxes
+        if bool(self.cfg.MODEL.V05.ENABLED) and self.cfg.MODEL.V05.CENTER_REG_MODE == 'gt_center':
+            side = pred_dict['size_map'].shape[-1]
+            center = gt_bbox[:, :2] + .5 * gt_bbox[:, 2:]
+            cell = (center * side).long().clamp(0, side - 1)
+            index = (cell[:, 1] * side + cell[:, 0])[:, None, None].expand(-1, 2, 1)
+            size = pred_dict['size_map'].flatten(2).gather(2, index).squeeze(-1)
+            offset = pred_dict['offset_map'].flatten(2).gather(2, index).squeeze(-1)
+            regression_boxes = torch.cat(((cell.float() + offset) / side, size), -1)[:, None]
+            num_queries = 1
+        pred_xyxy = box_cxcywh_to_xyxy(regression_boxes).reshape(-1, 4)
         gt_xyxy = box_xywh_to_xyxy(gt_bbox)[:, None].repeat(1, num_queries, 1).reshape(-1, 4).clamp(0, 1)
         giou, iou = self.objective["giou"](pred_xyxy, gt_xyxy)
         l1 = self.objective["l1"](pred_xyxy, gt_xyxy)
         location = self.objective["focal"](pred_dict["score_map"], heat)
         loss = self.loss_weight["giou"] * giou + self.loss_weight["l1"] * l1 + self.loss_weight["focal"] * location
+        match_loss = None
+        if bool(self.cfg.MODEL.V05.ENABLED) and self.cfg.MODEL.V05.MATCH_LOSS_WEIGHT:
+            if 'spectral_response' not in pred_dict:
+                raise ValueError('spectral match loss requires spectral response')
+            logits = 5.0 * pred_dict['spectral_response']
+            positives = (heat > .5).to(logits.dtype)
+            element = F.binary_cross_entropy_with_logits(logits, positives, reduction='none')
+            pos_count = positives.sum().clamp_min(1)
+            neg_count = (1 - positives).sum().clamp_min(1)
+            match_loss = .5 * (element * positives).sum() / pos_count + .5 * (
+                element * (1 - positives)).sum() / neg_count
+            loss = loss + self.cfg.MODEL.V05.MATCH_LOSS_WEIGHT * match_loss
         if not return_status:
             return loss
-        return loss, {"Loss/total": loss.item(), "Loss/giou": giou.item(),
+        status = {"Loss/total": loss.item(), "Loss/giou": giou.item(),
                       "Loss/l1": l1.item(), "Loss/location": location.item(),
                       "IoU": iou.detach().mean().item()}
+        if match_loss is not None:
+            status['Loss/spectral_match'] = match_loss.item()
+        return loss, status

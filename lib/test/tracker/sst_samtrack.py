@@ -35,16 +35,30 @@ class SSTSAMTrackTracker(BaseTracker):
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
         is_v03 = bool(params.cfg.MODEL.V03.ENABLED)
         is_v04 = bool(params.cfg.MODEL.V04.ENABLED)
-        if is_v03 and is_v04:
-            raise ValueError("v0.3 and v0.4 test configurations are mutually exclusive")
-        required_type = ("SSTSAMTrackV04" if is_v04 else
+        is_v05 = bool(params.cfg.MODEL.V05.ENABLED)
+        if sum((is_v03, is_v04, is_v05)) > 1:
+            raise ValueError("v0.3, v0.4 and v0.5 test configurations are mutually exclusive")
+        required_type = ("SSTSAMTrackV05" if is_v05 else
+                         "SSTSAMTrackV04" if is_v04 else
                          "SSTSAMTrackV03" if is_v03 else "SSTSAMTrack")
         if checkpoint.get("net_type") != required_type:
             raise ValueError("checkpoint architecture differs from selected SST-SAMTrack configuration")
         metadata = checkpoint.get("sst_samtrack") or {}
         if "model_config" not in metadata:
             raise ValueError("checkpoint lacks full SST-SAMTrack model configuration")
-        if is_v04:
+        if is_v05:
+            from sst_samtrack_v05.model import SSTSAMTrackV05
+            from sst_samtrack_v05.config import model_config_from_checkpoint
+            model_config = model_config_from_checkpoint(checkpoint)
+            expected = params.cfg.MODEL.V05
+            if (model_config.fusion_mode != expected.FUSION_MODE or
+                    model_config.group_temporal != expected.GROUP_TEMPORAL or
+                    model_config.spectral_match != expected.SPECTRAL_MATCH or
+                    model_config.direct_sam_fusion != expected.DIRECT_SAM_FUSION or
+                    model_config.center_reg_mode != expected.CENTER_REG_MODE):
+                raise ValueError('v0.5 evaluation architecture differs from checkpoint')
+            model = SSTSAMTrackV05(model_config, params.cfg, initialize_pretrained=False)
+        elif is_v04:
             from sst_samtrack_v04.model import SSTSAMTrackV04
             from sst_samtrack_v04.config import model_config_from_checkpoint
             model_config = model_config_from_checkpoint(checkpoint)
@@ -73,7 +87,7 @@ class SSTSAMTrackTracker(BaseTracker):
             model_config.sam2_root = os.environ.get("SAM2_ROOT", model_config.sam2_root)
             model = SSTSAMTrack(model_config, initialize_pretrained=False)
         model.load_state_dict(checkpoint["net"], strict=True)
-        if (is_v03 or is_v04) and hasattr(model, "sam_prior"):
+        if (is_v03 or is_v04 or is_v05) and hasattr(model, "sam_prior"):
             model.sam_prior.load_report = metadata.get("sam2_load_report")
         elif not is_v03:
             model.backbone.load_report = metadata.get("sam2_load_report")
@@ -82,8 +96,8 @@ class SSTSAMTrackTracker(BaseTracker):
                                     search_size=params.search_size,
                                     factor=params.search_factor,
                                     template_factor=params.template_factor)
-        self.domain_id = (getattr(params, "spectral_domain", None) if is_v04 else 0)
-        if is_v04 and self.domain_id is None:
+        self.domain_id = (getattr(params, "spectral_domain", None) if (is_v04 or is_v05) else 0)
+        if (is_v04 or is_v05) and self.domain_id is None:
             raise ValueError("v0.4 evaluation requires an explicitly registered spectral domain")
         self.save_all_boxes = params.save_all_boxes
 

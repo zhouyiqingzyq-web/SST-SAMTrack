@@ -141,6 +141,8 @@ class BaseTrainer:
                 'training_config': copy.deepcopy(self.actor.cfg),
                 'seed': getattr(self.settings, 'seed', None),
                 'data_split_digest': getattr(self.settings, 'data_split_digest', None),
+                'data_protocol': getattr(self.settings, 'data_protocol', None),
+                'manifest_sha256': getattr(self.settings, 'manifest_sha256', None),
                 'validation_root': getattr(self.settings, 'validation_root', None),
                 'sam2_load_report': (getattr(net.backbone, 'load_report', None)
                                      if hasattr(net, 'backbone') else
@@ -254,6 +256,10 @@ class BaseTrainer:
             if metadata.get('data_split_digest') is not None and (
                     metadata['data_split_digest'] != getattr(self.settings, 'data_split_digest', None)):
                 raise ValueError('SST-SAMTrack resume data split changed')
+            if metadata.get('data_protocol') != getattr(self.settings, 'data_protocol', None):
+                raise ValueError('SST-SAMTrack resume data protocol changed')
+            if metadata.get('manifest_sha256') != getattr(self.settings, 'manifest_sha256', None):
+                raise ValueError('SST-SAMTrack resume manifest changed')
             if metadata.get('validation_root') != getattr(self.settings, 'validation_root', None):
                 raise ValueError('SST-SAMTrack resume validation split changed')
             current_sam_report = (getattr(net.backbone, 'load_report', None)
