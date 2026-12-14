@@ -46,7 +46,17 @@ An independent monitor on physical GPU 1 waits for **epoch 30 only**. It perform
   --run-dir "$SST_SAVE_DIR" --gpu 1
 ```
 
-The monitor writes `$SST_SAVE_DIR/epoch_eval_monitor/monitor.log`, and eventual status, full prediction files, per-sequence results, AUC, DP@20, OP50 and OP75 under `$SST_SAVE_DIR/epoch_eval_monitor/epoch_0030/` and `$SST_SAVE_DIR/test/`. A manual rerun, only after epoch 30 exists, is:
+The monitor writes `$SST_SAVE_DIR/epoch_eval_monitor/monitor.log`, and eventual status, full prediction files, per-sequence results, AUC, DP@20, OP50 and OP75 under `$SST_SAVE_DIR/epoch_eval_monitor/epoch_0030/` and `$SST_SAVE_DIR/test/`.
+
+At the user's request, a second independent monitor was started for **epochs 1–2** on physical GPU 0, using a separate lock and status directory. It does not replace the epoch-30 monitor:
+
+```bash
+"$SST_PY" tools/launch_v06_final_eval.py --config v06_hot2023_full_b4 \
+  --run-dir "$SST_SAVE_DIR" --gpu 0 --min-epoch 1 --max-epoch 2 \
+  --monitor-name epoch_eval_01_02
+```
+
+Its progress and metrics appear under `$SST_SAVE_DIR/epoch_eval_01_02/`; prediction files use distinct `v06_full_ep0001` and `v06_full_ep0002` names. The following manual rerun is only for epoch 30:
 
 ```bash
 export SST_CKPT="$SST_SAVE_DIR/checkpoints/train/sst_samtrack/v06_hot2023_full_b4/SSTSAMTrackV06_ep0030.pth.tar"

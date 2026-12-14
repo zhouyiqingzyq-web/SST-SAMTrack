@@ -1,4 +1,4 @@
-"""Detach the official v0.6 epoch-30 evaluator on a separate GPU."""
+"""Detach a versioned v0.6 epoch evaluator on a separate GPU."""
 import argparse
 import json
 import os
@@ -18,17 +18,24 @@ def main():
     parser.add_argument('--config', default='v06_hot2023_full_b4')
     parser.add_argument('--run-dir', type=Path, default=PROJECT / 'output/v06_hot2023_full_b4')
     parser.add_argument('--gpu', type=int, default=1)
+    parser.add_argument('--min-epoch', type=int, default=30)
+    parser.add_argument('--max-epoch', type=int, default=30)
+    parser.add_argument('--monitor-name', default='epoch_eval_monitor')
     args = parser.parse_args()
     if Path(sys.executable).resolve() != SST_PYTHON.resolve():
         raise RuntimeError('Use SSTtrack_newenv Python')
     if args.gpu == 2:
         raise ValueError('GPU 2 is reserved for v0.6 training')
+    if args.min_epoch < 1 or args.max_epoch < args.min_epoch:
+        raise ValueError('invalid evaluation epoch range')
+    if not args.monitor_name.replace('_', '').isalnum():
+        raise ValueError('monitor name must use letters, numbers and underscores')
     config = PROJECT / 'experiments/sst_samtrack' / (args.config + '.yaml')
     for required in (config, args.run_dir, VALIDATION, SAM2_ROOT):
         if not required.exists():
             raise FileNotFoundError(required)
     run_dir = args.run_dir.resolve()
-    monitor_dir = run_dir / 'epoch_eval_monitor'
+    monitor_dir = run_dir / args.monitor_name
     monitor_dir.mkdir(exist_ok=True)
     pid_file = monitor_dir / 'launcher.pid'
     if pid_file.exists():
@@ -44,7 +51,8 @@ def main():
                '--dataset-name', 'sst_hot2023_all', '--save-prefix', 'v06_full',
                '--test-root', str(VALIDATION), '--sam2-root', str(SAM2_ROOT),
                '--python', str(SST_PYTHON), '--gpu', str(args.gpu),
-               '--min-epoch', '30', '--max-epoch', '30', '--poll-seconds', '30']
+               '--min-epoch', str(args.min_epoch), '--max-epoch', str(args.max_epoch),
+               '--monitor-dir', str(monitor_dir), '--poll-seconds', '30']
     log_path = monitor_dir / 'monitor.log'
     with log_path.open('ab', buffering=0) as stream:
         child = subprocess.Popen(command, cwd=PROJECT, stdin=subprocess.DEVNULL,
@@ -54,7 +62,7 @@ def main():
     (monitor_dir / 'launch_metadata.json').write_text(json.dumps({
         'command': command, 'pid': child.pid, 'log': str(log_path),
         'physical_gpu': args.gpu, 'test_split': str(VALIDATION),
-        'evaluation_epoch': 30,
+        'evaluation_epochs': [args.min_epoch, args.max_epoch],
     }, indent=2) + '\n')
     print(f'evaluation_monitor_pid={child.pid} log={log_path}', flush=True)
 

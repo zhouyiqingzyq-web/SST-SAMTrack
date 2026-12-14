@@ -155,6 +155,8 @@ def main():
     parser.add_argument("--max-epoch", type=int, default=30)
     parser.add_argument("--min-epoch", type=int, default=1,
                         help="First checkpoint to evaluate; useful for a final-epoch-only official test")
+    parser.add_argument("--monitor-dir", type=Path,
+                        help="Independent status/lock directory for another epoch range")
     parser.add_argument("--once", action="store_true")
     args = parser.parse_args()
     args.run_dir = args.run_dir.resolve()
@@ -184,7 +186,8 @@ def main():
 
     checkpoint_dir = (args.run_dir / "checkpoints" / "train" /
                       "sst_samtrack" / args.config)
-    monitor_dir = args.run_dir / "epoch_eval_monitor"
+    monitor_dir = (args.monitor_dir.resolve() if args.monitor_dir is not None else
+                   args.run_dir / "epoch_eval_monitor")
     monitor_dir.mkdir(parents=True, exist_ok=True)
     lock_file = (monitor_dir / "monitor.lock").open("w")
     try:
