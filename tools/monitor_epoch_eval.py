@@ -176,8 +176,14 @@ def main():
         if args.checkpoint_type not in ("SSTSAMTrackV04", "SSTSAMTrackV05", "SSTSAMTrackV06", "SSTSAMTrackV061") or args.test_root.name != "validation":
             parser.error("official HOT2023 evaluation requires V04/V05/V06 checkpoints and validation root")
     checkpoint_name = re.compile(r"^" + re.escape(args.checkpoint_type) + r"_ep(\d{4})\.pth\.tar$")
-    if args.gpu == 2:
-        parser.error("physical GPU 2 is reserved for training")
+    launch_metadata = args.run_dir / "launch_metadata.json"
+    if launch_metadata.is_file():
+        try:
+            training_gpu = json.loads(launch_metadata.read_text()).get("physical_gpu")
+        except (OSError, ValueError) as exc:
+            parser.error("cannot read training GPU from {}: {}".format(launch_metadata, exc))
+        if training_gpu is not None and args.gpu == int(training_gpu):
+            parser.error("physical GPU {} is used by training".format(args.gpu))
     for path in (args.run_dir, args.test_root, args.sam2_root, args.python):
         if not path.exists():
             parser.error("missing required path: {}".format(path))
