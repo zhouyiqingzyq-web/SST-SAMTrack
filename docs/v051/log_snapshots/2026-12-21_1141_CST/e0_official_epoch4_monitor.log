@@ -1,0 +1,4 @@
+[2026-12-19T13:42:13+08:00] watching /tmp/sst_v051_e0_internal_full_b4_20261219/checkpoints/train/sst_samtrack/v051_e0_internal_full_b4 (epochs 4-4); test on physical GPU 2
+[2026-12-19T13:42:14+08:00] epoch 4: checkpoint verified; evaluating /data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/HOT2023/validation on physical GPU 2
+[2026-12-19T14:23:39+08:00] epoch 4 PASS: AUC 62.32%, DP@20 84.82% over 87 sequences
+[2026-12-19T14:23:39+08:00] one scan finished

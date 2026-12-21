@@ -1,0 +1,72 @@
+{
+  "snapshot_time": "2026-12-21 11:41 CST",
+  "scope": "E0/E1a complete training and internal/official monitor logs; 60 official epoch metric summaries",
+  "files": [
+    {
+      "name": "README.md",
+      "source": "authored snapshot description",
+      "bytes": 1238,
+      "sha256": "85c7b131c5de8fa0dcf07c92fcb2eba4d73dbd17d6e7d2d52626e98ad22e6feb"
+    },
+    {
+      "name": "controlled_diagnostic_summary.json",
+      "source": "authored from this conversation and saved diagnostic JSON",
+      "bytes": 8439,
+      "sha256": "ddc16e7964adc75cd5cde5df5bd480761ec5e73763597fcfb9948872fa7ec1a6"
+    },
+    {
+      "name": "e0_internal_monitor.log",
+      "source": "/tmp/sst_v051_e0_internal_full_b4_20261219/epoch_eval_monitor/monitor.log",
+      "bytes": 7531,
+      "sha256": "f51963669638dd00d3f0d0cd5f3441b27d653736ef445dbe83c8745140aabdee"
+    },
+    {
+      "name": "e0_official_epoch4_monitor.log",
+      "source": "/tmp/sst_v051_e0_internal_full_b4_20261219/official_validation_epoch_0004/monitor.log",
+      "bytes": 457,
+      "sha256": "f1ce8a38673f579a909d2e710fe1dfdbfe39f19eb582f789f870349268ecca21"
+    },
+    {
+      "name": "e0_official_validation_monitor.log",
+      "source": "/tmp/sst_v051_e0_internal_full_b4_20261219/official_validation_all_epochs/monitor_all_epochs.log",
+      "bytes": 7202,
+      "sha256": "4b037f426b148b70fa351e0d9ca6da60683d47bc12b4e44d82551d473e83d9a4"
+    },
+    {
+      "name": "e0_train.log.gz",
+      "source": "/tmp/sst_v051_e0_internal_full_b4_20261219/logs/sst_samtrack-v051_e0_internal_full_b4.log (gzip archive of exact log bytes)",
+      "bytes": 35200,
+      "sha256": "e6ca79deb1c09a9ce64eb0ba7705a1e9807db2f3838607d3c68d77e7293960ce"
+    },
+    {
+      "name": "e1a_internal_monitor.log",
+      "source": "/tmp/sst_v051_e1a_internal_full_b4_20261219/epoch_eval_monitor/monitor.log",
+      "bytes": 7533,
+      "sha256": "c599810e9da72b1d075f87c0624c4640b26cac763f4c8af829ecb9f02c02b6e9"
+    },
+    {
+      "name": "e1a_official_validation_monitor.log",
+      "source": "/tmp/sst_v051_e1a_internal_full_b4_20261219/official_validation_all_epochs/monitor.log",
+      "bytes": 7442,
+      "sha256": "7245429b3d55febfca5719b846db04aa48a289272c84d5814804afaa310738e0"
+    },
+    {
+      "name": "e1a_train.log.gz",
+      "source": "/tmp/sst_v051_e1a_internal_full_b4_20261219/logs/sst_samtrack-v051_e1a_internal_full_b4.log (gzip archive of exact log bytes)",
+      "bytes": 34072,
+      "sha256": "f2c87ffc1e0933cdfc4cbef2ffcc17c0da4c606b8cd7fd241ee21103c2f44d1b"
+    },
+    {
+      "name": "official_validation_epochs.csv",
+      "source": "derived from 60 official metrics.json files",
+      "bytes": 6323,
+      "sha256": "fb51a3f51b122703bd6765cea79766c810269c237caa9420b60c0d2fd5995069"
+    },
+    {
+      "name": "previous_reply.md",
+      "source": "authored from this conversation and saved diagnostic JSON",
+      "bytes": 1487,
+      "sha256": "0ba132ffeb8c5542ee8a4c8644cc56404bb697b43c26b245e2d3320971a7c2cd"
+    }
+  ]
+}

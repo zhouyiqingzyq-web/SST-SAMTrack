@@ -1,0 +1,273 @@
+{
+  "status": "PASS_DIAGNOSTIC",
+  "scope": "9 distinct checkpoint/sequence pairs across 4 videos; offline GT-assisted crop counterfactuals, not official AUC",
+  "runs": [
+    {
+      "sequence": "nir__car80",
+      "frames": 164,
+      "checkpoint_sha256": "e6a2cd90286f667dcfaf2d5c6ff846a5ec60f5c26a12047d7ef0f5aad11d5d40",
+      "saved_result_parity": {
+        "mismatched_rows": 0,
+        "max_abs_integer_box_difference": 0.0,
+        "saved_rows": 164
+      },
+      "modes": {
+        "normal": {
+          "mean_overlap_percent": 83.55209227249871,
+          "valid_frames": 164,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_previous_crop": {
+          "mean_overlap_percent": 84.13063099928748,
+          "valid_frames": 164,
+          "oracle_gt_fallback_frames": 0
+        }
+      },
+      "history_probe": null
+    },
+    {
+      "sequence": "nir__car80",
+      "frames": 164,
+      "checkpoint_sha256": "3de3fab201a34629977adac89bb29a8c368f540dcf497e909d564a19ce06b14d",
+      "saved_result_parity": {
+        "mismatched_rows": 0,
+        "max_abs_integer_box_difference": 0.0,
+        "saved_rows": 164
+      },
+      "modes": {
+        "normal": {
+          "mean_overlap_percent": 43.627526582463574,
+          "valid_frames": 164,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_previous_crop": {
+          "mean_overlap_percent": 80.86388314044865,
+          "valid_frames": 164,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_center_only": {
+          "mean_overlap_percent": 81.10958142862566,
+          "valid_frames": 164,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_size_only": {
+          "mean_overlap_percent": 82.82360938223866,
+          "valid_frames": 164,
+          "oracle_gt_fallback_frames": 0
+        }
+      },
+      "history_probe": null
+    },
+    {
+      "sequence": "rednir__rainystreet16",
+      "frames": 150,
+      "checkpoint_sha256": "3de3fab201a34629977adac89bb29a8c368f540dcf497e909d564a19ce06b14d",
+      "saved_result_parity": {
+        "mismatched_rows": 0,
+        "max_abs_integer_box_difference": 0.0,
+        "saved_rows": 150
+      },
+      "modes": {
+        "normal": {
+          "mean_overlap_percent": 44.5652463871473,
+          "valid_frames": 147,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_previous_crop": {
+          "mean_overlap_percent": 63.89520194827757,
+          "valid_frames": 147,
+          "oracle_gt_fallback_frames": 3
+        },
+        "oracle_center_only": {
+          "mean_overlap_percent": 60.74131567314417,
+          "valid_frames": 147,
+          "oracle_gt_fallback_frames": 3
+        },
+        "oracle_size_only": {
+          "mean_overlap_percent": 44.41967789966759,
+          "valid_frames": 147,
+          "oracle_gt_fallback_frames": 3
+        }
+      },
+      "history_probe": null
+    },
+    {
+      "sequence": "vis__campus",
+      "frames": 150,
+      "checkpoint_sha256": "3de3fab201a34629977adac89bb29a8c368f540dcf497e909d564a19ce06b14d",
+      "saved_result_parity": {
+        "mismatched_rows": 0,
+        "max_abs_integer_box_difference": 0.0,
+        "saved_rows": 150
+      },
+      "modes": {
+        "normal": {
+          "mean_overlap_percent": 17.746388091928843,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_previous_crop": {
+          "mean_overlap_percent": 44.85766634366752,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_center_only": {
+          "mean_overlap_percent": 41.00571048105375,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_size_only": {
+          "mean_overlap_percent": 17.400974970525436,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        }
+      },
+      "history_probe": null
+    },
+    {
+      "sequence": "vis__campus",
+      "frames": 150,
+      "checkpoint_sha256": "50258c1ad81a8f176520afc8768e04b8e008f038d54569507a06b0a418f72a4a",
+      "saved_result_parity": {
+        "mismatched_rows": 0,
+        "max_abs_integer_box_difference": 0.0,
+        "saved_rows": 150
+      },
+      "modes": {
+        "normal": {
+          "mean_overlap_percent": 15.763926172934758,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_previous_crop": {
+          "mean_overlap_percent": 41.549981500222266,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        }
+      },
+      "history_probe": {
+        "frames_with_history": 148,
+        "max_decoded_crop_box_abs": 9.708106517791748e-05,
+        "mean_decoded_crop_box_abs": 4.133222087117649e-06,
+        "max_score_map_abs": 4.3720006942749023e-05
+      }
+    },
+    {
+      "sequence": "vis__card",
+      "frames": 150,
+      "checkpoint_sha256": "e6a2cd90286f667dcfaf2d5c6ff846a5ec60f5c26a12047d7ef0f5aad11d5d40",
+      "saved_result_parity": {
+        "mismatched_rows": 0,
+        "max_abs_integer_box_difference": 0.0,
+        "saved_rows": 150
+      },
+      "modes": {
+        "normal": {
+          "mean_overlap_percent": 60.24976239247809,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_previous_crop": {
+          "mean_overlap_percent": 62.024686815741184,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        }
+      },
+      "history_probe": null
+    },
+    {
+      "sequence": "vis__card",
+      "frames": 150,
+      "checkpoint_sha256": "3de3fab201a34629977adac89bb29a8c368f540dcf497e909d564a19ce06b14d",
+      "saved_result_parity": {
+        "mismatched_rows": 0,
+        "max_abs_integer_box_difference": 0.0,
+        "saved_rows": 150
+      },
+      "modes": {
+        "normal": {
+          "mean_overlap_percent": 8.56745143937018,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_previous_crop": {
+          "mean_overlap_percent": 58.040905541012386,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_center_only": {
+          "mean_overlap_percent": 12.447603957889589,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_size_only": {
+          "mean_overlap_percent": 38.48421512207246,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        }
+      },
+      "history_probe": null
+    },
+    {
+      "sequence": "vis__card",
+      "frames": 150,
+      "checkpoint_sha256": "6a15a024544e81ff16dd107c7fb6204e1d2835691f083fa9d6dd5ccc72e01d8b",
+      "saved_result_parity": {
+        "mismatched_rows": 0,
+        "max_abs_integer_box_difference": 0.0,
+        "saved_rows": 150
+      },
+      "modes": {
+        "normal": {
+          "mean_overlap_percent": 62.322852853646246,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_previous_crop": {
+          "mean_overlap_percent": 62.207264003782804,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        }
+      },
+      "history_probe": {
+        "frames_with_history": 148,
+        "max_decoded_crop_box_abs": 7.25090503692627e-05,
+        "mean_decoded_crop_box_abs": 3.2366522206556075e-06,
+        "max_score_map_abs": 2.5093555450439453e-05
+      }
+    },
+    {
+      "sequence": "vis__card",
+      "frames": 150,
+      "checkpoint_sha256": "50258c1ad81a8f176520afc8768e04b8e008f038d54569507a06b0a418f72a4a",
+      "saved_result_parity": {
+        "mismatched_rows": 0,
+        "max_abs_integer_box_difference": 0.0,
+        "saved_rows": 150
+      },
+      "modes": {
+        "normal": {
+          "mean_overlap_percent": 10.663710958926407,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_previous_crop": {
+          "mean_overlap_percent": 36.067278652238855,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_center_only": {
+          "mean_overlap_percent": 13.682379618085557,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        },
+        "oracle_size_only": {
+          "mean_overlap_percent": 23.048602675421336,
+          "valid_frames": 150,
+          "oracle_gt_fallback_frames": 0
+        }
+      },
+      "history_probe": null
+    }
+  ]
+}
