@@ -23,7 +23,8 @@ def model_config_from_cfg(cfg):
         revision=item.REVISION,
         scfa_enabled=item.SCFA_ENABLED, scfa_type=item.SCFA_TYPE,
         scfa_inner_dim=item.SCFA_INNER_DIM,
-        scfa_init_scale=item.SCFA_INIT_SCALE)
+        scfa_init_scale=item.SCFA_INIT_SCALE,
+        sam_enabled=item.SAM_ENABLED)
 
 
 def model_config_from_checkpoint(saved):
@@ -39,4 +40,5 @@ def model_config_from_checkpoint(saved):
     config.setdefault("scfa_type", "spectral_query")
     config.setdefault("scfa_inner_dim", 64)
     config.setdefault("scfa_init_scale", .01)
+    config.setdefault("sam_enabled", True)
     return V04Config(**config)

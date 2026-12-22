@@ -1,0 +1,7 @@
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.211s
+
+OK

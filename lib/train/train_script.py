@@ -233,8 +233,8 @@ def run(settings):
             else:
                 aq_path = os.environ.get("AQATRACK_CHECKPOINT") or cfg.MODEL.PRETRAIN.AQATRACK_PATH
                 vi_path = os.environ.get("VIPT_CHECKPOINT") or cfg.MODEL.V04.VIPT_CHECKPOINT
-                if not aq_path or not vi_path or not model_config.sam_checkpoint:
-                    raise ValueError("v0.4 fresh training requires AQATrack, ViPT and SAM2 checkpoints")
+                if not aq_path or not vi_path or (model_config.sam_enabled and not model_config.sam_checkpoint):
+                    raise ValueError("fresh training requires AQATrack and ViPT, plus SAM2 when enabled")
                 version = 'v052' if is_v052 else 'v07' if is_v07 else 'v061' if is_v061 else 'v06' if is_v06 else 'v051' if is_v051 else 'v05' if is_v05 else 'v04'
                 aq_report = (load_aqatrack_hivit(net, aq_path,
                     Path(settings.save_dir) / (version + "_aqatrack_mapping.json")) if (is_v06 or is_v061 or is_v07) else
@@ -242,8 +242,9 @@ def run(settings):
                     Path(settings.save_dir) / (version + "_aqatrack_mapping.json")))
                 vi_report = load_vipt_blocks(net.spectral_vit, vi_path,
                     Path(settings.save_dir) / (version + "_vipt_mapping.json"))
-                net.pretrain_report = {"aqatrack": aq_report, "vipt": vi_report,
-                                       "sam2": net.sam_prior.load_report}
+                net.pretrain_report = {"aqatrack": aq_report, "vipt": vi_report}
+                if net.sam_prior is not None:
+                    net.pretrain_report["sam2"] = net.sam_prior.load_report
                 print("v0.4 pretrained transfer:", aq_report["loaded_keys"],
                       "AQATrack keys and", vi_report["loaded_keys"], "ViPT keys")
         elif is_v03:

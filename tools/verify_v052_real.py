@@ -60,7 +60,8 @@ def main():
     selected = {name: p.detach().clone() for name, p in trainable}
     frozen_hivit = model.hivit.backbone.pos_embed_x.detach().clone()
     frozen_vit = model.spectral_vit.blocks[0].attn.qkv.weight.detach().clone()
-    frozen_sam = next(model.sam_prior.trunk.parameters()).detach().clone()
+    frozen_sam = (next(model.sam_prior.trunk.parameters()).detach().clone()
+                  if model.sam_prior is not None else None)
     torch.cuda.reset_peak_memory_stats()
     loss, stats = actor(sample)
     if not torch.isfinite(loss):
@@ -95,12 +96,18 @@ def main():
               'updated_by_prefix': changed, 'trainable_tensors': len(trainable),
               'frozen_hivit_unchanged': torch.equal(frozen_hivit, model.hivit.backbone.pos_embed_x),
               'frozen_vit_unchanged': torch.equal(frozen_vit, model.spectral_vit.blocks[0].attn.qkv.weight),
-              'frozen_sam_unchanged': torch.equal(frozen_sam, next(model.sam_prior.trunk.parameters())),
+              'frozen_sam_unchanged': (torch.equal(frozen_sam, next(model.sam_prior.trunk.parameters()))
+                                       if frozen_sam is not None else None),
+              'sam2_disabled': model.sam_prior is None and model.sam_injection is None and
+                               not any('sam_prior' in name or 'sam_injection' in name
+                                       for name in model.state_dict()),
               'aq_keys': aq['loaded_keys'], 'vipt_keys': vi['loaded_keys'],
               'peak_mib': round(torch.cuda.max_memory_allocated() / 2**20)}
-    if not all(result[name] for name in ('frozen_hivit_unchanged', 'frozen_vit_unchanged',
-                                         'frozen_sam_unchanged')):
+    if not all(result[name] for name in ('frozen_hivit_unchanged', 'frozen_vit_unchanged')) or (
+            frozen_sam is not None and not result['frozen_sam_unchanged']):
         raise AssertionError('a pretrained frozen backbone parameter changed')
+    if not model.config.sam_enabled and not result['sam2_disabled']:
+        raise AssertionError('R0c unexpectedly includes SAM2')
     print('V052_REAL_RESULT ' + json.dumps(result))
 
 

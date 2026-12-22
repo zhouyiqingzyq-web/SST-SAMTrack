@@ -165,9 +165,9 @@ class SSTSAMTrackTracker(BaseTracker):
             model_config.sam2_root = os.environ.get("SAM2_ROOT", model_config.sam2_root)
             model = SSTSAMTrack(model_config, initialize_pretrained=False)
         model.load_state_dict(checkpoint["net"], strict=True)
-        if (is_v03 or is_v04 or is_v05 or is_v051 or is_v052 or is_v06 or is_v061 or is_v07) and hasattr(model, "sam_prior"):
+        if (is_v03 or is_v04 or is_v05 or is_v051 or is_v052 or is_v06 or is_v061 or is_v07) and getattr(model, "sam_prior", None) is not None:
             model.sam_prior.load_report = metadata.get("sam2_load_report")
-        elif not is_v03:
+        elif not is_v03 and hasattr(model, 'backbone'):
             model.backbone.load_report = metadata.get("sam2_load_report")
         self.online = OnlineTracker(model, device=device,
                                     template_size=params.template_size,

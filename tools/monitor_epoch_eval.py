@@ -69,11 +69,12 @@ def evaluate(args, checkpoint, epoch, digest, monitor_dir):
     environment = os.environ.copy()
     environment.update({
         "CUDA_VISIBLE_DEVICES": str(args.gpu),
-        "SAM2_ROOT": str(args.sam2_root),
         "SST_SAVE_DIR": str(args.run_dir),
         "MPLBACKEND": "Agg",
         "MPLCONFIGDIR": str(epoch_dir / "matplotlib_cache"),
     })
+    if args.sam2_root is not None:
+        environment['SAM2_ROOT'] = str(args.sam2_root)
     if args.dataset_name == "sst_hot2023_internal_all":
         environment["SST_V04_MANIFEST"] = str(args.manifest)
     elif args.dataset_name == "sst_hot2023_development_all":
@@ -150,7 +151,8 @@ def main():
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--save-prefix", default="imec16_s20k")
     parser.add_argument("--test-root", type=Path, required=True)
-    parser.add_argument("--sam2-root", type=Path, required=True)
+    parser.add_argument("--sam2-root", type=Path,
+                        help="Required only for configurations that construct SAM2")
     parser.add_argument("--python", type=Path, required=True)
     parser.add_argument("--gpu", type=int, default=1)
     parser.add_argument("--min-free-mib", type=int, default=8192)
@@ -167,7 +169,10 @@ def main():
     args = parser.parse_args()
     args.run_dir = args.run_dir.resolve()
     args.test_root = args.test_root.resolve()
-    args.sam2_root = args.sam2_root.resolve()
+    if args.sam2_root is not None:
+        args.sam2_root = args.sam2_root.resolve()
+    elif args.config != 'v052_r0c_no_sam_hot2023_full_b4':
+        parser.error('--sam2-root is required for SAM2 configurations')
     args.python = args.python.resolve()
     if args.dataset_name == "sst_hot2023_internal_all":
         if args.checkpoint_type != "SSTSAMTrackV04" or args.manifest is None:
@@ -211,7 +216,7 @@ def main():
             parser.error("cannot read training GPU from {}: {}".format(launch_metadata, exc))
         if training_gpu is not None and args.gpu == int(training_gpu) and not args.allow_training_gpu:
             parser.error("physical GPU {} is used by training".format(args.gpu))
-    for path in (args.run_dir, args.test_root, args.sam2_root, args.python):
+    for path in (args.run_dir, args.test_root, args.python, *([args.sam2_root] if args.sam2_root is not None else [])):
         if not path.exists():
             parser.error("missing required path: {}".format(path))
     if args.poll_seconds < 1 or args.min_epoch < 1 or args.max_epoch < args.min_epoch:

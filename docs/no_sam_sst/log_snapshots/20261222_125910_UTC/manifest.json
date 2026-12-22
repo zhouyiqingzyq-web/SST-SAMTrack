@@ -1,0 +1,100 @@
+{
+  "captured_at_utc": "2026-12-22T12:59:10.149015+00:00",
+  "source_root": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4",
+  "note": "Immutable copies captured while training continues; epoch 11 test log is gzip compressed. Checkpoints and dataset are excluded.",
+  "files": [
+    {
+      "path": "docs/no_sam_sst/log_snapshots/20261222_125910_UTC/training.log",
+      "source": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/logs/sst_samtrack-v052_r0c_no_sam_hot2023_full_b4.log",
+      "size_bytes": 191915,
+      "sha256": "d7604e775874e057569fc890e31d7dbbe1954ad1c417e32170a5e431a1318b51"
+    },
+    {
+      "path": "docs/no_sam_sst/log_snapshots/20261222_125910_UTC/launcher.log",
+      "source": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/launcher.log",
+      "size_bytes": 607718,
+      "sha256": "a89908c3dd9a63573e1541889e96c35a7654aaee407518c775376b6ce3445c0d"
+    },
+    {
+      "path": "docs/no_sam_sst/log_snapshots/20261222_125910_UTC/launch_metadata.json",
+      "source": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/launch_metadata.json",
+      "size_bytes": 1285,
+      "sha256": "12ff44fb410a52ad93c2ae0108210478e9e9d555fbc3c60067a2078762619a42"
+    },
+    {
+      "path": "docs/no_sam_sst/log_snapshots/20261222_125910_UTC/verify_b1.log",
+      "source": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/verify_b1.log",
+      "size_bytes": 13084,
+      "sha256": "5df2e7cf2f171bbdb1731b95bad504a743a5eafc7c2e404c4b6f1ce5c1ced9d8"
+    },
+    {
+      "path": "docs/no_sam_sst/log_snapshots/20261222_125910_UTC/verify_b4.log",
+      "source": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/verify_b4.log",
+      "size_bytes": 12764,
+      "sha256": "e7232c349c901f788645eaf5496bf698b6d312f9ef21c154dd5883c10cfd2ced"
+    },
+    {
+      "path": "docs/no_sam_sst/log_snapshots/20261222_125910_UTC/verify_online.log",
+      "source": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/verify_online.log",
+      "size_bytes": 662,
+      "sha256": "9efde1d9c49f0de610948f597f1d6d7a9c14c1cf2eed268b81d46e44b50ee537"
+    },
+    {
+      "path": "docs/no_sam_sst/log_snapshots/20261222_125910_UTC/config_tests.log",
+      "source": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/config_tests.log",
+      "size_bytes": 413,
+      "sha256": "f1c8b2cacf5f75a31a81657a43c889e282e3f0134af0750f93dccda5bc39a681"
+    },
+    {
+      "path": "docs/no_sam_sst/log_snapshots/20261222_125910_UTC/epoch11/monitor.log",
+      "source": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/official_validation_epoch11/monitor.log",
+      "size_bytes": 686,
+      "sha256": "54d56b6a638d06901cec745c787c22743d21ad01243b037dfdf9f404651fe063"
+    },
+    {
+      "path": "docs/no_sam_sst/log_snapshots/20261222_125910_UTC/epoch11/launch_metadata.json",
+      "source": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/official_validation_epoch11/launch_metadata.json",
+      "size_bytes": 1315,
+      "sha256": "883ff6c077146bf625294ca8b2c8ed9632edaa3d99b223ca6d12cfdcb4f7ed4d"
+    },
+    {
+      "path": "docs/no_sam_sst/log_snapshots/20261222_125910_UTC/epoch11/status.json",
+      "source": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/official_validation_epoch11/epoch_0011/status.json",
+      "size_bytes": 1058,
+      "sha256": "169acdff429db3d23978f44a155b765531f64bfc49713ba9ad89a85f0d9381bd"
+    },
+    {
+      "path": "docs/no_sam_sst/log_snapshots/20261222_125910_UTC/epoch11/metrics.json",
+      "source": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/official_validation_epoch11/epoch_0011/metrics.json",
+      "size_bytes": 33603,
+      "sha256": "4907e5b655af6e33931fda01e0a6c17336929d6016d1de96a9855262dcd5b694"
+    },
+    {
+      "path": "docs/no_sam_sst/log_snapshots/20261222_125910_UTC/epoch11/metrics.log",
+      "source": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/official_validation_epoch11/epoch_0011/metrics.log",
+      "size_bytes": 1094,
+      "sha256": "fda80c620da2d17087a34036b44ee568e12a03ab979d18f957f195a0815e942f"
+    },
+    {
+      "path": "docs/no_sam_sst/log_snapshots/20261222_125910_UTC/epoch30/monitor.log",
+      "source": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/official_validation_epoch30/monitor.log",
+      "size_bytes": 364,
+      "sha256": "966c7793977d74f13e952917c34559cda239008171f290b06de47fbc0202e1da"
+    },
+    {
+      "path": "docs/no_sam_sst/log_snapshots/20261222_125910_UTC/epoch30/launch_metadata.json",
+      "source": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/official_validation_epoch30/launch_metadata.json",
+      "size_bytes": 1144,
+      "sha256": "bf2c79452488b61273b6a299aeb3a47f95efbe1e6ecfb05c51bf6c83cac0c4ef"
+    },
+    {
+      "path": "docs/no_sam_sst/log_snapshots/20261222_125910_UTC/epoch11/test.log.gz",
+      "source": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/official_validation_epoch11/epoch_0011/test.log",
+      "compression": "gzip",
+      "size_bytes": 1121353,
+      "uncompressed_size_bytes": 5575986,
+      "sha256": "65d268400a165c299d3650c4ca543b64fd0bee553a8d9bc486fc13bbb9802fd8",
+      "source_sha256": "aecd29331dfc2aa484dba2b4b81364d1e13e3a6ef105f2a79724eab044265bb2"
+    }
+  ]
+}

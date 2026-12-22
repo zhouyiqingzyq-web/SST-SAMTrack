@@ -1,0 +1,6 @@
+Command: /data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/bin/python3.9 -m tools.summarize_epoch_metrics --run-dir /data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4 --save-name v052_r0c_epoch11_official_ep0011 --tracker-param v052_r0c_no_sam_hot2023_full_b4 --epoch 11 --checkpoint /data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/checkpoints/train/sst_samtrack/v052_r0c_no_sam_hot2023_full_b4/SSTSAMTrackV052_ep0011.pth.tar --checkpoint-sha256 e01860062fe44a69dd55c55480be266b0caa8e5de6646ee4105dc6f44ab94c16 --test-root /data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/HOT2023/validation --dataset-name sst_hot2023_all --output /data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/official_validation_epoch11/epoch_0011/metrics.json
+  0%|          | 0/87 [00:00<?, ?it/s] 75%|███████▍  | 65/87 [00:00<00:00, 645.46it/s]100%|██████████| 87/87 [00:00<00:00, 696.99it/s]
+
+
+Computed results over 87 / 87 sequences
+Epoch 11: AUC 61.20%, DP@20 84.50%, OP50 75.83%, OP75 45.68% over 87 sequences

@@ -41,6 +41,7 @@ cfg.MODEL.V04 = dict(
     HIVIT_INPUT_NORM=True,
     SCFA_ENABLED=False, SCFA_TYPE="spectral_query",
     SCFA_INNER_DIM=64, SCFA_INIT_SCALE=.01,
+    SAM_ENABLED=True,
 )
 cfg.MODEL.V05 = dict(
     ENABLED=False, FUSION_MODE="weighted", LOCAL_REFINE=False,

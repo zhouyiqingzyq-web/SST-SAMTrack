@@ -18,8 +18,15 @@ class V052Config(V051Config):
 
 class SSTSAMTrackV052(SSTSAMTrackV051):
     def __init__(self, config: V052Config, cfg=None, initialize_pretrained=True):
-        if config.experiment_stage not in ('r0a', 'r0b', 'r1a', 'r1b', 'r2a', 'r2b', 'r3a', 'r3b'):
+        if config.experiment_stage not in ('r0a', 'r0b', 'r0c', 'r1a', 'r1b', 'r2a', 'r2b', 'r3a', 'r3b'):
             raise ValueError('unsupported v0.5.2 experiment stage')
+        if config.experiment_stage == 'r0c':
+            if (config.sam_enabled or config.scfa_enabled or config.direct_sam_fusion or
+                    config.sam_adapter != 'legacy_scfa' or config.group_mode != 'legacy_soft' or
+                    config.decoder_mode != 'legacy'):
+                raise ValueError('R0c requires the strict no-SAM2 R0a architecture')
+        elif not config.sam_enabled:
+            raise ValueError('SAM2 removal is isolated to R0c')
         if not 0 < config.context_side_fraction <= 1:
             raise ValueError('invalid fixed context side fraction')
         if config.dense_size_offset_weight < 0:

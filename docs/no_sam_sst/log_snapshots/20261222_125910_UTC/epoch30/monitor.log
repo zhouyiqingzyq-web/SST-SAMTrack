@@ -1,0 +1,2 @@
+[2026-12-22T16:07:08+08:00] watching /data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/checkpoints/train/sst_samtrack/v052_r0c_no_sam_hot2023_full_b4 (epochs 30-30); test on physical GPU 1
+[2026-12-22T16:07:08+08:00] training-GPU sharing enabled; evaluation waits for at least 20000 MiB free memory; GPU compute contention may slow training

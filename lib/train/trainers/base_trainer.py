@@ -284,6 +284,10 @@ class BaseTrainer:
                 from copy import deepcopy
                 old_config = deepcopy(metadata['training_config'])
                 new_config = deepcopy(self.actor.cfg)
+                if ('SAM_ENABLED' not in old_config.MODEL.V04 and
+                        new_config.MODEL.V04.SAM_ENABLED is True):
+                    # Historical checkpoints predate the default-on R0c switch.
+                    old_config.MODEL.V04.SAM_ENABLED = True
                 if ('V051_MANIFEST' not in old_config.DATA and
                         'V051_MANIFEST' in new_config.DATA and
                         new_config.DATA.V051_MANIFEST == ''):
@@ -356,7 +360,7 @@ class BaseTrainer:
         if actor_type == 'SSTSAMTrackActor':
             if hasattr(net, 'backbone'):
                 net.backbone.load_report = metadata.get('sam2_load_report')
-            elif hasattr(net, 'sam_prior'):
+            elif getattr(net, 'sam_prior', None) is not None:
                 net.sam_prior.load_report = metadata.get('sam2_load_report')
             net.pretrain_report = metadata.get('pretrain_report')
             self.global_step = metadata['global_step']

@@ -41,10 +41,12 @@ def model_config_from_checkpoint(saved):
     if ('context_side_fraction' not in config and
             config.get('experiment_stage') != 'r2b'):
         config['context_side_fraction'] = 1.0
+    config.setdefault('sam_enabled', True)
     if set(config) != expected:
         raise ValueError(f'v0.5.2 checkpoint config keys differ: {sorted(set(config) ^ expected)}')
     config['prompt_blocks'] = tuple(config['prompt_blocks'])
-    config['sam2_root'] = os.environ.get('SAM2_ROOT') or config['sam2_root']
+    if config['sam_enabled']:
+        config['sam2_root'] = os.environ.get('SAM2_ROOT') or config['sam2_root']
     return V052Config(**config)
 
 

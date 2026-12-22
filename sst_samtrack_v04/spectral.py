@@ -173,9 +173,9 @@ class TCSAV04(LegacyTCSA):
     """Reuse v0.3 smooth-centre groups; replace only its native encoder."""
 
     def __init__(self, c_max=25, groups=2, dim=128, attention_depth=1,
-                 target_aggregation=True, domain_adapter=True):
+                 target_aggregation=True, domain_adapter=True, use_sam=True):
         super().__init__(c_max=c_max, groups=groups, query_dim=dim,
-                         spectral_dim=dim, use_native=False, use_sam=True,
+                         spectral_dim=dim, use_native=False, use_sam=use_sam,
                          projection_version="smooth_centers")
         self.enhanced_native = NativeSpectralEncoderV04(
             c_max=c_max, dim=dim, attention_depth=attention_depth,
@@ -224,14 +224,18 @@ class ImplicitTCSAV04(TCSAV04):
                                              centers[:, :, :, None]) / self.group_width).square()
         group_weights = group_logits.masked_fill(
             ~band_valid[:, None, None], torch.finfo(group_logits.dtype).min).softmax(-1)
-        sam_logits = torch.einsum("bkd,cd->bkc", self.sam_queries[None] + q[:, None],
-                                  self.band_embed) / q.shape[-1] ** .5
-        sam_centers = torch.sigmoid(self.sam_center_logits)
-        sam_logits = sam_logits - .5 * ((position[:, None] -
-                                         sam_centers[None, :, None]) / self.group_width).square()
-        sam_weights = sam_logits.masked_fill(
-            ~band_valid[:, None], torch.finfo(sam_logits.dtype).min).softmax(-1)
+        if self.sam_queries is not None:
+            sam_logits = torch.einsum("bkd,cd->bkc", self.sam_queries[None] + q[:, None],
+                                      self.band_embed) / q.shape[-1] ** .5
+            sam_centers = torch.sigmoid(self.sam_center_logits)
+            sam_logits = sam_logits - .5 * ((position[:, None] -
+                                             sam_centers[None, :, None]) / self.group_width).square()
+            sam_weights = sam_logits.masked_fill(
+                ~band_valid[:, None], torch.finfo(sam_logits.dtype).min).softmax(-1)
+        else:
+            sam_weights = None
         groups = torch.einsum("bgkc,bchw->bgkhw", group_weights, cleaned)
-        sam_image = torch.einsum("bkc,bchw->bkhw", sam_weights, cleaned)
+        sam_image = (torch.einsum("bkc,bchw->bkhw", sam_weights, cleaned)
+                     if sam_weights is not None else None)
         return SpectralTemplateV04(q, band_valid.clone(), group_weights, sam_weights,
                                    groups, native, sam_image, domain.clone())

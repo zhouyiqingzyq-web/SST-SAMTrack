@@ -1,0 +1,35 @@
+{
+  "started_at": "2026-12-22T16:04:54.859367+08:00",
+  "status": "RUNNING",
+  "launcher_pid": 2227563,
+  "physical_gpu": 1,
+  "python": "/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/bin/python",
+  "command": [
+    "/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/bin/python",
+    "tracking/train.py",
+    "--script",
+    "sst_samtrack",
+    "--config",
+    "v052_r0c_no_sam_hot2023_full_b4",
+    "--mode",
+    "single",
+    "--save_dir",
+    "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4"
+  ],
+  "config": "/data/zhouyiqing/tmp/SST-SAMTrack/experiments/sst_samtrack/v052_r0c_no_sam_hot2023_full_b4.yaml",
+  "config_sha256": "4876e83755503f8c3e89df7896ae65f6e2390522007dbac705b25a1550ff04a4",
+  "output_root": "/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4",
+  "protocol": "official_full_train",
+  "seed": 42,
+  "checkpoint_epoch": 30,
+  "source_snapshot": "source_snapshot_r0c_20261222.tar.gz",
+  "source_snapshot_sha256": "c0072a4a36187d960b14fc66a14e82ca87b628a16e3762228e616946cc3e5565",
+  "verification": {
+    "batch1": "PASS",
+    "mixed_batch4": "PASS",
+    "strict_state_roundtrip": "PASS",
+    "online_two_frame": "PASS",
+    "trainer_optimizer_resume": "NOT RUN",
+    "official_validation": "WAITING_EPOCH_30"
+  }
+}
