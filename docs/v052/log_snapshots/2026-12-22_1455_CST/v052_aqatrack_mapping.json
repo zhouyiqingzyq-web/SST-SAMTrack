@@ -1,0 +1,3676 @@
+{
+  "path": "/data/zhouyiqing/tmp/samurai/CSSTrack_SAM2/CSSTrack-HOT2020/pretrained_models/AQATrack-ep150-full-256.pth.tar",
+  "sha256": "29d3c66a462e8d3ccde8f3069886d501c267e560ba20150b04ec4c6645dde24f",
+  "source_net_keys": 452,
+  "loaded_keys": 393,
+  "loaded_numel": 70660689,
+  "hivit_keys": 303,
+  "head_keys": 90,
+  "mappings": [
+    {
+      "source": "backbone.absolute_pos_embed",
+      "target": "hivit.backbone.absolute_pos_embed",
+      "shape": [
+        1,
+        196,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.pos_embed_z",
+      "target": "hivit.backbone.pos_embed_z",
+      "shape": [
+        1,
+        64,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.pos_embed_x",
+      "target": "hivit.backbone.pos_embed_x",
+      "shape": [
+        1,
+        256,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.patch_embed.proj.weight",
+      "target": "hivit.backbone.patch_embed.proj.weight",
+      "shape": [
+        128,
+        3,
+        4,
+        4
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.patch_embed.proj.bias",
+      "target": "hivit.backbone.patch_embed.proj.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.patch_embed.norm.weight",
+      "target": "hivit.backbone.patch_embed.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.patch_embed.norm.bias",
+      "target": "hivit.backbone.patch_embed.norm.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.0.norm2.weight",
+      "target": "hivit.backbone.blocks.0.norm2.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.0.norm2.bias",
+      "target": "hivit.backbone.blocks.0.norm2.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.0.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.0.mlp.fc1.weight",
+      "shape": [
+        384,
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.0.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.0.mlp.fc1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.0.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.0.mlp.fc2.weight",
+      "shape": [
+        128,
+        384
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.0.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.0.mlp.fc2.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.1.norm2.weight",
+      "target": "hivit.backbone.blocks.1.norm2.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.1.norm2.bias",
+      "target": "hivit.backbone.blocks.1.norm2.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.1.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.1.mlp.fc1.weight",
+      "shape": [
+        384,
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.1.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.1.mlp.fc1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.1.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.1.mlp.fc2.weight",
+      "shape": [
+        128,
+        384
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.1.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.1.mlp.fc2.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.2.norm2.weight",
+      "target": "hivit.backbone.blocks.2.norm2.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.2.norm2.bias",
+      "target": "hivit.backbone.blocks.2.norm2.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.2.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.2.mlp.fc1.weight",
+      "shape": [
+        384,
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.2.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.2.mlp.fc1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.2.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.2.mlp.fc2.weight",
+      "shape": [
+        128,
+        384
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.2.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.2.mlp.fc2.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.3.norm2.weight",
+      "target": "hivit.backbone.blocks.3.norm2.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.3.norm2.bias",
+      "target": "hivit.backbone.blocks.3.norm2.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.3.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.3.mlp.fc1.weight",
+      "shape": [
+        384,
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.3.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.3.mlp.fc1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.3.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.3.mlp.fc2.weight",
+      "shape": [
+        128,
+        384
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.3.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.3.mlp.fc2.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.4.norm.weight",
+      "target": "hivit.backbone.blocks.4.norm.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.4.norm.bias",
+      "target": "hivit.backbone.blocks.4.norm.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.4.reduction.weight",
+      "target": "hivit.backbone.blocks.4.reduction.weight",
+      "shape": [
+        256,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.5.norm2.weight",
+      "target": "hivit.backbone.blocks.5.norm2.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.5.norm2.bias",
+      "target": "hivit.backbone.blocks.5.norm2.bias",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.5.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.5.mlp.fc1.weight",
+      "shape": [
+        768,
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.5.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.5.mlp.fc1.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.5.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.5.mlp.fc2.weight",
+      "shape": [
+        256,
+        768
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.5.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.5.mlp.fc2.bias",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.6.norm2.weight",
+      "target": "hivit.backbone.blocks.6.norm2.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.6.norm2.bias",
+      "target": "hivit.backbone.blocks.6.norm2.bias",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.6.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.6.mlp.fc1.weight",
+      "shape": [
+        768,
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.6.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.6.mlp.fc1.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.6.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.6.mlp.fc2.weight",
+      "shape": [
+        256,
+        768
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.6.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.6.mlp.fc2.bias",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.7.norm2.weight",
+      "target": "hivit.backbone.blocks.7.norm2.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.7.norm2.bias",
+      "target": "hivit.backbone.blocks.7.norm2.bias",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.7.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.7.mlp.fc1.weight",
+      "shape": [
+        768,
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.7.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.7.mlp.fc1.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.7.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.7.mlp.fc2.weight",
+      "shape": [
+        256,
+        768
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.7.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.7.mlp.fc2.bias",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.8.norm2.weight",
+      "target": "hivit.backbone.blocks.8.norm2.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.8.norm2.bias",
+      "target": "hivit.backbone.blocks.8.norm2.bias",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.8.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.8.mlp.fc1.weight",
+      "shape": [
+        768,
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.8.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.8.mlp.fc1.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.8.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.8.mlp.fc2.weight",
+      "shape": [
+        256,
+        768
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.8.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.8.mlp.fc2.bias",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.9.norm.weight",
+      "target": "hivit.backbone.blocks.9.norm.weight",
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.9.norm.bias",
+      "target": "hivit.backbone.blocks.9.norm.bias",
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.9.reduction.weight",
+      "target": "hivit.backbone.blocks.9.reduction.weight",
+      "shape": [
+        512,
+        1024
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.10.norm1.weight",
+      "target": "hivit.backbone.blocks.10.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.10.norm1.bias",
+      "target": "hivit.backbone.blocks.10.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.10.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.10.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.10.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.10.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.10.attn.proj.weight",
+      "target": "hivit.backbone.blocks.10.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.10.attn.proj.bias",
+      "target": "hivit.backbone.blocks.10.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.10.norm2.weight",
+      "target": "hivit.backbone.blocks.10.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.10.norm2.bias",
+      "target": "hivit.backbone.blocks.10.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.10.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.10.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.10.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.10.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.10.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.10.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.10.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.10.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.11.norm1.weight",
+      "target": "hivit.backbone.blocks.11.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.11.norm1.bias",
+      "target": "hivit.backbone.blocks.11.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.11.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.11.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.11.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.11.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.11.attn.proj.weight",
+      "target": "hivit.backbone.blocks.11.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.11.attn.proj.bias",
+      "target": "hivit.backbone.blocks.11.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.11.norm2.weight",
+      "target": "hivit.backbone.blocks.11.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.11.norm2.bias",
+      "target": "hivit.backbone.blocks.11.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.11.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.11.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.11.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.11.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.11.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.11.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.11.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.11.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.12.norm1.weight",
+      "target": "hivit.backbone.blocks.12.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.12.norm1.bias",
+      "target": "hivit.backbone.blocks.12.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.12.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.12.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.12.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.12.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.12.attn.proj.weight",
+      "target": "hivit.backbone.blocks.12.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.12.attn.proj.bias",
+      "target": "hivit.backbone.blocks.12.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.12.norm2.weight",
+      "target": "hivit.backbone.blocks.12.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.12.norm2.bias",
+      "target": "hivit.backbone.blocks.12.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.12.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.12.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.12.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.12.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.12.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.12.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.12.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.12.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.13.norm1.weight",
+      "target": "hivit.backbone.blocks.13.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.13.norm1.bias",
+      "target": "hivit.backbone.blocks.13.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.13.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.13.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.13.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.13.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.13.attn.proj.weight",
+      "target": "hivit.backbone.blocks.13.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.13.attn.proj.bias",
+      "target": "hivit.backbone.blocks.13.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.13.norm2.weight",
+      "target": "hivit.backbone.blocks.13.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.13.norm2.bias",
+      "target": "hivit.backbone.blocks.13.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.13.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.13.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.13.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.13.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.13.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.13.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.13.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.13.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.14.norm1.weight",
+      "target": "hivit.backbone.blocks.14.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.14.norm1.bias",
+      "target": "hivit.backbone.blocks.14.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.14.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.14.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.14.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.14.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.14.attn.proj.weight",
+      "target": "hivit.backbone.blocks.14.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.14.attn.proj.bias",
+      "target": "hivit.backbone.blocks.14.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.14.norm2.weight",
+      "target": "hivit.backbone.blocks.14.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.14.norm2.bias",
+      "target": "hivit.backbone.blocks.14.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.14.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.14.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.14.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.14.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.14.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.14.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.14.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.14.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.15.norm1.weight",
+      "target": "hivit.backbone.blocks.15.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.15.norm1.bias",
+      "target": "hivit.backbone.blocks.15.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.15.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.15.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.15.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.15.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.15.attn.proj.weight",
+      "target": "hivit.backbone.blocks.15.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.15.attn.proj.bias",
+      "target": "hivit.backbone.blocks.15.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.15.norm2.weight",
+      "target": "hivit.backbone.blocks.15.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.15.norm2.bias",
+      "target": "hivit.backbone.blocks.15.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.15.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.15.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.15.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.15.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.15.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.15.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.15.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.15.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.16.norm1.weight",
+      "target": "hivit.backbone.blocks.16.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.16.norm1.bias",
+      "target": "hivit.backbone.blocks.16.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.16.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.16.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.16.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.16.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.16.attn.proj.weight",
+      "target": "hivit.backbone.blocks.16.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.16.attn.proj.bias",
+      "target": "hivit.backbone.blocks.16.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.16.norm2.weight",
+      "target": "hivit.backbone.blocks.16.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.16.norm2.bias",
+      "target": "hivit.backbone.blocks.16.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.16.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.16.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.16.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.16.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.16.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.16.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.16.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.16.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.17.norm1.weight",
+      "target": "hivit.backbone.blocks.17.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.17.norm1.bias",
+      "target": "hivit.backbone.blocks.17.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.17.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.17.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.17.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.17.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.17.attn.proj.weight",
+      "target": "hivit.backbone.blocks.17.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.17.attn.proj.bias",
+      "target": "hivit.backbone.blocks.17.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.17.norm2.weight",
+      "target": "hivit.backbone.blocks.17.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.17.norm2.bias",
+      "target": "hivit.backbone.blocks.17.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.17.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.17.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.17.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.17.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.17.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.17.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.17.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.17.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.18.norm1.weight",
+      "target": "hivit.backbone.blocks.18.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.18.norm1.bias",
+      "target": "hivit.backbone.blocks.18.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.18.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.18.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.18.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.18.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.18.attn.proj.weight",
+      "target": "hivit.backbone.blocks.18.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.18.attn.proj.bias",
+      "target": "hivit.backbone.blocks.18.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.18.norm2.weight",
+      "target": "hivit.backbone.blocks.18.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.18.norm2.bias",
+      "target": "hivit.backbone.blocks.18.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.18.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.18.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.18.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.18.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.18.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.18.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.18.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.18.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.19.norm1.weight",
+      "target": "hivit.backbone.blocks.19.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.19.norm1.bias",
+      "target": "hivit.backbone.blocks.19.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.19.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.19.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.19.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.19.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.19.attn.proj.weight",
+      "target": "hivit.backbone.blocks.19.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.19.attn.proj.bias",
+      "target": "hivit.backbone.blocks.19.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.19.norm2.weight",
+      "target": "hivit.backbone.blocks.19.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.19.norm2.bias",
+      "target": "hivit.backbone.blocks.19.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.19.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.19.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.19.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.19.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.19.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.19.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.19.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.19.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.20.norm1.weight",
+      "target": "hivit.backbone.blocks.20.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.20.norm1.bias",
+      "target": "hivit.backbone.blocks.20.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.20.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.20.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.20.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.20.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.20.attn.proj.weight",
+      "target": "hivit.backbone.blocks.20.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.20.attn.proj.bias",
+      "target": "hivit.backbone.blocks.20.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.20.norm2.weight",
+      "target": "hivit.backbone.blocks.20.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.20.norm2.bias",
+      "target": "hivit.backbone.blocks.20.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.20.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.20.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.20.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.20.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.20.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.20.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.20.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.20.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.21.norm1.weight",
+      "target": "hivit.backbone.blocks.21.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.21.norm1.bias",
+      "target": "hivit.backbone.blocks.21.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.21.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.21.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.21.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.21.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.21.attn.proj.weight",
+      "target": "hivit.backbone.blocks.21.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.21.attn.proj.bias",
+      "target": "hivit.backbone.blocks.21.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.21.norm2.weight",
+      "target": "hivit.backbone.blocks.21.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.21.norm2.bias",
+      "target": "hivit.backbone.blocks.21.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.21.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.21.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.21.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.21.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.21.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.21.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.21.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.21.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.22.norm1.weight",
+      "target": "hivit.backbone.blocks.22.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.22.norm1.bias",
+      "target": "hivit.backbone.blocks.22.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.22.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.22.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.22.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.22.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.22.attn.proj.weight",
+      "target": "hivit.backbone.blocks.22.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.22.attn.proj.bias",
+      "target": "hivit.backbone.blocks.22.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.22.norm2.weight",
+      "target": "hivit.backbone.blocks.22.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.22.norm2.bias",
+      "target": "hivit.backbone.blocks.22.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.22.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.22.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.22.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.22.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.22.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.22.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.22.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.22.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.23.norm1.weight",
+      "target": "hivit.backbone.blocks.23.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.23.norm1.bias",
+      "target": "hivit.backbone.blocks.23.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.23.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.23.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.23.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.23.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.23.attn.proj.weight",
+      "target": "hivit.backbone.blocks.23.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.23.attn.proj.bias",
+      "target": "hivit.backbone.blocks.23.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.23.norm2.weight",
+      "target": "hivit.backbone.blocks.23.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.23.norm2.bias",
+      "target": "hivit.backbone.blocks.23.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.23.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.23.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.23.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.23.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.23.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.23.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.23.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.23.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.24.norm1.weight",
+      "target": "hivit.backbone.blocks.24.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.24.norm1.bias",
+      "target": "hivit.backbone.blocks.24.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.24.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.24.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.24.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.24.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.24.attn.proj.weight",
+      "target": "hivit.backbone.blocks.24.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.24.attn.proj.bias",
+      "target": "hivit.backbone.blocks.24.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.24.norm2.weight",
+      "target": "hivit.backbone.blocks.24.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.24.norm2.bias",
+      "target": "hivit.backbone.blocks.24.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.24.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.24.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.24.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.24.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.24.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.24.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.24.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.24.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.25.norm1.weight",
+      "target": "hivit.backbone.blocks.25.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.25.norm1.bias",
+      "target": "hivit.backbone.blocks.25.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.25.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.25.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.25.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.25.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.25.attn.proj.weight",
+      "target": "hivit.backbone.blocks.25.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.25.attn.proj.bias",
+      "target": "hivit.backbone.blocks.25.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.25.norm2.weight",
+      "target": "hivit.backbone.blocks.25.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.25.norm2.bias",
+      "target": "hivit.backbone.blocks.25.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.25.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.25.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.25.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.25.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.25.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.25.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.25.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.25.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.26.norm1.weight",
+      "target": "hivit.backbone.blocks.26.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.26.norm1.bias",
+      "target": "hivit.backbone.blocks.26.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.26.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.26.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.26.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.26.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.26.attn.proj.weight",
+      "target": "hivit.backbone.blocks.26.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.26.attn.proj.bias",
+      "target": "hivit.backbone.blocks.26.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.26.norm2.weight",
+      "target": "hivit.backbone.blocks.26.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.26.norm2.bias",
+      "target": "hivit.backbone.blocks.26.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.26.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.26.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.26.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.26.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.26.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.26.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.26.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.26.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.27.norm1.weight",
+      "target": "hivit.backbone.blocks.27.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.27.norm1.bias",
+      "target": "hivit.backbone.blocks.27.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.27.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.27.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.27.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.27.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.27.attn.proj.weight",
+      "target": "hivit.backbone.blocks.27.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.27.attn.proj.bias",
+      "target": "hivit.backbone.blocks.27.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.27.norm2.weight",
+      "target": "hivit.backbone.blocks.27.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.27.norm2.bias",
+      "target": "hivit.backbone.blocks.27.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.27.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.27.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.27.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.27.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.27.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.27.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.27.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.27.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.28.norm1.weight",
+      "target": "hivit.backbone.blocks.28.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.28.norm1.bias",
+      "target": "hivit.backbone.blocks.28.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.28.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.28.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.28.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.28.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.28.attn.proj.weight",
+      "target": "hivit.backbone.blocks.28.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.28.attn.proj.bias",
+      "target": "hivit.backbone.blocks.28.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.28.norm2.weight",
+      "target": "hivit.backbone.blocks.28.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.28.norm2.bias",
+      "target": "hivit.backbone.blocks.28.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.28.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.28.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.28.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.28.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.28.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.28.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.28.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.28.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.29.norm1.weight",
+      "target": "hivit.backbone.blocks.29.norm1.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.29.norm1.bias",
+      "target": "hivit.backbone.blocks.29.norm1.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.29.attn.qkv.weight",
+      "target": "hivit.backbone.blocks.29.attn.qkv.weight",
+      "shape": [
+        1536,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.29.attn.qkv.bias",
+      "target": "hivit.backbone.blocks.29.attn.qkv.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.29.attn.proj.weight",
+      "target": "hivit.backbone.blocks.29.attn.proj.weight",
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.29.attn.proj.bias",
+      "target": "hivit.backbone.blocks.29.attn.proj.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.29.norm2.weight",
+      "target": "hivit.backbone.blocks.29.norm2.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.29.norm2.bias",
+      "target": "hivit.backbone.blocks.29.norm2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.29.mlp.fc1.weight",
+      "target": "hivit.backbone.blocks.29.mlp.fc1.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.29.mlp.fc1.bias",
+      "target": "hivit.backbone.blocks.29.mlp.fc1.bias",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.29.mlp.fc2.weight",
+      "target": "hivit.backbone.blocks.29.mlp.fc2.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.blocks.29.mlp.fc2.bias",
+      "target": "hivit.backbone.blocks.29.mlp.fc2.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.norm_.weight",
+      "target": "hivit.backbone.norm_.weight",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "backbone.norm_.bias",
+      "target": "hivit.backbone.norm_.bias",
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_ctr.0.weight",
+      "target": "head.predictor.conv1_ctr.0.weight",
+      "shape": [
+        256,
+        512,
+        3,
+        3
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_ctr.0.bias",
+      "target": "head.predictor.conv1_ctr.0.bias",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_ctr.1.weight",
+      "target": "head.predictor.conv1_ctr.1.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_ctr.1.bias",
+      "target": "head.predictor.conv1_ctr.1.bias",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_ctr.1.running_mean",
+      "target": "head.predictor.conv1_ctr.1.running_mean",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_ctr.1.running_var",
+      "target": "head.predictor.conv1_ctr.1.running_var",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_ctr.1.num_batches_tracked",
+      "target": "head.predictor.conv1_ctr.1.num_batches_tracked",
+      "shape": [],
+      "dtype": "torch.int64",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_ctr.0.weight",
+      "target": "head.predictor.conv2_ctr.0.weight",
+      "shape": [
+        128,
+        256,
+        3,
+        3
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_ctr.0.bias",
+      "target": "head.predictor.conv2_ctr.0.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_ctr.1.weight",
+      "target": "head.predictor.conv2_ctr.1.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_ctr.1.bias",
+      "target": "head.predictor.conv2_ctr.1.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_ctr.1.running_mean",
+      "target": "head.predictor.conv2_ctr.1.running_mean",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_ctr.1.running_var",
+      "target": "head.predictor.conv2_ctr.1.running_var",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_ctr.1.num_batches_tracked",
+      "target": "head.predictor.conv2_ctr.1.num_batches_tracked",
+      "shape": [],
+      "dtype": "torch.int64",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_ctr.0.weight",
+      "target": "head.predictor.conv3_ctr.0.weight",
+      "shape": [
+        64,
+        128,
+        3,
+        3
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_ctr.0.bias",
+      "target": "head.predictor.conv3_ctr.0.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_ctr.1.weight",
+      "target": "head.predictor.conv3_ctr.1.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_ctr.1.bias",
+      "target": "head.predictor.conv3_ctr.1.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_ctr.1.running_mean",
+      "target": "head.predictor.conv3_ctr.1.running_mean",
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_ctr.1.running_var",
+      "target": "head.predictor.conv3_ctr.1.running_var",
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_ctr.1.num_batches_tracked",
+      "target": "head.predictor.conv3_ctr.1.num_batches_tracked",
+      "shape": [],
+      "dtype": "torch.int64",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_ctr.0.weight",
+      "target": "head.predictor.conv4_ctr.0.weight",
+      "shape": [
+        32,
+        64,
+        3,
+        3
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_ctr.0.bias",
+      "target": "head.predictor.conv4_ctr.0.bias",
+      "shape": [
+        32
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_ctr.1.weight",
+      "target": "head.predictor.conv4_ctr.1.weight",
+      "shape": [
+        32
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_ctr.1.bias",
+      "target": "head.predictor.conv4_ctr.1.bias",
+      "shape": [
+        32
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_ctr.1.running_mean",
+      "target": "head.predictor.conv4_ctr.1.running_mean",
+      "shape": [
+        32
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_ctr.1.running_var",
+      "target": "head.predictor.conv4_ctr.1.running_var",
+      "shape": [
+        32
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_ctr.1.num_batches_tracked",
+      "target": "head.predictor.conv4_ctr.1.num_batches_tracked",
+      "shape": [],
+      "dtype": "torch.int64",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv5_ctr.weight",
+      "target": "head.predictor.conv5_ctr.weight",
+      "shape": [
+        1,
+        32,
+        1,
+        1
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv5_ctr.bias",
+      "target": "head.predictor.conv5_ctr.bias",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_offset.0.weight",
+      "target": "head.predictor.conv1_offset.0.weight",
+      "shape": [
+        256,
+        512,
+        3,
+        3
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_offset.0.bias",
+      "target": "head.predictor.conv1_offset.0.bias",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_offset.1.weight",
+      "target": "head.predictor.conv1_offset.1.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_offset.1.bias",
+      "target": "head.predictor.conv1_offset.1.bias",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_offset.1.running_mean",
+      "target": "head.predictor.conv1_offset.1.running_mean",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_offset.1.running_var",
+      "target": "head.predictor.conv1_offset.1.running_var",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_offset.1.num_batches_tracked",
+      "target": "head.predictor.conv1_offset.1.num_batches_tracked",
+      "shape": [],
+      "dtype": "torch.int64",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_offset.0.weight",
+      "target": "head.predictor.conv2_offset.0.weight",
+      "shape": [
+        128,
+        256,
+        3,
+        3
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_offset.0.bias",
+      "target": "head.predictor.conv2_offset.0.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_offset.1.weight",
+      "target": "head.predictor.conv2_offset.1.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_offset.1.bias",
+      "target": "head.predictor.conv2_offset.1.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_offset.1.running_mean",
+      "target": "head.predictor.conv2_offset.1.running_mean",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_offset.1.running_var",
+      "target": "head.predictor.conv2_offset.1.running_var",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_offset.1.num_batches_tracked",
+      "target": "head.predictor.conv2_offset.1.num_batches_tracked",
+      "shape": [],
+      "dtype": "torch.int64",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_offset.0.weight",
+      "target": "head.predictor.conv3_offset.0.weight",
+      "shape": [
+        64,
+        128,
+        3,
+        3
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_offset.0.bias",
+      "target": "head.predictor.conv3_offset.0.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_offset.1.weight",
+      "target": "head.predictor.conv3_offset.1.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_offset.1.bias",
+      "target": "head.predictor.conv3_offset.1.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_offset.1.running_mean",
+      "target": "head.predictor.conv3_offset.1.running_mean",
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_offset.1.running_var",
+      "target": "head.predictor.conv3_offset.1.running_var",
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_offset.1.num_batches_tracked",
+      "target": "head.predictor.conv3_offset.1.num_batches_tracked",
+      "shape": [],
+      "dtype": "torch.int64",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_offset.0.weight",
+      "target": "head.predictor.conv4_offset.0.weight",
+      "shape": [
+        32,
+        64,
+        3,
+        3
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_offset.0.bias",
+      "target": "head.predictor.conv4_offset.0.bias",
+      "shape": [
+        32
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_offset.1.weight",
+      "target": "head.predictor.conv4_offset.1.weight",
+      "shape": [
+        32
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_offset.1.bias",
+      "target": "head.predictor.conv4_offset.1.bias",
+      "shape": [
+        32
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_offset.1.running_mean",
+      "target": "head.predictor.conv4_offset.1.running_mean",
+      "shape": [
+        32
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_offset.1.running_var",
+      "target": "head.predictor.conv4_offset.1.running_var",
+      "shape": [
+        32
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_offset.1.num_batches_tracked",
+      "target": "head.predictor.conv4_offset.1.num_batches_tracked",
+      "shape": [],
+      "dtype": "torch.int64",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv5_offset.weight",
+      "target": "head.predictor.conv5_offset.weight",
+      "shape": [
+        2,
+        32,
+        1,
+        1
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv5_offset.bias",
+      "target": "head.predictor.conv5_offset.bias",
+      "shape": [
+        2
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_size.0.weight",
+      "target": "head.predictor.conv1_size.0.weight",
+      "shape": [
+        256,
+        512,
+        3,
+        3
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_size.0.bias",
+      "target": "head.predictor.conv1_size.0.bias",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_size.1.weight",
+      "target": "head.predictor.conv1_size.1.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_size.1.bias",
+      "target": "head.predictor.conv1_size.1.bias",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_size.1.running_mean",
+      "target": "head.predictor.conv1_size.1.running_mean",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_size.1.running_var",
+      "target": "head.predictor.conv1_size.1.running_var",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv1_size.1.num_batches_tracked",
+      "target": "head.predictor.conv1_size.1.num_batches_tracked",
+      "shape": [],
+      "dtype": "torch.int64",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_size.0.weight",
+      "target": "head.predictor.conv2_size.0.weight",
+      "shape": [
+        128,
+        256,
+        3,
+        3
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_size.0.bias",
+      "target": "head.predictor.conv2_size.0.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_size.1.weight",
+      "target": "head.predictor.conv2_size.1.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_size.1.bias",
+      "target": "head.predictor.conv2_size.1.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_size.1.running_mean",
+      "target": "head.predictor.conv2_size.1.running_mean",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_size.1.running_var",
+      "target": "head.predictor.conv2_size.1.running_var",
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv2_size.1.num_batches_tracked",
+      "target": "head.predictor.conv2_size.1.num_batches_tracked",
+      "shape": [],
+      "dtype": "torch.int64",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_size.0.weight",
+      "target": "head.predictor.conv3_size.0.weight",
+      "shape": [
+        64,
+        128,
+        3,
+        3
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_size.0.bias",
+      "target": "head.predictor.conv3_size.0.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_size.1.weight",
+      "target": "head.predictor.conv3_size.1.weight",
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_size.1.bias",
+      "target": "head.predictor.conv3_size.1.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_size.1.running_mean",
+      "target": "head.predictor.conv3_size.1.running_mean",
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_size.1.running_var",
+      "target": "head.predictor.conv3_size.1.running_var",
+      "shape": [
+        64
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv3_size.1.num_batches_tracked",
+      "target": "head.predictor.conv3_size.1.num_batches_tracked",
+      "shape": [],
+      "dtype": "torch.int64",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_size.0.weight",
+      "target": "head.predictor.conv4_size.0.weight",
+      "shape": [
+        32,
+        64,
+        3,
+        3
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_size.0.bias",
+      "target": "head.predictor.conv4_size.0.bias",
+      "shape": [
+        32
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_size.1.weight",
+      "target": "head.predictor.conv4_size.1.weight",
+      "shape": [
+        32
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_size.1.bias",
+      "target": "head.predictor.conv4_size.1.bias",
+      "shape": [
+        32
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_size.1.running_mean",
+      "target": "head.predictor.conv4_size.1.running_mean",
+      "shape": [
+        32
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_size.1.running_var",
+      "target": "head.predictor.conv4_size.1.running_var",
+      "shape": [
+        32
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv4_size.1.num_batches_tracked",
+      "target": "head.predictor.conv4_size.1.num_batches_tracked",
+      "shape": [],
+      "dtype": "torch.int64",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv5_size.weight",
+      "target": "head.predictor.conv5_size.weight",
+      "shape": [
+        2,
+        32,
+        1,
+        1
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    },
+    {
+      "source": "box_head.conv5_size.bias",
+      "target": "head.predictor.conv5_size.bias",
+      "shape": [
+        2
+      ],
+      "dtype": "torch.float32",
+      "status": "loaded"
+    }
+  ]
+}

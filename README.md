@@ -1,5 +1,14 @@
 # SST-SAMTrack
 
+**Current research baseline:** the actual local v0.5.1 E0 implementation and
+its archived internal-split experiments. The independent v0.5.2 development
+record is [docs/v052/README.md](docs/v052/README.md). It restores the official
+HOT2023 full-training protocol (109 training sequences, no internal validation)
+and records R0/R1/R2a/R3 engineering checks. v0.5.2 formal training and official
+online metrics have **NOT RUN**. The v0.5 restoration note and all earlier
+implementations remain preserved. Older status paragraphs below are historical
+records and may describe past, no-longer-running jobs.
+
 **New candidate:** The box-free v0.4 TCSA and slot-prefix SCTM revision is isolated by `MODEL.V04.REVISION: implicit_slot`. Its implementation, independent configuration, real GPU B1/B2, 100-step overfit, 200-sample Pilot, resume and three-domain online diagnostic are documented in [the revision report](docs/v04_tcsa_sctm_revision/README.md). Its independent Batch 2 formal run is **RUNNING** on GPU 1; it has no completed formal checkpoint or official HOT2023 result yet. Existing `legacy` v0.4 checkpoints and their running GPU 2 training/GPU 1 evaluation remain separate.
 
 **Spectral–Spatial–Temporal Adaptation of Segment Anything Model for Hyperspectral Object Tracking**

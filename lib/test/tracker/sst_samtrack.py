@@ -36,11 +36,17 @@ class SSTSAMTrackTracker(BaseTracker):
         is_v03 = bool(params.cfg.MODEL.V03.ENABLED)
         is_v04 = bool(params.cfg.MODEL.V04.ENABLED)
         is_v05 = bool(params.cfg.MODEL.V05.ENABLED)
+        is_v051 = bool(params.cfg.MODEL.V051.ENABLED)
+        is_v052 = bool(params.cfg.MODEL.V052.ENABLED)
         is_v06 = bool(params.cfg.MODEL.V06.ENABLED)
         is_v061 = bool(params.cfg.MODEL.V061.ENABLED)
-        if sum((is_v03, is_v04, is_v05, is_v06, is_v061)) > 1:
+        is_v07 = bool(params.cfg.MODEL.V07.ENABLED)
+        if sum((is_v03, is_v04, is_v05, is_v051, is_v052, is_v06, is_v061, is_v07)) > 1:
             raise ValueError("versioned SST-SAMTrack test configurations are mutually exclusive")
-        required_type = ("SSTSAMTrackV061" if is_v061 else
+        required_type = ("SSTSAMTrackV052" if is_v052 else
+                         "SSTSAMTrackV07" if is_v07 else
+                         "SSTSAMTrackV051" if is_v051 else
+                         "SSTSAMTrackV061" if is_v061 else
                          "SSTSAMTrackV06" if is_v06 else
                          "SSTSAMTrackV05" if is_v05 else
                          "SSTSAMTrackV04" if is_v04 else
@@ -50,7 +56,40 @@ class SSTSAMTrackTracker(BaseTracker):
         metadata = checkpoint.get("sst_samtrack") or {}
         if "model_config" not in metadata:
             raise ValueError("checkpoint lacks full SST-SAMTrack model configuration")
-        if is_v061:
+        if is_v052:
+            from sst_samtrack_v052.model import SSTSAMTrackV052
+            from sst_samtrack_v052.config import model_config_from_checkpoint, verify_evaluation_config
+            model_config = model_config_from_checkpoint(checkpoint)
+            verify_evaluation_config(model_config, params.cfg)
+            model = SSTSAMTrackV052(model_config, params.cfg, initialize_pretrained=False)
+        elif is_v07:
+            from sst_samtrack_v07.model import SSTSAMTrackV07
+            from sst_samtrack_v07.config import model_config_from_checkpoint
+            model_config = model_config_from_checkpoint(checkpoint)
+            expected = params.cfg.MODEL.V07
+            if (model_config.decoder_mode != expected.DECODER_MODE or
+                    model_config.usstd_depth != expected.USSTD_DEPTH or
+                    model_config.usstd_dim != expected.USSTD_DIM or
+                    model_config.usstd_heads != expected.USSTD_HEADS or
+                    model_config.center_reg_mode != expected.CENTER_REG_MODE or
+                    model_config.aggregate_stages != expected.AGGREGATE_STAGES or
+                    model_config.cstp_mode != expected.CSTP_MODE or
+                    model_config.cstp_spatial_depth != expected.CSTP_SPATIAL_DEPTH or
+                    model_config.cstp_temporal_depth != expected.CSTP_TEMPORAL_DEPTH or
+                    model_config.bssa_ffn_zero_init != expected.BSSA_FFN_ZERO_INIT or
+                    model_config.bssa_adapter_dim != expected.BSSA_ADAPTER_DIM or
+                    model_config.cstp_stable_init != expected.CSTP_STABLE_INIT or
+                    model_config.spatial_aligned_fusion != expected.SPATIAL_ALIGNED_FUSION or
+                    model_config.direct_base_residual != expected.DIRECT_BASE_RESIDUAL or
+                    model_config.ordered_band_identity != expected.ORDERED_BAND_IDENTITY or
+                    model_config.spectral_match != expected.SPECTRAL_MATCH or
+                    model_config.target_conditioned_nsra != expected.TARGET_CONDITIONED_NSRA or
+                    model_config.sam_output_adaptation != expected.SAM_OUTPUT_ADAPTATION or
+                    model_config.crossframe_band_identity != expected.CROSSFRAME_BAND_IDENTITY or
+                    model_config.cg_weight != expected.CG_WEIGHT):
+                raise ValueError('v0.7 evaluation architecture differs from checkpoint')
+            model = SSTSAMTrackV07(model_config, params.cfg, initialize_pretrained=False)
+        elif is_v061:
             from sst_samtrack_v061.model import SSTSAMTrackV061
             from sst_samtrack_v061.config import model_config_from_checkpoint
             model_config = model_config_from_checkpoint(checkpoint)
@@ -79,6 +118,12 @@ class SSTSAMTrackTracker(BaseTracker):
                     model_config.group_count != params.cfg.MODEL.V04.GROUP_COUNT):
                 raise ValueError('v0.6 evaluation architecture differs from checkpoint')
             model = SSTSAMTrackV06(model_config, params.cfg, initialize_pretrained=False)
+        elif is_v051:
+            from sst_samtrack_v051.model import SSTSAMTrackV051
+            from sst_samtrack_v051.config import model_config_from_checkpoint, verify_evaluation_config
+            model_config = model_config_from_checkpoint(checkpoint)
+            verify_evaluation_config(model_config, params.cfg)
+            model = SSTSAMTrackV051(model_config, params.cfg, initialize_pretrained=False)
         elif is_v05:
             from sst_samtrack_v05.model import SSTSAMTrackV05
             from sst_samtrack_v05.config import model_config_from_checkpoint
@@ -120,7 +165,7 @@ class SSTSAMTrackTracker(BaseTracker):
             model_config.sam2_root = os.environ.get("SAM2_ROOT", model_config.sam2_root)
             model = SSTSAMTrack(model_config, initialize_pretrained=False)
         model.load_state_dict(checkpoint["net"], strict=True)
-        if (is_v03 or is_v04 or is_v05 or is_v06 or is_v061) and hasattr(model, "sam_prior"):
+        if (is_v03 or is_v04 or is_v05 or is_v051 or is_v052 or is_v06 or is_v061 or is_v07) and hasattr(model, "sam_prior"):
             model.sam_prior.load_report = metadata.get("sam2_load_report")
         elif not is_v03:
             model.backbone.load_report = metadata.get("sam2_load_report")
@@ -129,8 +174,8 @@ class SSTSAMTrackTracker(BaseTracker):
                                     search_size=params.search_size,
                                     factor=params.search_factor,
                                     template_factor=params.template_factor)
-        self.domain_id = (getattr(params, "spectral_domain", None) if (is_v04 or is_v05 or is_v06 or is_v061) else 0)
-        if (is_v04 or is_v05 or is_v06 or is_v061) and self.domain_id is None:
+        self.domain_id = (getattr(params, "spectral_domain", None) if (is_v04 or is_v05 or is_v051 or is_v052 or is_v06 or is_v061 or is_v07) else 0)
+        if (is_v04 or is_v05 or is_v051 or is_v052 or is_v06 or is_v061 or is_v07) and self.domain_id is None:
             raise ValueError("v0.4 evaluation requires an explicitly registered spectral domain")
         self.save_all_boxes = params.save_all_boxes
 

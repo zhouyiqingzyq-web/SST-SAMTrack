@@ -20,6 +20,8 @@ dataset_dict = dict(
     sst_hot2023_internal_vis=DatasetInfo(module=pt % "sst_hot2023", class_name="SSTHOT2023Dataset", kwargs=dict(domain="VIS", split="internal")),
     sst_hot2023_internal_nir=DatasetInfo(module=pt % "sst_hot2023", class_name="SSTHOT2023Dataset", kwargs=dict(domain="NIR", split="internal")),
     sst_hot2023_internal_all=DatasetInfo(module=pt % "sst_hot2023", class_name="SSTHOT2023Dataset", kwargs=dict(domain="ALL", split="internal")),
+    sst_hot2023_development_all=DatasetInfo(module=pt % "sst_hot2023", class_name="SSTHOT2023Dataset", kwargs=dict(domain="ALL", split="development")),
+    sst_hot2023_v051_development_all=DatasetInfo(module=pt % "sst_hot2023", class_name="SSTHOT2023Dataset", kwargs=dict(domain="ALL", split="v051_development")),
     imec25=DatasetInfo(module=pt % "imec25", class_name="IMEC25Dataset", kwargs=dict()),
     nfs=DatasetInfo(module=pt % "nfs", class_name="NFSDataset", kwargs=dict()),
     uav=DatasetInfo(module=pt % "uav", class_name="UAVDataset", kwargs=dict()),

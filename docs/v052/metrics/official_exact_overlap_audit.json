@@ -1,0 +1,68 @@
+{
+  "training_root": "/data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/HOT2023/training",
+  "validation_root": "/data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/HOT2023/validation",
+  "same_name_sequences": {
+    "RedNIR": [],
+    "VIS": [
+      "basketball",
+      "board",
+      "bus",
+      "bus2",
+      "car2",
+      "car3",
+      "kangaroo",
+      "pedestrian2",
+      "rider1",
+      "rider2",
+      "toy2"
+    ],
+    "NIR": []
+  },
+  "compared_frames": {
+    "VIS/basketball": [
+      778,
+      186
+    ],
+    "VIS/board": [
+      461,
+      471
+    ],
+    "VIS/bus": [
+      53,
+      131
+    ],
+    "VIS/bus2": [
+      172,
+      326
+    ],
+    "VIS/car2": [
+      270,
+      131
+    ],
+    "VIS/car3": [
+      151,
+      331
+    ],
+    "VIS/kangaroo": [
+      441,
+      117
+    ],
+    "VIS/pedestrian2": [
+      581,
+      363
+    ],
+    "VIS/rider1": [
+      204,
+      336
+    ],
+    "VIS/rider2": [
+      211,
+      210
+    ],
+    "VIS/toy2": [
+      401,
+      601
+    ]
+  },
+  "exact_shared_frame_hashes": {}
+}

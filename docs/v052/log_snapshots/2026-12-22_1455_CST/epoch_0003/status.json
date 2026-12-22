@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "epoch": 3,
+  "checkpoint": "/tmp/sst_v052_r0a_full_seed42/checkpoints/train/sst_samtrack/v052_r0a_hot2023_full_b4/SSTSAMTrackV052_ep0003.pth.tar",
+  "checkpoint_sha256": "4ac8322648aa159111cd81be573aac7603fe9873f66361456b116435cc136c3b",
+  "physical_gpu": 0,
+  "started_at_utc": "2026-12-22T02:58:26.759619+00:00",
+  "test_root": "/data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/HOT2023/validation",
+  "test_log": "/tmp/sst_v052_r0a_full_seed42/official_validation_all_epochs/epoch_0003/test.log",
+  "metrics_log": "/tmp/sst_v052_r0a_full_seed42/official_validation_all_epochs/epoch_0003/metrics.log",
+  "metrics_json": "/tmp/sst_v052_r0a_full_seed42/official_validation_all_epochs/epoch_0003/metrics.json",
+  "auc_percent": 62.8574333190918,
+  "dp20_percent": 85.19696044921875,
+  "sequence_count": 87,
+  "finished_at_utc": "2026-12-22T03:42:52.500273+00:00"
+}

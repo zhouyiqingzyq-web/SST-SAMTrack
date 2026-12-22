@@ -1,0 +1,8 @@
+# Local baseline and inheritance audit
+
+- Local `.git` is an empty mounted directory; `git rev-parse HEAD`, branch and diff are unavailable. Remote SHA `0745c648…` is a historical archive identifier, not a verified local HEAD.
+- Actual source: `sst_samtrack_v051/model.py:SSTSAMTrackV051` extends v0.5; E0 uses `temporal_mode=legacy_history`, G=2, Q=4, 1 Template + 4 Search. `sst_samtrack_v052/model.py` extends the actual v0.5.1 class.
+- Actual route: `lib/train/train_script.py:run`, `lib/train/base_functions.py:build_dataloaders`, `lib/train/actors/sst_samtrack.py:SSTSAMTrackActor`, `lib/test/tracker/sst_samtrack.py:SSTSAMTrackTracker`, `sst_samtrack/online.py:OnlineTracker`.
+- R0a v0.5.2 and v0.5.1 E0 have identical 883 state tensors and 134,222,172 parameters. A real historical E0 epoch 4 checkpoint loaded into R0a with `strict=True`, no missing/unexpected keys; SHA256 `e6a2cd90286f667dcfaf2d5c6ff846a5ec60f5c26a12047d7ef0f5aad11d5d40`. This proves parameter compatibility only. That checkpoint was trained with historical 87/22 data and is **not** the full-data baseline initialization.
+- The new builder requires `MODEL.V052.ENABLED`, `DATA.PROTOCOL=official_full_train`, `TRAIN.TRAIN_ONLY=true`, and mutually exclusive version switches. New checkpoints require `net_type=SSTSAMTrackV052` plus an exact v0.5.2 configuration. Old v0.5.1 checkpoints continue through their old strict route.
+- Verified one-step pretrained transfer: AQATrack 393 keys and ViPT 50 keys loaded. SAM2 frozen parameter was unchanged by the update. The R0a formal run generated detailed mapping JSON files under `/tmp/sst_v052_r0a_full_seed42` with the same 393/50 loaded-key counts.

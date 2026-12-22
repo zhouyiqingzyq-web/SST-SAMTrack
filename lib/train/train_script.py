@@ -157,29 +157,43 @@ def run(settings):
         is_v03 = bool(cfg.MODEL.V03.ENABLED)
         is_v04 = bool(cfg.MODEL.V04.ENABLED)
         is_v05 = bool(cfg.MODEL.V05.ENABLED)
+        is_v051 = bool(cfg.MODEL.V051.ENABLED)
+        is_v052 = bool(cfg.MODEL.V052.ENABLED)
         is_v06 = bool(cfg.MODEL.V06.ENABLED)
         is_v061 = bool(cfg.MODEL.V061.ENABLED)
-        if sum((is_v03, is_v04, is_v05, is_v06, is_v061)) > 1:
+        is_v07 = bool(cfg.MODEL.V07.ENABLED)
+        if sum((is_v03, is_v04, is_v05, is_v051, is_v052, is_v06, is_v061, is_v07)) > 1:
             raise ValueError("versioned SST-SAMTrack configurations are mutually exclusive")
-        checkpoint_type = ("SSTSAMTrackV061" if is_v061 else
+        checkpoint_type = ("SSTSAMTrackV052" if is_v052 else
+                           "SSTSAMTrackV07" if is_v07 else
+                           "SSTSAMTrackV051" if is_v051 else
+                           "SSTSAMTrackV061" if is_v061 else
                            "SSTSAMTrackV06" if is_v06 else
                            "SSTSAMTrackV05" if is_v05 else
                            "SSTSAMTrackV04" if is_v04 else
                            "SSTSAMTrackV03" if is_v03 else "SSTSAMTrack")
         resume_checkpoints = sorted(checkpoint_dir.glob(checkpoint_type + "_ep*.pth.tar"))
         resume_exists = bool(resume_checkpoints)
-        if is_v061 or is_v06 or is_v05 or is_v04:
+        if is_v07 or is_v061 or is_v06 or is_v052 or is_v051 or is_v05 or is_v04:
             from sst_samtrack_v04.model import SSTSAMTrackV04
             from sst_samtrack_v04.config import (model_config_from_cfg as v04_from_cfg,
                                                   model_config_from_checkpoint as v04_from_checkpoint)
             from sst_samtrack_v03.pretrained import load_aqatrack
-            if is_v061 or is_v06:
+            if is_v07 or is_v061 or is_v06:
                 from sst_samtrack_v06.pretrained import load_aqatrack_hivit
             from sst_samtrack_v04.spectral_vit import load_vipt_blocks
             if is_v05:
                 from sst_samtrack_v05.model import SSTSAMTrackV05
                 from sst_samtrack_v05.config import (model_config_from_cfg as v05_from_cfg,
                                                       model_config_from_checkpoint as v05_from_checkpoint)
+            if is_v051:
+                from sst_samtrack_v051.model import SSTSAMTrackV051
+                from sst_samtrack_v051.config import (model_config_from_cfg as v051_from_cfg,
+                                                       model_config_from_checkpoint as v051_from_checkpoint)
+            if is_v052:
+                from sst_samtrack_v052.model import SSTSAMTrackV052
+                from sst_samtrack_v052.config import (model_config_from_cfg as v052_from_cfg,
+                                                       model_config_from_checkpoint as v052_from_checkpoint)
             if is_v06:
                 from sst_samtrack_v06.model import SSTSAMTrackV06
                 from sst_samtrack_v06.config import (model_config_from_cfg as v06_from_cfg,
@@ -188,18 +202,31 @@ def run(settings):
                 from sst_samtrack_v061.model import SSTSAMTrackV061
                 from sst_samtrack_v061.config import (model_config_from_cfg as v061_from_cfg,
                                                        model_config_from_checkpoint as v061_from_checkpoint)
+            if is_v07:
+                from sst_samtrack_v07.model import SSTSAMTrackV07
+                from sst_samtrack_v07.config import (model_config_from_cfg as v07_from_cfg,
+                                                     model_config_from_checkpoint as v07_from_checkpoint)
             if resume_exists:
                 saved = torch.load(resume_checkpoints[-1], map_location="cpu", weights_only=False)
-                model_config = (v061_from_checkpoint(saved) if is_v061 else
+                model_config = (v052_from_checkpoint(saved) if is_v052 else
+                                v07_from_checkpoint(saved) if is_v07 else
+                                v051_from_checkpoint(saved) if is_v051 else
+                                v061_from_checkpoint(saved) if is_v061 else
                                 v06_from_checkpoint(saved) if is_v06 else
                                 v05_from_checkpoint(saved) if is_v05 else v04_from_checkpoint(saved))
             else:
-                model_config = (v061_from_cfg(cfg) if is_v061 else
+                model_config = (v052_from_cfg(cfg) if is_v052 else
+                                v07_from_cfg(cfg) if is_v07 else
+                                v051_from_cfg(cfg) if is_v051 else
+                                v061_from_cfg(cfg) if is_v061 else
                                 v06_from_cfg(cfg) if is_v06 else
                                 v05_from_cfg(cfg) if is_v05 else v04_from_cfg(cfg))
-            net = (SSTSAMTrackV061(model_config, cfg, initialize_pretrained=not resume_exists)
+            net = (SSTSAMTrackV052(model_config, cfg, initialize_pretrained=not resume_exists)
+                   if is_v052 else SSTSAMTrackV07(model_config, cfg, initialize_pretrained=not resume_exists)
+                   if is_v07 else SSTSAMTrackV061(model_config, cfg, initialize_pretrained=not resume_exists)
                    if is_v061 else SSTSAMTrackV06(model_config, cfg, initialize_pretrained=not resume_exists)
-                   if is_v06 else SSTSAMTrackV05(model_config, cfg, initialize_pretrained=not resume_exists)
+                   if is_v06 else SSTSAMTrackV051(model_config, cfg, initialize_pretrained=not resume_exists)
+                   if is_v051 else SSTSAMTrackV05(model_config, cfg, initialize_pretrained=not resume_exists)
                    if is_v05 else SSTSAMTrackV04(model_config, cfg, initialize_pretrained=not resume_exists))
             if resume_exists:
                 print("SST-SAMTrack resume found; all base weights skipped")
@@ -208,9 +235,9 @@ def run(settings):
                 vi_path = os.environ.get("VIPT_CHECKPOINT") or cfg.MODEL.V04.VIPT_CHECKPOINT
                 if not aq_path or not vi_path or not model_config.sam_checkpoint:
                     raise ValueError("v0.4 fresh training requires AQATrack, ViPT and SAM2 checkpoints")
-                version = 'v061' if is_v061 else 'v06' if is_v06 else 'v05' if is_v05 else 'v04'
+                version = 'v052' if is_v052 else 'v07' if is_v07 else 'v061' if is_v061 else 'v06' if is_v06 else 'v051' if is_v051 else 'v05' if is_v05 else 'v04'
                 aq_report = (load_aqatrack_hivit(net, aq_path,
-                    Path(settings.save_dir) / (version + "_aqatrack_mapping.json")) if (is_v06 or is_v061) else
+                    Path(settings.save_dir) / (version + "_aqatrack_mapping.json")) if (is_v06 or is_v061 or is_v07) else
                     load_aqatrack(net, aq_path,
                     Path(settings.save_dir) / (version + "_aqatrack_mapping.json")))
                 vi_report = load_vipt_blocks(net.spectral_vit, vi_path,

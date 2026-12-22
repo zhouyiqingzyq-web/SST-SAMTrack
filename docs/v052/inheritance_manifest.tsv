@@ -1,0 +1,10 @@
+component	local_source	v052_use	status
+v051 E0 model	sst_samtrack_v051/model.py	R0a exact parameter graph	PASS strict 883-tensor match
+CenterPredictor	lib/models/layers/head.py	all active stages	PASS source inspected
+dense part matcher	sst_samtrack_v051/spectral_matching.py	R3a/R3b	PASS source inspected and R3b GPU step
+native decoder	sst_samtrack/data.py	training/validation audit	PASS training full decode
+SAM2 spatial prior	sst_samtrack_v03/sam_prior.py	all active stages	PASS frozen parameter unchanged in GPU step
+AQATrack pretrained	sst_samtrack_v03/pretrained.py	all active stages	PASS 393 loaded keys in GPU step
+ViPT pretrained	sst_samtrack_v04/spectral_vit.py	all active stages	PASS 50 loaded keys in GPU step
+GlobalTrack	public reference only	R2 mechanism concept	NOT VERIFIED source/commit/license
+CenterNet	public reference only	R1 supervision concept	NOT VERIFIED source/commit/license

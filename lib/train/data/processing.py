@@ -82,6 +82,12 @@ class STARKProcessing(BaseProcessing):
 
         return torch.cat((jittered_center - 0.5 * jittered_size, jittered_size), dim=0)
 
+    def _transform_crops(self, kind, data, crops, boxes, attention,
+                         masks, raw_images, jittered_boxes):
+        """Versioned extension point; inherited local-crop behavior is exact."""
+        return self.transform[kind](image=crops, bbox=boxes, att=attention,
+                                    mask=masks, joint=False)
+
     def __call__(self, data: TensorDict):
         """
         args:
@@ -119,8 +125,9 @@ class STARKProcessing(BaseProcessing):
                                                                               data[s + '_anno'], self.search_area_factor[s],
                                                                               self.output_sz[s], masks=data[s + '_masks'])
             # Apply transforms
-            data[s + '_images'], data[s + '_anno'], data[s + '_att'], data[s + '_masks'] = self.transform[s](
-                image=crops, bbox=boxes, att=att_mask, mask=mask_crops, joint=False)
+            data[s + '_images'], data[s + '_anno'], data[s + '_att'], data[s + '_masks'] = self._transform_crops(
+                s, data, crops, boxes, att_mask, mask_crops,
+                data[s + '_images'], jittered_anno)
 
             # 2021.1.9 Check whether elements in data[s + '_att'] is all 1
             # Note that type of data[s + '_att'] is tuple, type of ele is torch.tensor

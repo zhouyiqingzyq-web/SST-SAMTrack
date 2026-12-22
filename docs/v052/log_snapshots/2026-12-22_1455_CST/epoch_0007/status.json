@@ -1,0 +1,12 @@
+{
+  "status": "RUNNING",
+  "epoch": 7,
+  "checkpoint": "/tmp/sst_v052_r0a_full_seed42/checkpoints/train/sst_samtrack/v052_r0a_hot2023_full_b4/SSTSAMTrackV052_ep0007.pth.tar",
+  "checkpoint_sha256": "9c5f59315ffabee09ce5e78a00b1ed83998bb1c6b1d5b242f366add402c1ed36",
+  "physical_gpu": 0,
+  "started_at_utc": "2026-12-22T06:15:04.756661+00:00",
+  "test_root": "/data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/HOT2023/validation",
+  "test_log": "/tmp/sst_v052_r0a_full_seed42/official_validation_all_epochs/epoch_0007/test.log",
+  "metrics_log": "/tmp/sst_v052_r0a_full_seed42/official_validation_all_epochs/epoch_0007/metrics.log",
+  "metrics_json": "/tmp/sst_v052_r0a_full_seed42/official_validation_all_epochs/epoch_0007/metrics.json"
+}

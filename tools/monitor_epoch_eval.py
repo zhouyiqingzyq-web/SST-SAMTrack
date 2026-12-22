@@ -76,6 +76,10 @@ def evaluate(args, checkpoint, epoch, digest, monitor_dir):
     })
     if args.dataset_name == "sst_hot2023_internal_all":
         environment["SST_V04_MANIFEST"] = str(args.manifest)
+    elif args.dataset_name == "sst_hot2023_development_all":
+        environment["SST_V07_MANIFEST"] = str(args.manifest)
+    elif args.dataset_name == "sst_hot2023_v051_development_all":
+        environment["SST_V051_MANIFEST"] = str(args.manifest)
     elif args.dataset_name == "sst_hot2023_all":
         environment["SST_HOT2023_VALIDATION"] = str(args.test_root)
     else:
@@ -139,9 +143,9 @@ def main():
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--config", default="base_plus_gpu_imec16_b4_s20k")
     parser.add_argument("--tracker-param", default="base_plus")
-    parser.add_argument("--checkpoint-type", choices=("SSTSAMTrack", "SSTSAMTrackV03", "SSTSAMTrackV04", "SSTSAMTrackV05", "SSTSAMTrackV06", "SSTSAMTrackV061"),
+    parser.add_argument("--checkpoint-type", choices=("SSTSAMTrack", "SSTSAMTrackV03", "SSTSAMTrackV04", "SSTSAMTrackV05", "SSTSAMTrackV051", "SSTSAMTrackV052", "SSTSAMTrackV06", "SSTSAMTrackV061", "SSTSAMTrackV07"),
                         default="SSTSAMTrack")
-    parser.add_argument("--dataset-name", choices=("sst_hot2020", "sst_hot2023_internal_all", "sst_hot2023_all"),
+    parser.add_argument("--dataset-name", choices=("sst_hot2020", "sst_hot2023_internal_all", "sst_hot2023_development_all", "sst_hot2023_v051_development_all", "sst_hot2023_all"),
                         default="sst_hot2020")
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--save-prefix", default="imec16_s20k")
@@ -150,6 +154,8 @@ def main():
     parser.add_argument("--python", type=Path, required=True)
     parser.add_argument("--gpu", type=int, default=1)
     parser.add_argument("--min-free-mib", type=int, default=8192)
+    parser.add_argument("--allow-training-gpu", action="store_true",
+                        help="Explicitly permit GPU sharing; the free-memory gate still applies")
     parser.add_argument("--poll-seconds", type=int, default=15)
     parser.add_argument("--timeout-seconds", type=int, default=21600)
     parser.add_argument("--max-epoch", type=int, default=30)
@@ -172,9 +178,30 @@ def main():
             parser.error("internal evaluation requires manifest root equal to HOT2023 training root")
         if not all(manifest["domains"][domain]["val"] for domain in ("RedNIR", "VIS", "NIR")):
             parser.error("internal manifest must contain all three domain validation splits")
+    if args.dataset_name == "sst_hot2023_development_all":
+        if args.checkpoint_type != "SSTSAMTrackV07" or args.manifest is None:
+            parser.error("v0.7 development evaluation requires V07 checkpoint and --manifest")
+        args.manifest = args.manifest.resolve(strict=True)
+        manifest = json.loads(args.manifest.read_text())
+        if (manifest.get('protocol') != 'internal_development' or
+                Path(manifest['root']).resolve() != args.test_root or
+                args.test_root.name != 'training' or
+                not all(manifest['domains'][domain]['development'] for domain in ('RedNIR', 'VIS', 'NIR'))):
+            parser.error('v0.7 development manifest/root mismatch')
+    if args.dataset_name == "sst_hot2023_v051_development_all":
+        if args.checkpoint_type != "SSTSAMTrackV051" or args.manifest is None:
+            parser.error("v0.5.1 development evaluation requires V051 checkpoint and --manifest")
+        args.manifest = args.manifest.resolve(strict=True)
+        manifest = json.loads(args.manifest.read_text())
+        if (manifest.get('protocol') != 'v051_internal_development' or
+                Path(manifest['root']).resolve() != args.test_root or
+                args.test_root.name != 'training' or
+                not all(manifest['domains'][domain]['development']
+                        for domain in ('RedNIR', 'VIS', 'NIR'))):
+            parser.error('v0.5.1 development manifest/root mismatch')
     if args.dataset_name == "sst_hot2023_all":
-        if args.checkpoint_type not in ("SSTSAMTrackV04", "SSTSAMTrackV05", "SSTSAMTrackV06", "SSTSAMTrackV061") or args.test_root.name != "validation":
-            parser.error("official HOT2023 evaluation requires V04/V05/V06 checkpoints and validation root")
+        if args.checkpoint_type not in ("SSTSAMTrackV04", "SSTSAMTrackV05", "SSTSAMTrackV051", "SSTSAMTrackV052", "SSTSAMTrackV06", "SSTSAMTrackV061", "SSTSAMTrackV07") or args.test_root.name != "validation":
+            parser.error("official HOT2023 evaluation requires V04–V07 checkpoints and validation root")
     checkpoint_name = re.compile(r"^" + re.escape(args.checkpoint_type) + r"_ep(\d{4})\.pth\.tar$")
     launch_metadata = args.run_dir / "launch_metadata.json"
     if launch_metadata.is_file():
@@ -182,7 +209,7 @@ def main():
             training_gpu = json.loads(launch_metadata.read_text()).get("physical_gpu")
         except (OSError, ValueError) as exc:
             parser.error("cannot read training GPU from {}: {}".format(launch_metadata, exc))
-        if training_gpu is not None and args.gpu == int(training_gpu):
+        if training_gpu is not None and args.gpu == int(training_gpu) and not args.allow_training_gpu:
             parser.error("physical GPU {} is used by training".format(args.gpu))
     for path in (args.run_dir, args.test_root, args.sam2_root, args.python):
         if not path.exists():
@@ -204,6 +231,9 @@ def main():
     lock_file.flush()
     log("watching {} (epochs {}-{}); test on physical GPU {}".format(
         checkpoint_dir, args.min_epoch, args.max_epoch, args.gpu))
+    if args.allow_training_gpu:
+        log("training-GPU sharing enabled; evaluation waits for at least {} MiB free memory; GPU compute contention may slow training".format(
+            args.min_free_mib))
     last_memory_log = 0.0
     training_finished_seen = None
     while True:

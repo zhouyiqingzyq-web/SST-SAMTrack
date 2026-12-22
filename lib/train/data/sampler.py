@@ -24,7 +24,8 @@ class TrackingSampler(torch.utils.data.Dataset):
 
     def __init__(self, datasets, p_datasets, samples_per_epoch, max_gap,
                  num_search_frames, num_template_frames=1, processing=no_processing, frame_sample_mode='causal',
-                 train_cls=False, pos_prob=0.5, multi_domain=False, c_max=25):
+                 train_cls=False, pos_prob=0.5, multi_domain=False, c_max=25,
+                 record_coverage=False):
         """
         args:
             datasets - List of datasets to be used for training
@@ -38,6 +39,7 @@ class TrackingSampler(torch.utils.data.Dataset):
                                 otherwise randomly within the interval.
         """
         self.multi_domain = multi_domain
+        self.record_coverage = record_coverage
         self.c_max = c_max
         self.datasets = datasets if multi_domain else datasets[0]
         self.train_cls = train_cls  # whether we are training classification
@@ -183,6 +185,9 @@ class TrackingSampler(torch.utils.data.Dataset):
                         (dataset.get_name().startswith('hot2023_') and
                          self.frame_sample_mode == 'causal_sorted')):
                     data['search_frame_ids'] = torch.tensor(search_frame_ids, dtype=torch.long)
+                if self.record_coverage:
+                    data['sequence_key'] = dataset.get_name() + '/' + dataset.sequences[seq_id].name
+                    data['template_frame_ids'] = torch.tensor(template_frame_ids, dtype=torch.long)
                 # make data augmentation
                 data = self.processing(data)
 
@@ -190,7 +195,10 @@ class TrackingSampler(torch.utils.data.Dataset):
                     channels = data['template_images'].shape[1]
                     if channels != dataset.bands or channels > self.c_max:
                         raise ValueError('native domain band count changed during processing')
-                    for key in ('template_images', 'search_images'):
+                    image_keys = (('template_images', 'search_images', 'search_context_images')
+                                  if 'search_context_images' in data else
+                                  ('template_images', 'search_images'))
+                    for key in image_keys:
                         data[key] = F.pad(data[key], (0, 0, 0, 0, 0, self.c_max - channels))
                     data['band_mask'] = (torch.arange(self.c_max) < channels)[None]
                     data['domain_id'] = torch.tensor([dataset.domain_id], dtype=torch.long)

@@ -18,9 +18,14 @@ def update_settings(settings, cfg):
         settings.v04_enabled = bool(cfg.MODEL.V04.ENABLED)
         settings.v04_manifest = cfg.DATA.V04_MANIFEST
         settings.v05_enabled = bool(cfg.MODEL.V05.ENABLED)
+        settings.v051_enabled = bool(cfg.MODEL.V051.ENABLED)
+        settings.v052_enabled = bool(cfg.MODEL.V052.ENABLED)
         settings.v06_enabled = bool(cfg.MODEL.V06.ENABLED)
         settings.v061_enabled = bool(cfg.MODEL.V061.ENABLED)
+        settings.v07_enabled = bool(cfg.MODEL.V07.ENABLED)
         settings.v05_manifest = cfg.DATA.V05_MANIFEST
+        settings.v051_manifest = cfg.DATA.V051_MANIFEST
+        settings.v07_manifest = cfg.DATA.V07_MANIFEST
     settings.print_interval = cfg.TRAIN.PRINT_INTERVAL
     settings.search_area_factor = {'template': cfg.DATA.TEMPLATE.FACTOR,
                                    'search': cfg.DATA.SEARCH.FACTOR}
@@ -41,8 +46,65 @@ def names2datasets(name_list: list, settings, image_loader, split='train'):
     datasets = []
     if settings.script_name == 'sst_samtrack':
         import os
-        if (getattr(settings, 'v05_enabled', False) or getattr(settings, 'v06_enabled', False) or
-                getattr(settings, 'v061_enabled', False)):
+        if getattr(settings, 'v051_enabled', False) and settings.data_protocol == 'v051_internal_development':
+            import json
+            from pathlib import Path
+            if split != 'train':
+                raise ValueError('v0.5.1 development loader uses training sequences only')
+            manifest = json.loads(Path(settings.v051_manifest).read_text())
+            root = Path(os.environ.get('SST_HOT2023_TRAIN_ROOT') or manifest['root']).resolve(strict=True)
+            if root.name != 'training' or manifest['protocol'] != 'v051_internal_development':
+                raise ValueError('v0.5.1 development manifest must describe official training root')
+            if root == Path(manifest['validation_root']).resolve():
+                raise ValueError('v0.5.1 development and official validation roots overlap')
+            expected = ['HOT2023_RedNIR', 'HOT2023_VIS', 'HOT2023_NIR']
+            if name_list != expected:
+                raise ValueError('v0.5.1 development requires all three HOT2023 domains')
+            result = []
+            train_names_all, development_names_all = set(), set()
+            for name in expected:
+                domain = name.removeprefix('HOT2023_')
+                entry = manifest['domains'][domain]
+                available = {p.name for p in (root / ('HSI-' + domain)).iterdir()
+                             if p.is_dir()}
+                train_names, development_names = set(entry['train']), set(entry['development'])
+                if (not development_names or train_names & development_names or
+                        train_names | development_names != available):
+                    raise ValueError('v0.5.1 internal partition is incomplete')
+                train_names_all.update(train_names)
+                development_names_all.update(development_names)
+                result.append(HOT2023Native(root / ('HSI-' + domain), domain,
+                                            entry['train'], settings.native_scale))
+            if train_names_all & development_names_all:
+                raise ValueError('same-name cross-domain development leakage')
+            return result
+        if getattr(settings, 'v07_enabled', False) and settings.data_protocol == 'internal_development':
+            import json
+            from pathlib import Path
+            if split != 'train':
+                raise ValueError('v0.7 development loader uses training sequences only')
+            manifest = json.loads(Path(settings.v07_manifest).read_text())
+            root = Path(os.environ.get('SST_HOT2023_TRAIN_ROOT') or manifest['root']).resolve(strict=True)
+            if root.name != 'training' or manifest['protocol'] != 'internal_development':
+                raise ValueError('v0.7 development manifest must describe official training root')
+            if root == Path(manifest['validation_root']).resolve():
+                raise ValueError('v0.7 development and official validation roots overlap')
+            expected = ['HOT2023_RedNIR', 'HOT2023_VIS', 'HOT2023_NIR']
+            if name_list != expected:
+                raise ValueError('v0.7 development requires all three HOT2023 domains')
+            result = []
+            for name in expected:
+                domain = name.removeprefix('HOT2023_')
+                entry = manifest['domains'][domain]
+                available = {p.name for p in (root / ('HSI-' + domain)).iterdir() if p.is_dir()}
+                train_names, dev_names = set(entry['train']), set(entry['development'])
+                if train_names & dev_names or train_names | dev_names != available:
+                    raise ValueError('v0.7 train/development partition does not cover official training')
+                result.append(HOT2023Native(root / ('HSI-' + domain), domain,
+                                            entry['train'], settings.native_scale))
+            return result
+        if (getattr(settings, 'v05_enabled', False) or getattr(settings, 'v051_enabled', False) or getattr(settings, 'v052_enabled', False) or getattr(settings, 'v06_enabled', False) or
+                getattr(settings, 'v061_enabled', False) or getattr(settings, 'v07_enabled', False)):
             import json
             from pathlib import Path
             if split != 'train' or settings.data_protocol != 'official_full_train':
@@ -128,18 +190,32 @@ def names2datasets(name_list: list, settings, image_loader, split='train'):
 
 def build_dataloaders(cfg, settings):
     if settings.script_name == 'sst_samtrack' and cfg.TRAIN.TRAIN_ONLY:
-        if cfg.DATA.PROTOCOL != 'official_full_train' or not (
-                getattr(settings, 'v05_enabled', False) or getattr(settings, 'v06_enabled', False) or
-                getattr(settings, 'v061_enabled', False) or getattr(settings, 'v04_enabled', False)):
-            raise ValueError('v0.5 requires TRAIN_ONLY and official_full_train')
+        allowed_protocols = (('official_full_train', 'internal_development')
+                             if getattr(settings, 'v07_enabled', False) else
+                             ('official_full_train', 'v051_internal_development')
+                             if getattr(settings, 'v051_enabled', False) else
+                             ('official_full_train',))
+        versioned = any(getattr(settings, name, False) for name in
+                        ('v04_enabled', 'v05_enabled', 'v051_enabled', 'v052_enabled', 'v06_enabled', 'v061_enabled', 'v07_enabled'))
+        if cfg.DATA.PROTOCOL not in allowed_protocols or not versioned:
+            raise ValueError('versioned HOT2023 training protocol mismatch')
         settings.data_protocol = cfg.DATA.PROTOCOL
         from pathlib import Path
         import hashlib
-        manifest_path = cfg.DATA.V05_MANIFEST if (getattr(settings, 'v05_enabled', False) or
-            getattr(settings, 'v06_enabled', False) or getattr(settings, 'v061_enabled', False)) else cfg.DATA.V04_MANIFEST
+        if getattr(settings, 'v051_enabled', False) and cfg.DATA.PROTOCOL == 'v051_internal_development':
+            manifest_path = cfg.DATA.V051_MANIFEST
+        elif getattr(settings, 'v07_enabled', False) and cfg.DATA.PROTOCOL == 'internal_development':
+            manifest_path = cfg.DATA.V07_MANIFEST
+        elif any(getattr(settings, name, False) for name in
+                 ('v05_enabled', 'v051_enabled', 'v052_enabled', 'v06_enabled', 'v061_enabled', 'v07_enabled')):
+            manifest_path = cfg.DATA.V05_MANIFEST
+        else:
+            manifest_path = cfg.DATA.V04_MANIFEST
         settings.manifest_sha256 = hashlib.sha256(Path(manifest_path).read_bytes()).hexdigest()
     elif settings.script_name == 'sst_samtrack' and (getattr(settings, 'v05_enabled', False) or
-          getattr(settings, 'v06_enabled', False) or getattr(settings, 'v061_enabled', False)):
+          getattr(settings, 'v051_enabled', False) or getattr(settings, 'v052_enabled', False) or
+          getattr(settings, 'v06_enabled', False) or getattr(settings, 'v061_enabled', False) or
+          getattr(settings, 'v07_enabled', False)):
         raise ValueError('v0.5 requires TRAIN_ONLY and official_full_train')
     # Data transform
     if settings.script_name == 'sst_samtrack':
@@ -164,14 +240,25 @@ def build_dataloaders(cfg, settings):
     output_sz = settings.output_sz
     search_area_factor = settings.search_area_factor
 
-    data_processing_train = processing.STARKProcessing(search_area_factor=search_area_factor,
+    dual_view_r2b = (getattr(settings, 'v052_enabled', False) and
+                     cfg.MODEL.V052.EXPERIMENT_STAGE == 'r2b')
+    if dual_view_r2b:
+        from sst_samtrack_v052.processing import DualViewProcessing
+        processing_class = DualViewProcessing
+        dual_args = dict(context_side_fraction=cfg.MODEL.V052.CONTEXT_SIDE_FRACTION,
+                         context_output_size=cfg.DATA.SEARCH.SIZE)
+    else:
+        processing_class = processing.STARKProcessing
+        dual_args = {}
+
+    data_processing_train = processing_class(search_area_factor=search_area_factor,
                                                        output_sz=output_sz,
                                                        center_jitter_factor=settings.center_jitter_factor,
                                                        scale_jitter_factor=settings.scale_jitter_factor,
                                                        mode='sequence',
                                                        transform=transform_train,
                                                        joint_transform=transform_joint,
-                                                       settings=settings)
+                                                       settings=settings, **dual_args)
 
     data_processing_val = processing.STARKProcessing(search_area_factor=search_area_factor,
                                                      output_sz=output_sz,
@@ -195,15 +282,16 @@ def build_dataloaders(cfg, settings):
                                             num_template_frames=settings.num_template, processing=data_processing_train,
                                             frame_sample_mode=sampler_mode, train_cls=train_cls,
                                             multi_domain=(getattr(settings, 'v04_enabled', False) or
-                                                          getattr(settings, 'v05_enabled', False) or getattr(settings, 'v06_enabled', False) or
-                                                          getattr(settings, 'v061_enabled', False)),
-                                            c_max=cfg.MODEL.V04.C_MAX)
+                                                          getattr(settings, 'v05_enabled', False) or getattr(settings, 'v051_enabled', False) or getattr(settings, 'v052_enabled', False) or getattr(settings, 'v06_enabled', False) or
+                                                          getattr(settings, 'v061_enabled', False) or getattr(settings, 'v07_enabled', False)),
+                                            c_max=cfg.MODEL.V04.C_MAX,
+                                            record_coverage=getattr(settings, 'v052_enabled', False))
     if settings.script_name == 'sst_samtrack':
         import hashlib
         import json
         sources = (dataset_train.datasets if (getattr(settings, 'v04_enabled', False) or
-                                             getattr(settings, 'v05_enabled', False) or getattr(settings, 'v06_enabled', False) or
-                                             getattr(settings, 'v061_enabled', False))
+                                             getattr(settings, 'v05_enabled', False) or getattr(settings, 'v051_enabled', False) or getattr(settings, 'v052_enabled', False) or getattr(settings, 'v06_enabled', False) or
+                                             getattr(settings, 'v061_enabled', False) or getattr(settings, 'v07_enabled', False))
                    else [dataset_train.datasets])
         manifest = []
         for source in sources:
@@ -264,8 +352,8 @@ def build_dataloaders(cfg, settings):
                                           num_template_frames=settings.num_template, processing=data_processing_val,
                                           frame_sample_mode=sampler_mode, train_cls=train_cls,
                                           multi_domain=(getattr(settings, 'v04_enabled', False) or
-                                                        getattr(settings, 'v05_enabled', False) or getattr(settings, 'v06_enabled', False) or
-                                                        getattr(settings, 'v061_enabled', False)),
+                                                        getattr(settings, 'v05_enabled', False) or getattr(settings, 'v051_enabled', False) or getattr(settings, 'v06_enabled', False) or
+                                                        getattr(settings, 'v061_enabled', False) or getattr(settings, 'v07_enabled', False)),
                                           c_max=cfg.MODEL.V04.C_MAX)
     val_sampler = DistributedSampler(dataset_val) if settings.local_rank != -1 else None
     loader_val = LTRLoader('val', dataset_val, training=False, batch_size=cfg.TRAIN.BATCH_SIZE,

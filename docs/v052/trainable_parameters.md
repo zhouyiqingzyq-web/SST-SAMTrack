@@ -1,0 +1,9 @@
+# Parameters, initialization and update evidence
+
+CPU model construction without pretrained initialization measured R0a/R1a/R1b/R2a as 134,222,172 total and 12,697,356 trainable scalar parameters. R0b has 135,638,751 total; R3a/R3b have 134,371,548 total. These counts are graph counts; model construction alone does not prove useful gradients.
+
+R2b CPU construction measured 135,614,300 total and 14,089,484 trainable scalar parameters; its template-conditioned wide fusion contributes 1,392,128. The real B1/T4 GPU update changed 33 fusion tensors, 50 TCSA tensors and 54 Head tensors, with the sampled frozen HiViT, ViPT and SAM2 parameters unchanged. That run used a single NIR sample and does not establish full-domain gradient coverage.
+
+Real R1b B1/B4 training steps on GPU 2 loaded 393 AQATrack keys and 50 ViPT keys through the existing mapping loaders. Parameters under TCSA, prompts, group decoder, spectral matcher and Center Head had finite nonzero gradients and changed after AdamW. Frozen HiViT, ViPT and SAM2 sample parameters were bitwise unchanged. On a Red-NIR-only B1 batch the two inactive domain adapters had no gradient. The existing unused `query_temporal` 36 tensors also had no gradient; their optimizer membership is inherited and is not a measured performance cause. The short verifier checks exact optimizer coverage of `requires_grad` parameters.
+
+R0a formal training generated mapping files `v052_aqatrack_mapping.json` and `v052_vipt_mapping.json` in `/tmp/sst_v052_r0a_full_seed42` (393 and 50 loaded keys). A v0.5.2 one-step trainer checkpoint/strict optimizer restore and continued update PASS; epoch 5 formal checkpoint SHA256 also matched its sidecar. Full per-parameter gradient census and inactive-domain optimizer-state audit are NOT RUN. Historical E0 epoch 4 loaded strictly into R0a, but must not seed an official full-data fair experiment because it was trained on 87/22 internal data.

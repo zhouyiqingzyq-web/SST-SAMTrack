@@ -49,6 +49,10 @@ class LTRTrainer(BaseTrainer):
 
         self.move_data_to_gpu = getattr(settings, 'move_data_to_gpu', True)
         self.settings = settings
+        self.v052_coverage = None
+        if getattr(settings, 'v052_enabled', False):
+            from lib.train.coverage_v052 import CoverageRecorder
+            self.v052_coverage = CoverageRecorder(settings, loaders[0].dataset.datasets)
         self.use_amp = use_amp
         if use_amp:
             self.scaler = GradScaler()
@@ -102,6 +106,8 @@ class LTRTrainer(BaseTrainer):
                     self.scaler.update()
                 if type(self.actor).__name__ == 'SSTSAMTrackActor':
                     self.global_step = getattr(self, 'global_step', 0) + 1
+                if self.v052_coverage is not None:
+                    self.v052_coverage.add_batch(data)
 
             # update statistics
             batch_size = data['template_images'].shape[loader.stack_dim]
@@ -114,6 +120,9 @@ class LTRTrainer(BaseTrainer):
             if self.wandb_writer is not None and i % self.settings.print_interval == 0:
                 if self.settings.local_rank in [-1, 0]:
                     self.wandb_writer.write_log(self.stats, self.epoch)
+
+        if loader.training and self.v052_coverage is not None:
+            self.v052_coverage.finish_epoch(self.epoch)
 
         # calculate ETA after every epoch
         epoch_time = self.prev_time - self.start_time

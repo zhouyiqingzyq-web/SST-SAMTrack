@@ -24,7 +24,10 @@ class V05Config(V04Config):
 
 class SSTSAMTrackV05(SSTSAMTrackV04):
     def __init__(self, config: V05Config, cfg=None, initialize_pretrained=True):
-        if config.revision != 'implicit_slot' or config.group_count != 2 or config.history != 3:
+        extended_groups = (type(self).__name__ == 'SSTSAMTrackV051' and
+                           getattr(config, 'group_mode', None) == 'css_pair_dynamic' and
+                           config.group_count == 3)
+        if config.revision != 'implicit_slot' or (config.group_count != 2 and not extended_groups) or config.history != 3:
             raise ValueError('v0.5 requires implicit_slot, G=2 and history=3')
         if config.center_reg_mode not in ('predicted', 'gt_center'):
             raise ValueError('unsupported center regression mode')

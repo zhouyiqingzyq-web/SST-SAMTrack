@@ -73,6 +73,10 @@ class BaseTrainer:
             try:
                 if load_latest:
                     self.load_checkpoint()
+                coverage = getattr(self, 'v052_coverage', None)
+                if coverage is not None and coverage.epochs and (
+                        self.epoch == 0 or coverage.epochs[-1]['epoch'] != self.epoch):
+                    raise ValueError('v0.5.2 coverage exists without matching resumed checkpoint')
                 if load_previous_ckpt:
                     directory = '{}/{}'.format(self._checkpoint_dir, self.settings.project_path_prv)
                     self.load_state_dict(directory)
@@ -149,6 +153,10 @@ class BaseTrainer:
                                      getattr(getattr(net, 'sam_prior', None), 'load_report', None)),
                 'pretrain_report': getattr(net, 'pretrain_report', None),
             }
+            if net_type == 'SSTSAMTrackV052':
+                if getattr(self, 'v052_coverage', None) is None:
+                    raise RuntimeError('v0.5.2 checkpoint requires coverage recorder')
+                state['sst_samtrack']['coverage'] = self.v052_coverage.state_dict()
 
         directory = '{}/{}'.format(self._checkpoint_dir, self.settings.project_path)
         print(directory)
@@ -257,17 +265,48 @@ class BaseTrainer:
             if net_type == 'SSTSAMTrackV061':
                 from sst_samtrack_v061.model import V061Config
                 saved_model_config = dataclasses.asdict(V061Config(**saved_model_config))
+            if net_type == 'SSTSAMTrackV07':
+                from sst_samtrack_v07.model import V07Config
+                saved_model_config = dataclasses.asdict(V07Config(**saved_model_config))
+            if net_type == 'SSTSAMTrackV051':
+                from sst_samtrack_v051.model import V051Config
+                saved_model_config = dataclasses.asdict(V051Config(**saved_model_config))
+            if net_type == 'SSTSAMTrackV052':
+                from sst_samtrack_v052.model import V052Config
+                saved_model_config = dataclasses.asdict(V052Config(**saved_model_config))
+                if metadata.get('coverage') is None or getattr(self, 'v052_coverage', None) is None:
+                    raise ValueError('v0.5.2 checkpoint lacks exact coverage state')
+                if metadata['coverage']['manifest_sha256'] != getattr(self.settings, 'manifest_sha256', None):
+                    raise ValueError('v0.5.2 checkpoint coverage manifest differs')
             if saved_model_config != current_model_config:
                 raise ValueError('SST-SAMTrack resume model configuration changed')
             if metadata.get('training_config') is not None and metadata['training_config'] != self.actor.cfg:
                 from copy import deepcopy
                 old_config = deepcopy(metadata['training_config'])
                 new_config = deepcopy(self.actor.cfg)
+                if ('V051_MANIFEST' not in old_config.DATA and
+                        'V051_MANIFEST' in new_config.DATA and
+                        new_config.DATA.V051_MANIFEST == ''):
+                    # The disabled v0.5.1 diagnostic split field must not
+                    # invalidate strict resume of historical checkpoints.
+                    old_config.DATA.V051_MANIFEST = ''
                 if ('V061' not in old_config.MODEL and 'V061' in new_config.MODEL and
                         not new_config.MODEL.V061.ENABLED):
                     # Adding a disabled version registry must not invalidate
                     # strict resume of older V03–V06 checkpoints.
                     old_config.MODEL.V061 = deepcopy(new_config.MODEL.V061)
+                if ('V07' not in old_config.MODEL and 'V07' in new_config.MODEL and
+                        not new_config.MODEL.V07.ENABLED):
+                    old_config.MODEL.V07 = deepcopy(new_config.MODEL.V07)
+                elif (net_type != 'SSTSAMTrackV07' and 'V07' in old_config.MODEL and
+                      'V07' in new_config.MODEL and not new_config.MODEL.V07.ENABLED):
+                    # New disabled v0.7 registry keys must not prevent a
+                    # historical v0.2–v0.6.1 checkpoint from resuming.
+                    for name, value in new_config.MODEL.V07.items():
+                        old_config.MODEL.V07.setdefault(name, deepcopy(value))
+                if ('V051' not in old_config.MODEL and 'V051' in new_config.MODEL and
+                        not new_config.MODEL.V051.ENABLED):
+                    old_config.MODEL.V051 = deepcopy(new_config.MODEL.V051)
                 if (net_type == 'SSTSAMTrackV06' and 'CG_WEIGHT' not in old_config.MODEL.V06 and
                         new_config.MODEL.V06.CG_WEIGHT == 1.0):
                     old_config.MODEL.V06.CG_WEIGHT = 1.0
@@ -328,6 +367,8 @@ class BaseTrainer:
             torch.set_rng_state(metadata['rng_cpu'])
             if metadata['rng_cuda'] is not None and torch.cuda.is_available():
                 torch.cuda.set_rng_state_all(metadata['rng_cuda'])
+            if net_type == 'SSTSAMTrackV052':
+                self.v052_coverage.load_state_dict(metadata['coverage'], self.epoch)
         elif 'epoch' in fields:
             self.lr_scheduler.last_epoch = self.epoch
         # 2021.1.10 Update the epoch in data_samplers

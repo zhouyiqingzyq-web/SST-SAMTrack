@@ -55,6 +55,14 @@ class V04TemplateState:
 
 
 class SSTSAMTrackV04(nn.Module):
+    def _dynamic_pair_inputs(self, state, searches, band_mask, domain, repeated):
+        """Versioned pair-selection hook; static v0.4/v0.5 returns no override."""
+        return None
+
+    def _adapt_final_prior(self, spectral_final, active_prior, nz):
+        """Optional versioned hook; v0.4/v0.5 paths remain exact identity."""
+        return spectral_final, active_prior
+
     def __init__(self, config: V04Config, cfg=None, initialize_pretrained=True):
         super().__init__()
         self.config = config
@@ -156,13 +164,20 @@ class SSTSAMTrackV04(nn.Module):
             state.spectral.native.repeat_interleave(t, 0),
             state.spectral.sam_image.repeat_interleave(t, 0),
             state.spectral.domain.repeat_interleave(t, 0))
-        search_groups, search_native, search_sam = self.tcsa.encode_search(
-            searches.reshape(b * t, c, h, w), repeated,
-            band_mask.repeat_interleave(t, 0), domain.repeat_interleave(t, 0))
+        dynamic = self._dynamic_pair_inputs(state, searches, band_mask, domain, repeated)
+        if dynamic is None:
+            search_groups, search_native, search_sam = self.tcsa.encode_search(
+                searches.reshape(b * t, c, h, w), repeated,
+                band_mask.repeat_interleave(t, 0), domain.repeat_interleave(t, 0))
+            stems = state.stems[:, None].expand(b, t, g, *state.stems.shape[2:])
+            stems = stems.reshape(b * t * g, *state.stems.shape[2:])
+            template_prior = state.sam_prior.repeat_interleave(t, 0)
+            cg_loss, band_ids = None, None
+        else:
+            (search_groups, search_native, search_sam, stems, template_prior,
+             cg_loss, band_ids) = dynamic
         search_groups = self._hivit_input(search_groups)
         search_flat = search_groups.reshape(b * t * g, 3, h, w)
-        stems = state.stems[:, None].expand(b, t, g, *state.stems.shape[2:])
-        stems = stems.reshape(b * t * g, *state.stems.shape[2:])
         visual = self.hivit.prepare_joint(search_flat, stems)
         nz, nx = self.hivit.backbone.pos_embed_z.shape[1], self.hivit.backbone.pos_embed_x.shape[1]
         if (nz, nx) != (64, 256) or nx != (h // 16) * (w // 16):
@@ -176,7 +191,7 @@ class SSTSAMTrackV04(nn.Module):
             expected = h // 16, w // 16
             if tuple(grid) != expected or search_native.shape[1] != expected[0] * expected[1]:
                 raise ValueError("search SAM FPN and native spectral grid differ")
-        prior = torch.cat((state.sam_prior.repeat_interleave(t, 0), search_prior), 1)
+        prior = torch.cat((template_prior, search_prior), 1)
         if self.scfa is not None and (prior.shape != (b * t, nz + nx, 256) or
                                       low.shape != (b * t, nz + nx, self.config.spectral_dim)):
             raise ValueError("SCFA joint template/search token layout differs")
@@ -203,13 +218,17 @@ class SSTSAMTrackV04(nn.Module):
                     active_prior = torch.cat((adapted_z, adapted_x), 1)
                 else:
                     active_prior = prior
+                spectral_final, active_prior = self._adapt_final_prior(
+                    spectral_final, active_prior, nz)
                 prior_groups = active_prior[:, None].expand(b * t, g, nz + nx, 256)
                 grouped = self.sam_injection(grouped.reshape(b * t * g, nz + nx, 512),
                                               prior_groups.reshape(b * t * g, nz + nx, 256))
                 grouped = grouped.reshape(b * t, g, nz + nx, 512)
             visual = grouped.reshape(b * t * g, nz + nx, 512)
         visual = self.hivit.finish(self.hivit.run_range(visual, 12, 20))
-        visual = visual.reshape(b, t, g, nz + nx, 512)[:, :, :, -nx:]
+        visual = visual.reshape(b, t, g, nz + nx, 512)
+        template_visual = visual[:, :, :, :nz]
+        visual = visual[:, :, :, -nx:]
         spectral = (spectral_final if spectral_final is not None else
                     low + self.deep_scale * self.vit_to_native(self.spectral_vit.finish(vit)))
         template_spectral = spectral[:, :nz].reshape(b, t, nz, self.config.spectral_dim)
@@ -221,7 +240,11 @@ class SSTSAMTrackV04(nn.Module):
         if return_pack:
             return dict(groups=visual, spectral=spectral, template_spectral=template_spectral,
                         template_condition=state.spectral.query, fused=fused, weights=weights,
+                        cg_loss=cg_loss, band_ids=band_ids,
+                        template_visual=template_visual,
+                        sam_template=active_prior[:, :nz].reshape(b, t, nz, 256),
                         sam_search=active_prior[:, -nx:].reshape(b, t, nx, 256),
+                        native_template=low[:, :nz].reshape(b, t, nz, self.config.spectral_dim),
                         native_search=low[:, -nx:].reshape(b, t, nx, self.config.spectral_dim))
         return fused, spectral, weights
 

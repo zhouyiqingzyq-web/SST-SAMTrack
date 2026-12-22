@@ -1,0 +1,6 @@
+Command: /data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/bin/python3.9 -m tools.summarize_epoch_metrics --run-dir /tmp/sst_v052_r0a_full_seed42 --save-name v052_r0a_official_all_ep0002 --tracker-param v052_r0a_hot2023_full_b4 --epoch 2 --checkpoint /tmp/sst_v052_r0a_full_seed42/checkpoints/train/sst_samtrack/v052_r0a_hot2023_full_b4/SSTSAMTrackV052_ep0002.pth.tar --checkpoint-sha256 9988d1f8efb437eebe2e76d40bc60949b3fee4a3861565888eda5ef7f6a228c7 --test-root /data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/HOT2023/validation --dataset-name sst_hot2023_all --output /tmp/sst_v052_r0a_full_seed42/official_validation_all_epochs/epoch_0002/metrics.json
+  0%|          | 0/87 [00:00<?, ?it/s] 78%|███████▊  | 68/87 [00:00<00:00, 676.78it/s]100%|██████████| 87/87 [00:00<00:00, 723.17it/s]
+
+
+Computed results over 87 / 87 sequences
+Epoch 2: AUC 62.94%, DP@20 85.38%, OP50 79.02%, OP75 47.65% over 87 sequences
