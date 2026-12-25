@@ -1,0 +1,758 @@
+Warning: truncated output (original token count: 254654)
+Total output lines: 4390
+
+usage: train.py [-h] [--script SCRIPT] [--config CONFIG] [--save_dir SAVE_DIR]
+                [--mode {single,multiple,multi_node}]
+                [--nproc_per_node NPROC_PER_NODE] [--use_lmdb {0,1}]
+                [--script_prv SCRIPT_PRV] [--config_prv CONFIG_PRV]
+                [--use_wandb {0,1}] [--distill {0,1}]
+                [--script_teacher SCRIPT_TEACHER]
+                [--config_teacher CONFIG_TEACHER] [--rank RANK]
+                [--world-size WORLD_SIZE] [--ip IP] [--port PORT]
+train.py: error: unrecognized arguments: --seed 42
+Training interpreter: /data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/bin/python
+Training command: /data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/bin/python lib/train/run_training.py --script sst_samtrack --config v052_r0c_no_sam_hot2023_full_b4 --save_dir /data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4 --use_lmdb 0 --use_wandb 0 --distill 0
+script_name: sst_samtrack.py  config_name: v052_r0c_no_sam_hot2023_full_b4.yaml
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+New configuration is shown below.
+MODEL configuration: {'PRETRAIN_FILE': 'mae_hivit_base_1600ep.pth', 'EXTRA_MERGER': False, 'RETURN_INTER': False, 'RETURN_STAGES': [2, 5, 8, 11], 'BACKBONE': {'TYPE': 'hivit_base', 'STRIDE': 16, 'MID_PE': False, 'SEP_SEG': False, 'CAT_MODE': 'direct', 'MERGE_LAYER': 0, 'ADD_CLS_TOKEN': False, 'CLS_TOKEN_USE_MODE': 'ignore', 'CE_LOC': [], 'CE_KEEP_RATIO': [], 'CE_TEMPLATE_RANGE': 'ALL'}, 'TRANSFORMER_DEC': {'NHEADS': 8, 'DROPOUT': 0.1, 'DIM_FEEDFORWARD': 512, 'ENC_LAYERS': 0, 'DEC_LAYERS': 3, 'PRE_NORM': False, 'DIVIDE_NORM': False}, 'HIDDEN_DIM': 512, 'NUM_OBJECT_QUERIES': 1, 'POSITION_EMBEDDING': 'learned', 'HEAD': {'TYPE': 'CENTER', 'NUM_CHANNELS': 256}, 'SST': {'VARIANT': 'base_plus', 'C_MAX': 25, 'SPECTRAL_DIM': 128, 'FROZEN_BACKBONE': True, 'TARGET_CONDITION': True, 'NATIVE_SPECTRAL': True, 'BSSI': True, 'S_TO_V': True, 'V_TO_S': True, 'BSSI_STAGES': [3, 4], 'TEMPORAL': True, 'SPECTRAL_BIAS': True, 'HISTORY': 4, 'TRAIN_MODE': 'joint_bidirectional', 'CONTEXT_DROP': 0.1, 'TIME_BIAS': False}, 'PRETRAIN': {'SAM2_ENABLED': False, 'SAM2_PATH': '', 'SAM2_TEMPORAL': False, 'AQATRACK_ENABLED': True, 'AQATRACK_PATH': '/data/zhouyiqing/tmp/samurai/CSSTrack_SAM2/CSSTrack-HOT2020/pretrained_models/AQATrack-ep150-full-256.pth.tar', 'AQATRACK_SCOPE': 'center_tail', 'VIPT_ENABLED': False, 'VIPT_PATH': '', 'VIPT_SCOPE': 'center_tail'}, 'V03': {'ENABLED': False, 'MODE': 'V6', 'C_MAX': 25, 'FROZEN_HIVIT': True, 'GROUP_COUNT': 2, 'SPECTRAL_DIM': 128, 'PROMPT_BLOCKS': [5, 12], 'SAM2_ROOT': '/data/zhouyiqing/tmp/samurai/SAMURI_old/sam2', 'SAM_VARIANT': 'tiny', 'SAM_CHECKPOINT': '/data/zhouyiqing/tmp/SST-SAMTrack/pretrained_models/sam2.1_hiera_tiny.pt', 'CONTEXT_DROP': 0.1, 'HISTORY': 4, 'HIVIT_INPUT_NORM': True}, 'V04': {'ENABLED': False, 'REVISION': 'implicit_slot', 'C_MAX': 25, 'GROUP_COUNT': 2, 'SPECTRAL_DIM': 128, 'WINDOW_ATTN_DEPTH': 1, 'TARGET_AGGREGATION': True, 'DOMAIN_ADAPTER': True, 'VIT_DEPTH': 4, 'FROZEN_VIT': True, 'FROZEN_HIVIT': True, 'PROMPT_BLOCKS': [5, 12], 'REVERSE_PROMPT': True, 'SAM2_ROOT': '', 'SAM_VARIANT': 'tiny', 'SAM_CHECKPOINT': '', 'VIPT_CHECKPOINT': '/data/zhouyiqing/tmp/HyperDasspSMP/DaSSP-Net/pretrained_model/ViPT_all.tar', 'CONTEXT_DROP': 0.1, 'HISTORY': 3, 'HIVIT_INPUT_NORM': True, 'SCFA_ENABLED': False, 'SCFA_TYPE': 'spectral_query', 'SCFA_INNER_DIM': 64, 'SCFA_INIT_SCALE': 0.01, 'SAM_ENABLED': False}, 'V05': {'ENABLED': False, 'FUSION_MODE': 'weighted', 'LOCAL_REFINE': False, 'GROUP_TEMPORAL': True, 'TEMPLATE_CONDITION': True, 'QUERY_COUNT': 4, 'HISTORY': 3, 'SPECTRAL_MATCH': True, 'DIRECT_SAM_FUSION': False, 'CENTER_REG_MODE': 'predicted', 'MATCH_LOSS_WEIGHT': 0.0}, 'V051': {'ENABLED': False, 'GROUP_MODE': 'legacy_soft', 'CG_WEIGHT': 0.0, 'TEMPORAL_MODE': 'legacy_history', 'CROSS_GROUP_TEMPORAL': False, 'RELATIVE_SLOT_EMBED': False, 'MATCH_MODE': 'legacy_single', 'TEMPLATE_PART_QUERIES': 4, 'MATCH_LOSS_WEIGHT': 0.0, 'SAM_ADAPTER': 'legacy_scfa', 'BSSI_MODE': 'legacy', 'DECODER_MODE': 'legacy', 'USSTD_DIM': 256, 'USSTD_HEADS': 8}, 'V052': {'ENABLED': True, 'EXPERIMENT_STAGE': 'r0c', 'CENTER_REG_MODE': 'predicted', 'DENSE_SIZE_OFFSET_WEIGHT': 0.0, 'TEMPORAL_MODE': 'legacy_history', 'MATCH_MODE': 'legacy_single', 'MATCH_LOSS_WEIGHT': 0.0, 'TEMPLATE_PART_QUERIES': 4, 'CONTEXT_SIDE_FRACTION': 1.0}, 'V06': {'ENABLED': False, 'STAGE': 'p1_usstd', 'USSTD_DIM': 256, 'USSTD_DEPTH': 2, 'USSTD_HEADS': 8, 'CENTER_REG_MODE': 'gt_center', 'CG_WEIGHT': 1.0}, 'V061': {'ENABLED': False, 'USSTD_DIM': 256, 'USSTD_DEPTH': 6, 'USSTD_HEADS': 8, 'CENTER_REG_MODE': 'gt_center', 'CG_WEIGHT': 1.0, 'DECODER_MODE': 'progressive6', 'AGGREGATE_STAGES': True, 'CSTP_MODE': 'original', 'CSTP_SPATIAL_DEPTH': 1, 'CSTP_TEMPORAL_DEPTH': 1}, 'V07': {'ENABLED': False, 'USSTD_DIM': 256, 'USSTD_DEPTH': 6, 'USSTD_HEADS': 8, 'CENTER_REG_MODE': 'gt_center', 'CG_WEIGHT': 1.0, 'DECODER_MODE': 'progressive6', 'AGGREGATE_STAGES': True, 'CSTP_MODE': 'original', 'CSTP_SPATIAL_DEPTH': 1, 'CSTP_TEMPORAL_DEPTH': 1, 'BSSA_FFN_ZERO_INIT': False, 'BSSA_ADAPTER_DIM': 0, 'CSTP_STABLE_INIT': False, 'SPATIAL_ALIGNED_FUSION': False, 'DIRECT_BASE_RESIDUAL': False, 'ORDERED_BAND_IDENTITY': False, 'SPECTRAL_MATCH': False, 'TARGET_CONDITIONED_NSRA': False, 'SAM_OUTPUT_ADAPTATION': False, 'CROSSFRAME_BAND_IDENTITY': False}}
+
+
+TRAIN configuration: {'LR': 0.0001, 'WEIGHT_DECAY': 0.0001, 'EPOCH': 30, 'LR_DROP_EPOCH': 24, 'BATCH_SIZE': 4, 'NUM_WORKER': 4, 'OPTIMIZER': 'ADAMW', 'BACKBONE_MULTIPLIER': 0.1, 'GIOU_WEIGHT': 2.0, 'L1_WEIGHT': 5.0, 'FREEZE_LAYERS': [0], 'PRINT_INTERVAL': 50, 'VAL_EPOCH_INTERVAL': 10, 'GRAD_CLIP_NORM': 0.1, 'AMP': False, 'CE_START_EPOCH': 20, 'CE_WARM_EPOCH': 80, 'DROP_PATH_RATE': 0.1, 'SCHEDULER': {'TYPE': 'step', 'DECAY_RATE': 0.1}, 'SAVE_EVERY_EPOCH': True, 'TRAIN_ONLY': True}
+
+
+DATA configuration: {'SAMPLER_MODE': 'causal_sorted', 'MEAN': [0.485, 0.456, 0.406], 'STD': [0.229, 0.224, 0.225], 'MAX_SAMPLE_INTERVAL': 400, 'TRAIN': {'DATASETS_NAME': ['HOT2023_RedNIR', 'HOT2023_VIS', 'HOT2023_NIR'], 'DATASETS_RATIO': [1, 1, 1], 'SAMPLE_PER_EPOCH': 10000}, 'VAL': {'DATASETS_NAME': ['HOT2023_RedNIR', 'HOT2023_VIS', 'HOT2023_NIR'], 'DATASETS_RATIO': [1, 1, 1], 'SAMPLE_PER_EPOCH': 1000}, 'SEARCH': {'SIZE': 256, 'FACTOR': 4.0, 'CENTER_JITTER': 3.5, 'SCALE_JITTER': 0.5, 'NUMBER': 4}, 'TEMPLATE': {'NUMBER': 1, 'SIZE': 128, 'FACTOR': 2.0, 'CENTER_JITTER': 0, 'SCALE_JITTER': 0}, 'NATIVE_SCALE': 1023.0, 'ANNOTATION_SCALE': 1.0, 'V04_MANIFEST': '', 'V05_MANIFEST': 'docs/v05/hot2023_full_train_manifest.json', 'V051_MANIFEST': '', 'V07_MANIFEST': '', 'PROTOCOL': 'official_full_train'}
+
+
+TEST configuration: {'TEMPLATE_FACTOR': 2.0, 'TEMPLATE_SIZE': 128, 'SEARCH_FACTOR': 4.0, 'SEARCH_SIZE': 256, 'EPOCH': 30}
+
+
+sampler_mode causal_sorted
+v0.4 pretrained transfer: 393 AQATrack keys and 50 ViPT keys
+Learnable parameters are shown below.
+deep_scale
+tcsa.band_embed
+tcsa.group_queries
+tcsa.group_center_logits
+tcsa.center_shift.weight
+tcsa.center_shift.bias
+tcsa.enhanced_native.window_position
+tcsa.enhanced_native.adapter_scale
+tcsa.enhanced_native.patch.weight
+tcsa.enhanced_native.patch.bias
+tcsa.enhanced_native.norm.weight
+tcsa.enhanced_native.norm.bias
+tcsa.enhanced_native.window_blocks.0.norm1.weight
+tcsa.enhanced_native.window_blocks.0.norm1.bias
+tcsa.enhanced_native.window_blocks.0.attn.in_proj_weight
+tcsa.enhanced_native.window_blocks.0.attn.in_proj_bias
+tcsa.enhanced_native.window_blocks.0.attn.out_proj.weight
+tcsa.enhanced_native.window_blocks.0.attn.out_proj.bias
+tcsa.enhanced_native.window_blocks.0.norm2.weight
+tcsa.enhanced_native.window_blocks.0.norm2.bias
+tcsa.enhanced_native.window_blocks.0.ffn.0.weight
+tcsa.enhanced_native.window_blocks.0.ffn.0.bias
+tcsa.enhanced_native.window_blocks.0.ffn.2.weight
+tcsa.enhanced_native.window_blocks.0.ffn.2.bias
+tcsa.enhanced_native.domain_embed.weight
+tcsa.enhanced_native.score_feature.weight
+tcsa.enhanced_native.score_feature.bias
+tcsa.enhanced_native.score_query.weight
+tcsa.enhanced_native.score_domain.weight
+tcsa.enhanced_native.score_position.weight
+tcsa.enhanced_native.score_out.weight
+tcsa.enhanced_native.score_out.bias
+tcsa.enhanced_native.adapter_norm.weight
+tcsa.enhanced_native.adapter_norm.bias
+tcsa.enhanced_native.adapters.0.0.weight
+tcsa.enhanced_native.adapters.0.0.bias
+tcsa.enhanced_native.adapters.0.2.weight
+tcsa.enhanced_native.adapters.0.2.bias
+tcsa.enhanced_native.adapters.1.0.weight
+tcsa.enhanced_native.adapters.1.0.bias
+tcsa.enhanced_native.adapters.1.2.weight
+tcsa.enhanced_native.adapters.1.2.bias
+tcsa.enhanced_native.adapters.2.0.weight
+tcsa.enhanced_native.adapters.2.0.bias
+tcsa.enhanced_native.adapters.2.2.weight
+tcsa.enhanced_native.adapters.2.2.bias
+tcsa.implicit_condition.score.0.weight
+tcsa.implicit_condition.score.0.bias
+tcsa.implicit_condition.score.1.weight
+tcsa.implicit_condition.score.1.bias
+tcsa.implicit_condition.score.3.weight
+tcsa.implicit_condition.score.3.bias
+tcsa.implicit_condition.query_proj.0.weight
+tcsa.implicit_condition.query_proj.0.bias
+tcsa.implicit_condition.query_proj.1.weight
+tcsa.implicit_condition.query_proj.1.bias
+tcsa.implicit_condition.query_proj.3.weight
+tcsa.implicit_condition.query_proj.3.bias
+spectral_vit.pos_embed_z
+spectral_vit.pos_embed_x
+spectral_vit.input_map.0.weight
+spectral_vit.input_map.0.bias
+spectral_vit.input_map.1.weight
+spectral_vit.input_map.1.bias
+spectral_vit.input_map.2.weight
+spectral_vit.input_map.2.bias
+spectral_vit.norm.weight
+spectral_vit.norm.bias
+vit_to_native.0.weight
+vit_to_native.0.bias
+vit_to_native.1.weight
+vit_to_native.1.bias
+prompts.0.alpha
+prompts.0.beta
+prompts.0.track_norm.weight
+prompts.0.track_norm.bias
+prompts.0.spectral_norm.weight
+prompts.0.spectral_norm.bias
+prompts.0.vit_norm.weight
+prompts.0.vit_norm.bias
+prompts.0.q.weight
+prompts.0.q.bias
+prompts.0.k.weight
+prompts.0.k.bias
+prompts.0.v.weight
+prompts.0.v.bias
+prompts.0.out.weight
+prompts.0.out.bias
+prompts.0.reverse_q.weight
+prompts.0.reverse_q.bias
+prompts.0.reverse_k.weight
+prompts.0.reverse_k.bias
+prompts.0.reverse_v.weight
+prompts.0.reverse_v.bias
+prompts.0.reverse_out.weight
+prompts.0.reverse_out.bias
+prompts.1.alpha
+prompts.1.beta
+prompts.1.track_norm.weight
+prompts.1.track_norm.bias
+prompts.1.spectral_norm.weight
+prompts.1.spectral_norm.bias
+prompts.1.vit_norm.weight
+prompts.1.vit_norm.bias
+prompts.1.q.weight
+prompts.1.q.bias
+prompts.1.k.weight
+prompts.1.k.bias
+prompts.1.v.weight
+prompts.1.v.bias
+prompts.1.out.weight
+prompts.1.out.bias
+prompts.1.reverse_q.weight
+prompts.1.reverse_q.bias
+prompts.1.reverse_k.weight
+prompts.1.reverse_k.bias
+prompts.1.reverse_v.weight
+prompts.1.reverse_v.bias
+prompts.1.reverse_out.weight
+prompts.1.reverse_out.bias
+group_fusion.residual_scale
+group_fusion.track_norm.weight
+group_fusion.track_norm.bias
+group_fusion.track.weight
+group_fusion.track.bias
+group_fusion.spectral.weight
+group_fusion.spectral.bias
+group_fusion.query.weight
+group_fusion.query.bias
+group_fusion.score.weight
+group_fusion.score.bias
+group_fusion.residual.weight
+group_fusion.residual.bias
+query_temporal.encoder.beta_raw
+query_temporal.encoder.visual_query.weight
+query_temporal.encoder.q.weight
+query_temporal.encoder.q.bias
+query_temporal.encoder.k.weight
+query_temporal.encoder.k.bias
+query_temporal.encoder.v.weight
+query_temporal.encoder.v.bias
+query_temporal.encoder.vs.weight
+query_temporal.encoder.vs.bias
+query_temporal.encoder.spectral_query.weight
+query_temporal.encoder.q_spec.weight
+query_temporal.encoder.q_spec.bias
+query_temporal.encoder.k_spec.weight
+query_temporal.encoder.k_spec.bias
+query_temporal.attention.gamma
+query_temporal.attention.alpha
+query_temporal.attention.ffn_scale
+query_temporal.attention.q.weight
+query_temporal.attention.q.bias
+query_temporal.attention.k.weight
+query_temporal.attention.k.bias
+query_temporal.attention.v.weight
+query_temporal.attention.v.bias
+query_temporal.attention.out.weight
+query_temporal.attention.out.bias
+query_temporal.attention.qs.weight
+query_temporal.attention.qs.bias
+query_temporal.attention.ks.weight
+query_temporal.attention.ks.bias
+query_temporal.attention.norm.weight
+query_temporal.attention.norm.bias
+query_temporal.attention.ffn.0.weight
+query_temporal.attention.ffn.0.bias
+query_temporal.attention.ffn.2.weight
+query_temporal.attention.ffn.2.bias
+head.predictor.conv1_ctr.0.weight
+head.predictor.conv1_ctr.0.bias
+head.predictor.conv1_ctr.1.weight
+head.predictor.conv1_ctr.1.bias
+head.predictor.conv2_ctr.0.weight
+head.predictor.conv2_ctr.0.bias
+head.predictor.conv2_ctr.1.weight
+head.predictor.conv2_ctr.1.bias
+head.predictor.conv3_ctr.0.weight
+head.predictor.conv3_ctr.0.bias
+head.predictor.conv3_ctr.1.weight
+head.predictor.conv3_ctr.1.bias
+head.predictor.conv4_ctr.0.weight
+head.predictor.conv4_ctr.0.bias
+head.predictor.conv4_ctr.1.weight
+head.predictor.conv4_ctr.1.bias
+head.predictor.conv5_ctr.weight
+head.predictor.conv5_ctr.bias
+head.predictor.conv1_offset.0.weight
+head.predictor.conv1_offset.0.bias
+head.predictor.conv1_offset.1.weight
+head.predictor.conv1_offset.1.bias
+head.predictor.conv2_offset.0.weight
+head.predictor.conv2_offset.0.bias
+head.predictor.conv2_offset.1.weight
+head.predictor.conv2_offset.1.bias
+head.predictor.conv3_offset.0.weight
+head.predictor.conv3_offset.0.bias
+head.predictor.conv3_offset.1.weight
+head.predictor.conv3_offset.1.bias
+head.predictor.conv4_offset.0.weight
+head.predictor.conv4_offset.0.bias
+head.predictor.conv4_offset.1.weight
+head.predictor.conv4_offset.1.bias
+head.predictor.conv5_offset.weight
+head.predictor.conv5_offset.bias
+head.predictor.conv1_size.0.weight
+head.predictor.conv1_size.0.bias
+head.predictor.conv1_size.1.weight
+head.predictor.conv1_size.1.bias
+head.predictor.conv2_size.0.weight
+head.predictor.conv2_size.0.bias
+head.predictor.conv2_size.1.weight
+head.predictor.conv2_size.1.bias
+head.predictor.conv3_size.0.weight
+head.predictor.conv3_size.0.bias
+head.predictor.conv3_size.1.weight
+head.predictor.conv3_size.1.bias
+head.predictor.conv4_size.0.weight
+head.predictor.conv4_size.0.bias
+head.predictor.conv4_size.1.weight
+head.predictor.conv4_size.1.bias
+head.predictor.conv5_size.weight
+head.predictor.conv5_size.bias
+template_group_gate.eta
+template_group_gate.visual.weight
+template_group_gate.visual.bias
+template_group_gate.spectral.weight
+template_group_gate.spectral.bias
+template_group_gate.condition.weight
+template_group_gate.condition.bias
+template_group_gate.group.weight
+template_group_gate.gate.0.weight
+template_group_gate.gate.0.bias
+template_group_gate.gate.2.weight
+template_group_gate.gate.2.bias
+template_group_gate.delta.weight
+template_group_gate.delta.bias
+group_decoder.encoder.beta_raw
+group_decoder.encoder.visual_query.weight
+group_decoder.encoder.spectral_query.weight
+group_decoder.encoder.group_visual.weight
+group_decoder.encoder.group_spectral.weight
+group_decoder.encoder.template_visual.weight
+group_decoder.encoder.template_visual.bias
+group_decoder.encoder.template_spectral.weight
+group_decoder.encoder.template_spectral.bias
+group_decoder.encoder.qv.weight
+group_decoder.encoder.qv.bias
+group_decoder.encoder.kv.weight
+group_decoder.encoder.kv.bias
+group_decoder.encoder.vv.weight
+group_decoder.encoder.vv.bias
+group_decoder.encoder.qs.weight
+group_decoder.encoder.qs.bias
+group_decoder.encoder.ks.weight
+group_decoder.encoder.ks.bias
+group_decoder.encoder.vs.weight
+group_decoder.encoder.vs.bias
+group_decoder.attention.gamma
+group_decoder.attention.alpha
+group_decoder.attention.ffn_scale
+group_decoder.attention.q.weight
+group_decoder.attention.q.bias
+group_decoder.attention.k.weight
+group_decoder.attention.k.bias
+group_decoder.attention.v.weight
+group_decoder.attention.v.bias
+group_decoder.attention.out.weight
+group_decoder.attention.out.bias
+group_decoder.attention.qs.weight
+group_decoder.attention.qs.bias
+group_decoder.attention.ks.weight
+group_decoder.attention.ks.bias
+group_decoder.attention.norm.weight
+group_decoder.attention.norm.bias
+group_decoder.attention.ffn.0.weight
+group_decoder.attention.ffn.0.bias
+group_decoder.attention.ffn.2.weight
+group_decoder.attention.ffn.2.bias
+late_fusion.eta
+late_fusion.group_norm.weight
+late_fusion.group_norm.bias
+late_fusion.spectral_norm.weight
+late_fusion.spectral_norm.bias
+late_fusion.spectral_project.weight
+late_fusion.spectral_project.bias
+late_fusion.gate.0.weight
+late_fusion.gate.0.bias
+late_fusion.gate.2.weight
+late_fusion.gate.2.bias
+late_fusion.project.0.weight
+late_fusion.project.0.bias
+late_fusion.project.2.weight
+late_fusion.project.2.bias
+spectral_matcher.eta
+spectral_matcher.template_score.0.weight
+spectral_matcher.template_score.0.bias
+spectral_matcher.template_score.1.weight
+spectral_matcher.template_score.1.bias
+spectral_matcher.template_score.3.weight
+spectral_matcher.template_score.3.bias
+spectral_matcher.shared_project.weight
+spectral_matcher.shared_project.bias
+spectral_matcher.output.weight
+spectral_matcher.output.bias
+checkpoints will be saved to /data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/checkpoints
+Training with multiple GPUs. checkpoints directory doesn't exist. Create checkpoints directory
+No matching checkpoint file found
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:87: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  storage = batch[0].storage()._new_shared(numel)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1638400], which does not match the required output shape [1, 4, 25, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [1, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [65536], which does not match the required output shape [1, 4, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:87: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  storage = batch[0].storage()._new_shared(numel)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1638400], which does not match the required output shape [1, 4, 25, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [1, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [65536], which does not match the required output shape [1, 4, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [26214400], which does not match the required output shape [4, 4, 25, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [64], which does not match the required output shape [4, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1048576], which does not match the required output shape [4, 4, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [4], which does not match the required output shape [1, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [100], which does not match the required output shape [1, 4, 25]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:87: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  storage = batch[0].storage()._new_shared(numel)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1638400], which does not match the required output shape [1, 4, 25, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [1, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [65536], which does not match the required output shape [1, 4, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [26214400], which does not match the required output shape [4, 4, 25, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [64], which does not match the required output shape [4, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1048576], which does not match the required output shape [4, 4, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [4], which does not match the required output shape [1, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [100], which does not match the required output shape [1, 4, 25]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [26214400], which does not match the required output shape [4, 4, 25, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [64], which does not match the required output shape [4, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1048576], which does not match the required output shape [4, 4, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [4], which does not match the required output shape [1, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [100], which does not match the required output shape [1, 4, 25]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:87: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  storage = batch[0].storage()._new_shared(numel)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1638400], which does not match the required output shape [1, 4, 25, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [1, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [65536], which does not match the required output shape [1, 4, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [26214400], which does not match the required output shape [4, 4, 25, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [64], which does not match the required output shape [4, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1048576], which does not match the required output shape [4, 4, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [4], which does not match the required output shape [1, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [100], which does not match the required output shape [1, 4, 25]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+[train: 1, 50 / 2500] FPS: 5.3 (2.9)  ,  DataTime: 0.383 (0.034)  ,  ForwardTime: 0.344  ,  TotalTime: 0.762  ,  Loss/total: 1.50204  ,  Loss/giou: 0.34266  ,  Loss/l1: 0.04081  ,  Loss/location: 0.61264  ,  IoU: 0.69427
+[train: 1, 100 / 2500] FPS: 5.3 (5.2)  ,  DataTime: 0.382 (0.032)  ,  ForwardTime: 0.337  ,  TotalTime: 0.751  ,  Loss/total: 1.50740  ,  Loss/giou: 0.34501  ,  Loss/l1: 0.03892  ,  Loss/location: 0.62277  ,  IoU: 0.69134
+[train: 1, 150 / 2500] FPS: 5.3 (11.7)  ,  DataTime: 0.382 (0.032)  ,  ForwardTime: 0.335  ,  TotalTime: 0.748  ,  Loss/total: 1.44109  ,  Loss/giou: 0.32706  ,  Loss/l1: 0.03653  ,  Loss/location: 0.60430  ,  IoU: 0.70669
+[train: 1, 200 / 2500] FPS: 5.6 (11.1)  ,  DataTime: 0.354 (0.031)  ,  ForwardTime: 0.334  ,  TotalTime: 0.719  ,  Loss/total: 1.43627  ,  Loss/giou: 0.32704  ,  Loss/l1: 0.03675  ,  Loss/location: 0.59844  ,  IoU: 0.70650
+[train: 1, 250 / 2500] FPS: 5.9 (10.5)  ,  DataTime: 0.315 (0.031)  ,  ForwardTime: 0.336  ,  TotalTime: 0.682  ,  Loss/total: 1.43044  ,  Loss/giou: 0.32715  ,  Loss/l1: 0.03657  ,  Loss/location: 0.59326  ,  IoU: 0.70684
+[train: 1, 300 / 2500] FPS: 5.7 (2.2)  ,  DataTime: 0.335 (0.031)  ,  ForwardTime: 0.334  ,  TotalTime: 0.699  ,  Loss/total: 1.46730  ,  Loss/giou: 0.33540  ,  Loss/l1: 0.03841  ,  Loss/location: 0.60443  ,  IoU: 0.70107
+[train: 1, 350 / 2500] FPS: 5.9 (11.1)  ,  DataTime: 0.314 (0.031)  ,  ForwardTime: 0.332  ,  TotalTime: 0.676  ,  Loss/total: 1.45919  ,  Loss/giou: 0.33381  ,  Loss/l1: 0.03840  ,  Loss/location: 0.59958  ,  IoU: 0.70248
+[train: 1, 400 / 2500] FPS: 6.1 (10.1)  ,  DataTime: 0.298 (0.030)  ,  ForwardTime: 0.331  ,  TotalTime: 0.660  ,  Loss/total: 1.44784  ,  Loss/giou: 0.33154  ,  Loss/l1: 0.03803  ,  Loss/location: 0.59463  ,  IoU: 0.70419
+[train: 1, 450 / 2500] FPS: 6.2 (5.4)  ,  DataTime: 0.285 (0.030)  ,  ForwardTime: 0.331  ,  TotalTime: 0.646  ,  Loss/total: 1.43954  ,  Loss/giou: 0.33039  ,  Loss/l1: 0.03789  ,  Loss/location: 0.58931  ,  IoU: 0.70520
+[train: 1, 500 / 2500] FPS: 6.3 (7.2)  ,  DataTime: 0.271 (0.030)  ,  ForwardTime: 0.331  ,  TotalTime: 0.632  ,  Loss/total: 1.43739  ,  Loss/giou: 0.32976  ,  Loss/l1: 0.03787  ,  Loss/location: 0.58852  ,  IoU: 0.70547
+[train: 1, 550 / 2500] FPS: 6.5 (10.3)  ,  DataTime: 0.253 (0.030)  ,  ForwardTime: 0.331  ,  TotalTime: 0.614  ,  Loss/total: 1.43345  ,  Loss/giou: 0.32831  ,  Loss/l1: 0.03765  ,  Loss/location: 0.58856  ,  IoU: 0.70658
+[train: 1, 600 / 2500] FPS: 6.7 (11.4)  ,  DataTime: 0.240 (0.030)  ,  ForwardTime: 0.331  ,  TotalTime: 0.601  ,  Loss/total: 1.43506  ,  Loss/giou: 0.32951  ,  Loss/l1: 0.03789  ,  Loss/location: 0.58658  ,  IoU: 0.70562
+[train: 1, 650 / 2500] FPS: 6.8 (10.0)  ,  DataTime: 0.225 (0.030)  ,  ForwardTime: 0.331  ,  TotalTime: 0.586  ,  Loss/total: 1.44028  ,  Loss/giou: 0.33084  ,  Loss/l1: 0.03805  ,  Loss/location: 0.58833  ,  IoU: 0.70452
+[train: 1, 700 / 2500] FPS: 7.0 (10.8)  ,  DataTime: 0.213 (0.030)  ,  ForwardTime: 0.331  ,  TotalTime: 0.574  ,  Loss/total: 1.43177  ,  Loss/giou: 0.32908  ,  Loss/l1: 0.03775  ,  Loss/location: 0.58484  ,  IoU: 0.70582
+[train: 1, 750 / 2500] FPS: 7.1 (11.2)  ,  DataTime: 0.201 (0.030)  ,  ForwardTime: 0.331  ,  TotalTime: 0.562  ,  Loss/total: 1.42346  ,  Loss/giou: 0.32743  ,  Loss/l1: 0.03748  ,  Loss/location: 0.58122  ,  IoU: 0.70721
+[train: 1, 800 / 2500] FPS: 7.3 (10.2)  ,  DataTime: 0.190 (0.030)  ,  ForwardTime: 0.331  ,  TotalTime: 0.552  ,  Loss/total: 1.43236  ,  Loss/giou: 0.32905  ,  Loss/l1: 0.03780  ,  Loss/location: 0.58528  ,  IoU: 0.70589
+[train: 1, 850 / 2500] FPS: 7.4 (9.7)  ,  DataTime: 0.181 (0.030)  ,  ForwardTime: 0.331  ,  TotalTime: 0.542  ,  Loss/total: 1.42720  ,  Loss/giou: 0.32794  ,  Loss/l1: 0.03764  ,  Loss/location: 0.58313  ,  IoU: 0.70665
+[train: 1, 900 / 2500] FPS: 7.5 (10.2)  ,  DataTime: 0.173 (0.031)  ,  ForwardTime: 0.331  ,  TotalTime: 0.535  ,  Loss/total: 1.42912  ,  Loss/giou: 0.32853  ,  Loss/l1: 0.03779  ,  Loss/location: 0.58312  ,  IoU: 0.70623
+[train: 1, 950 / 2500] FPS: 7.6 (10.5)  ,  DataTime: 0.165 (0.031)  ,  ForwardTime: 0.331  ,  TotalTime: 0.527  ,  Loss/total: 1.42188  ,  Loss/giou: 0.32688  ,  Loss/l1: 0.03746  ,  Loss/location: 0.58081  ,  IoU: 0.70740
+[train: 1, 1000 / 2500] FPS: 7.7 (11.2)  ,  DataTime: 0.158 (0.030)  ,  ForwardTime: 0.332  ,  TotalTime: 0.520  ,  Loss/total: 1.41815  ,  Loss/giou: 0.32639  ,  Loss/l1: 0.03736  ,  Loss/location: 0.57855  ,  IoU: 0.70782
+[train: 1, 1050 / 2500] FPS: 7.8 (10.5)  ,  DataTime: 0.152 (0.030)  ,  ForwardTime: 0.332  ,  TotalTime: 0.514  ,  Loss/total: 1.41731  ,  Loss/giou: 0.32635  ,  Loss/l1: 0.03738  ,  Loss/location: 0.57770  ,  IoU: 0.70795
+[train: 1, 1100 / 2500] FPS: 7.9 (11.2)  ,  DataTime: 0.148 (0.030)  ,  ForwardTime: 0.332  ,  TotalTime: 0.509  ,  Loss/total: 1.41703  ,  Loss/giou: 0.32650  ,  Loss/l1: 0.03741  ,  Loss/location: 0.57695  ,  IoU: 0.70790
+[train: 1, 1150 / 2500] FPS: 7.9 (10.8)  ,  DataTime: 0.143 (0.029)  ,  ForwardTime: 0.331  ,  TotalTime: 0.504  ,  Loss/total: 1.41903  ,  Loss/giou: 0.32675  ,  Loss/l1: 0.03750  ,  Loss/location: 0.57805  ,  IoU: 0.70774
+[train: 1, 1200 / 2500] FPS: 8.0 (11.4)  ,  DataTime: 0.138 (0.029)  ,  ForwardTime: 0.331  ,  TotalTime: 0.499  ,  Loss/total: 1.41428  ,  Loss/giou: 0.32559  ,  Loss/l1: 0.03725  ,  Loss/location: 0.57687  ,  IoU: 0.70866
+[train: 1, 1250 / 2500] FPS: 8.1 (11.2)  ,  DataTime: 0.133 (0.029)  ,  ForwardTime: 0.331  ,  TotalTime: 0.494  ,  Loss/total: 1.41017  ,  Loss/giou: 0.32476  ,  Loss/l1: 0.03719  ,  Loss/location: 0.57473  ,  IoU: 0.70930
+[train: 1, 1300 / 2500] FPS: 8.2 (9.7)  ,  DataTime: 0.129 (0.029)  ,  ForwardTime: 0.332  ,  TotalTime: 0.490  ,  Loss/total: 1.40388  ,  Loss/giou: 0.32343  ,  Loss/l1: 0.03694  ,  Loss/location: 0.57235  ,  IoU: 0.71033
+[train: 1, 1350 / 2500] FPS: 8.2 (10.9)  ,  DataTime: 0.125 (0.029)  ,  ForwardTime: 0.332  ,  TotalTime: 0.486  ,  Loss/total: 1.40080  ,  Loss/giou: 0.32295  ,  Loss/l1: 0.03689  ,  Loss/location: 0.57045  ,  IoU: 0.71080
+[train: 1, 1400 / 2500] FPS: 8.3 (10.2)  ,  DataTime: 0.123 (0.029)  ,  ForwardTime: 0.332  ,  TotalTime: 0.484  ,  Loss/total: 1.39237  ,  Loss/giou: 0.32105  ,  Loss/l1: 0.03663  ,  Loss/location: 0.56711  ,  IoU: 0.71229
+[train: 1, 1450 / 2500] FPS: 8.3 (10.4)  ,  DataTime: 0.119 (0.029)  ,  ForwardTime: 0.333  ,  TotalTime: 0.481  ,  Loss/total: 1.38922  ,  Loss/giou: 0.32042  ,  Loss/l1: 0.03648  ,  Loss/location: 0.56597  ,  IoU: 0.71283
+[train: 1, 1500 / 2500] FPS: 8.4 (10.2)  ,  DataTime: 0.116 (0.028)  ,  ForwardTime: 0.334  ,  TotalTime: 0.478  ,  Loss/total: 1.38683  ,  Loss/giou: 0.31991  ,  Loss/l1: 0.03634  ,  Loss/location: 0.56533  ,  IoU: 0.71322
+[train: 1, 1550 / 2500] FPS: 8.4 (11.0)  ,  DataTime: 0.113 (0.028)  ,  ForwardTime: 0.334  ,  TotalTime: 0.475  ,  Loss/total: 1.38676  ,  Loss/giou: 0.31988  ,  Loss/l1: 0.03633  ,  Loss/location: 0.56533  ,  IoU: 0.71330
+[train: 1, 1600 / 2500] FPS: 8.5 (10.5)  ,  DataTime: 0.111 (0.028)  ,  ForwardTime: 0.334  ,  TotalTime: 0.473  ,  Loss/total: 1.38126  ,  Loss/giou: 0.31874  ,  Loss/l1: 0.03611  ,  Loss/location: 0.56325  ,  IoU: 0.71415
+[train: 1, 1650 / 2500] FPS: 8.5 (10.6)  ,  DataTime: 0.108 (0.028)  ,  ForwardTime: 0.334  ,  TotalTime: 0.470  ,  Loss/total: 1.38135  ,  Loss/giou: 0.31887  ,  Loss/l1: 0.03610  ,  Loss/location: 0.56310  ,  IoU: 0.71402
+[train: 1, 1700 / 2500] FPS: 8.6 (10.6)  ,  DataTime: 0.106 (0.028)  ,  ForwardTime: 0.334  ,  TotalTime: 0.467  ,  Loss/total: 1.38151  ,  Loss/giou: 0.31915  ,  Loss/l1: 0.03615  ,  Loss/location: 0.56249  ,  IoU: 0.71379
+[train: 1, 1750 / 2500] FPS: 8.6 (10.3)  ,  DataTime: 0.103 (0.028)  ,  ForwardTime: 0.333  ,  TotalTime: 0.464  ,  Loss/total: 1.37941  ,  Loss/giou: 0.31883  ,  Loss/l1: 0.03608  ,  Loss/location: 0.56134  ,  IoU: 0.71407
+[train: 1, 1800 / 2500] FPS: 8.7 (10.8)  ,  DataTime: 0.101 (0.027)  ,  ForwardTime: 0.333  ,  TotalTime: 0.461  ,  Loss/total: 1.37593  ,  Loss/giou: 0.31815  ,  Loss/l1: 0.03593  ,  Loss/location: 0.55998  ,  IoU: 0.71452
+[train: 1, 1850 / 2500] FPS: 8.7 (10.2)  ,  DataTime: 0.099 (0.027)  ,  ForwardTime: 0.333  ,  TotalTime: 0.459  ,  Loss/total: 1.37471  ,  Loss/giou: 0.31801  ,  Loss/l1: 0.03591  ,  Loss/location: 0.55916  ,  IoU: 0.71466
+[train: 1, 1900 / 2500] FPS: 8.8 (10.1)  ,  DataTime: 0.097 (0.027)  ,  ForwardTime: 0.333  ,  TotalTime: 0.457  ,  Loss/total: 1.37322  ,  Loss/giou: 0.31766  ,  Loss/l1: 0.03586  ,  Loss/location: 0.55861  ,  IoU: 0.71484
+[train: 1, 1950 / 2500] FPS: 8.8 (11.0)  ,  DataTime: 0.095 (0.027)  ,  ForwardTime: 0.333  ,  TotalTime: 0.455  ,  Loss/total: 1.36860  ,  Loss/giou: 0.31637  ,  Loss/l1: 0.03567  ,  Loss/location: 0.55752  ,  IoU: 0.71586
+[train: 1, 2000 / 2500] FPS: 8.8 (10.5)  ,  DataTime: 0.093 (0.027)  ,  ForwardTime: 0.333  ,  TotalTime: 0.453  ,  Loss/total: 1.36673  ,  Loss/giou: 0.31602  ,  Loss/l1: 0.03561  ,  Loss/location: 0.55665  ,  IoU: 0.71614
+[train: 1, 2050 / 2500] FPS: 8.9 (9.7)  ,  DataTime: 0.091 (0.027)  ,  ForwardTime: 0.333  ,  TotalTime: 0.452  ,  Loss/total: 1.36469  ,  Loss/giou: 0.31551  ,  Loss/l1: 0.03554  ,  Loss/location: 0.55597  ,  IoU: 0.71656
+[train: 1, 2100 / 2500] FPS: 8.9 (11.2)  ,  DataTime: 0.090 (0.027)  ,  ForwardTime: 0.333  ,  TotalTime: 0.450  ,  Loss/total: 1.36403  ,  Loss/giou: 0.31541  ,  Loss/l1: 0.03555  ,  Loss/location: 0.55549  ,  IoU: 0.71664
+[train: 1, 2150 / 2500] FPS: 8.9 (12.0)  ,  DataTime: 0.088 (0.027)  ,  ForwardTime: 0.333  ,  TotalTime: 0.448  ,  Loss/total: 1.36155  ,  Loss/giou: 0.31482  ,  Loss/l1: 0.03544  ,  Loss/location: 0.55473  ,  IoU: 0.71706
+[train: 1, 2200 / 2500] FPS: 9.0 (11.2)  ,  DataTime: 0.087 (0.026)  ,  ForwardTime: 0.333  ,  TotalTime: 0.447  ,  Loss/total: 1.36063  ,  Loss/giou: 0.31464  ,  Loss/l1: 0.03543  ,  Loss/location: 0.55418  ,  IoU: 0.71718
+[train: 1, 2250 / 2500] FPS: 9.0 (10.3)  ,  DataTime: 0.085 (0.026)  ,  ForwardTime: 0.333  ,  TotalTime: 0.445  ,  Loss/total: 1.35655  ,  Loss/giou: 0.31377  ,  Loss/l1: 0.03532  ,  Loss/location: 0.55239  ,  IoU: 0.71790
+[train: 1, 2300 / 2500] FPS: 9.0 (10.0)  ,  DataTime: 0.084 (0.026)  ,  ForwardTime: 0.333  ,  TotalTime: 0.443  ,  Loss/total: 1.35338  ,  Loss/giou: 0.31314  ,  Loss/l1: 0.03520  ,  Loss/location: 0.55111  ,  IoU: 0.71833
+[train: 1, 2350 / 2500] FPS: 9.0 (10.2)  ,  DataTime: 0.083 (0.026)  ,  ForwardTime: 0.333  ,  TotalTime: 0.442  ,  Loss/total: 1.35067  ,  Loss/giou: 0.31246  ,  Loss/l1: 0.03508  ,  Loss/location: 0.55036  ,  IoU: 0.71888
+[train: 1, 2400 / 2500] FPS: 9.1 (11.8)  ,  DataTime: 0.081 (0.026)  ,  ForwardTime: 0.333  ,  TotalTime: 0.440  ,  Loss/total: 1.34762  ,  Loss/giou: 0.31188  ,  Loss/l1: 0.03497  ,  Loss/location: 0.54900  ,  IoU: 0.71932
+[train: 1, 2450 / 2500] FPS: 9.1 (10.6)  ,  DataTime: 0.080 (0.026)  ,  ForwardTime: 0.333  ,  TotalTime: 0.439  ,  Loss/total: 1.34680  ,  Loss/giou: 0.31177  ,  Loss/l1: 0.03491  ,  Loss/location: 0.54874  ,  IoU: 0.71936
+[train: 1, 2500 / 2500] FPS: 9.1 (10.9)  ,  DataTime: 0.079 (0.026)  ,  ForwardTime: 0.332  ,  TotalTime: 0.437  ,  Loss/total: 1.34598  ,  Loss/giou: 0.31167  ,  Loss/l1: 0.03488  ,  Loss/location: 0.54821  ,  IoU: 0.71937
+Epoch Time: 0:18:13.539614
+Avg Data Time: 0.07912
+Avg GPU Trans Time: 0.02591
+Avg Forward Time: 0.33239
+/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/checkpoints/train/sst_samtrack/v052_r0c_no_sam_hot2023_full_b4
+directory doesn't exist. creating...
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:87: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  storage = batch[0].storage()._new_shared(numel)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1638400], which does not match the required output shape [1, 4, 25, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [1, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [65536], which does not match the required output shape [1, 4, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:87: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  storage = batch[0].storage()._new_shared(numel)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1638400], which does not match the required output shape [1, 4, 25, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [1, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [65536], which does not match the required output shape [1, 4, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:87: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  storage = batch[0].storage()._new_shared(numel)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1638400], which does not match the required output shape [1, 4, 25, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [1, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [65536], which does not match the required output shape [1, 4, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [26214400], which does not match the required output shape [4, 4, 25, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [64], which does not match the required output shape [4, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1048576], which does not match the required output shape [4, 4, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [4], which does not match the required output shape [1, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1…224654 tokens truncated…rnally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [65536], which does not match the required output shape [1, 4, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1048576], which does not match the required output shape [4, 4, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [4], which does not match the required output shape [1, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [100], which does not match the required output shape [1, 4, 25]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [26214400], which does not match the required output shape [4, 4, 25, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [64], which does not match the required output shape [4, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1048576], which does not match the required output shape [4, 4, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [4], which does not match the required output shape [1, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [100], which does not match the required output shape [1, 4, 25]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [26214400], which does not match the required output shape [4, 4, 25, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [64], which does not match the required output shape [4, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1048576], which does not match the required output shape [4, 4, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [4], which does not match the required output shape [1, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [100], which does not match the required output shape [1, 4, 25]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:87: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  storage = batch[0].storage()._new_shared(numel)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1638400], which does not match the required output shape [1, 4, 25, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [1, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [65536], which does not match the required output shape [1, 4, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [26214400], which does not match the required output shape [4, 4, 25, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [64], which does not match the required output shape [4, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1048576], which does not match the required output shape [4, 4, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [4], which does not match the required output shape [1, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [100], which does not match the required output shape [1, 4, 25]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+[train: 29, 50 / 2500] FPS: 9.5 (10.4)  ,  DataTime: 0.051 (0.024)  ,  ForwardTime: 0.345  ,  TotalTime: 0.421  ,  Loss/total: 0.60471  ,  Loss/giou: 0.14651  ,  Loss/l1: 0.01137  ,  Loss/location: 0.25484  ,  IoU: 0.85891
+[train: 29, 100 / 2500] FPS: 9.8 (10.3)  ,  DataTime: 0.037 (0.024)  ,  ForwardTime: 0.348  ,  TotalTime: 0.410  ,  Loss/total: 0.61174  ,  Loss/giou: 0.14699  ,  Loss/l1: 0.01161  ,  Loss/location: 0.25968  ,  IoU: 0.85868
+[train: 29, 150 / 2500] FPS: 9.8 (10.0)  ,  DataTime: 0.034 (0.027)  ,  ForwardTime: 0.349  ,  TotalTime: 0.409  ,  Loss/total: 0.62787  ,  Loss/giou: 0.14836  ,  Loss/l1: 0.01194  ,  Loss/location: 0.27146  ,  IoU: 0.85728
+[train: 29, 200 / 2500] FPS: 9.8 (9.9)  ,  DataTime: 0.031 (0.029)  ,  ForwardTime: 0.348  ,  TotalTime: 0.408  ,  Loss/total: 0.62533  ,  Loss/giou: 0.14777  ,  Loss/l1: 0.01160  ,  Loss/location: 0.27176  ,  IoU: 0.85744
+[train: 29, 250 / 2500] FPS: 9.8 (9.8)  ,  DataTime: 0.030 (0.030)  ,  ForwardTime: 0.347  ,  TotalTime: 0.407  ,  Loss/total: 0.61869  ,  Loss/giou: 0.14747  ,  Loss/l1: 0.01158  ,  Loss/location: 0.26585  ,  IoU: 0.85782
+[train: 29, 300 / 2500] FPS: 9.8 (9.6)  ,  DataTime: 0.029 (0.031)  ,  ForwardTime: 0.346  ,  TotalTime: 0.406  ,  Loss/total: 0.62177  ,  Loss/giou: 0.14867  ,  Loss/l1: 0.01180  ,  Loss/location: 0.26547  ,  IoU: 0.85677
+[train: 29, 350 / 2500] FPS: 9.9 (9.9)  ,  DataTime: 0.028 (0.032)  ,  ForwardTime: 0.345  ,  TotalTime: 0.406  ,  Loss/total: 0.62077  ,  Loss/giou: 0.14817  ,  Loss/l1: 0.01163  ,  Loss/location: 0.26629  ,  IoU: 0.85706
+[train: 29, 400 / 2500] FPS: 9.9 (9.5)  ,  DataTime: 0.028 (0.033)  ,  ForwardTime: 0.345  ,  TotalTime: 0.406  ,  Loss/total: 0.62670  ,  Loss/giou: 0.14949  ,  Loss/l1: 0.01184  ,  Loss/location: 0.26851  ,  IoU: 0.85588
+[train: 29, 450 / 2500] FPS: 9.9 (10.1)  ,  DataTime: 0.028 (0.033)  ,  ForwardTime: 0.345  ,  TotalTime: 0.405  ,  Loss/total: 0.63080  ,  Loss/giou: 0.15033  ,  Loss/l1: 0.01190  ,  Loss/location: 0.27063  ,  IoU: 0.85502
+[train: 29, 500 / 2500] FPS: 9.9 (9.7)  ,  DataTime: 0.027 (0.033)  ,  ForwardTime: 0.345  ,  TotalTime: 0.405  ,  Loss/total: 0.62752  ,  Loss/giou: 0.15020  ,  Loss/l1: 0.01196  ,  Loss/location: 0.26733  ,  IoU: 0.85552
+[train: 29, 550 / 2500] FPS: 9.9 (9.7)  ,  DataTime: 0.027 (0.033)  ,  ForwardTime: 0.345  ,  TotalTime: 0.405  ,  Loss/total: 0.62371  ,  Loss/giou: 0.14949  ,  Loss/l1: 0.01190  ,  Loss/location: 0.26522  ,  IoU: 0.85614
+[train: 29, 600 / 2500] FPS: 9.9 (9.9)  ,  DataTime: 0.027 (0.034)  ,  ForwardTime: 0.345  ,  TotalTime: 0.405  ,  Loss/total: 0.62816  ,  Loss/giou: 0.15042  ,  Loss/l1: 0.01209  ,  Loss/location: 0.26685  ,  IoU: 0.85553
+[train: 29, 650 / 2500] FPS: 9.9 (10.0)  ,  DataTime: 0.027 (0.034)  ,  ForwardTime: 0.345  ,  TotalTime: 0.405  ,  Loss/total: 0.62477  ,  Loss/giou: 0.14987  ,  Loss/l1: 0.01200  ,  Loss/location: 0.26504  ,  IoU: 0.85601
+[train: 29, 700 / 2500] FPS: 9.9 (10.0)  ,  DataTime: 0.027 (0.034)  ,  ForwardTime: 0.344  ,  TotalTime: 0.405  ,  Loss/total: 0.62292  ,  Loss/giou: 0.14956  ,  Loss/l1: 0.01196  ,  Loss/location: 0.26401  ,  IoU: 0.85632
+[train: 29, 750 / 2500] FPS: 9.9 (10.3)  ,  DataTime: 0.027 (0.034)  ,  ForwardTime: 0.344  ,  TotalTime: 0.405  ,  Loss/total: 0.62381  ,  Loss/giou: 0.14992  ,  Loss/l1: 0.01199  ,  Loss/location: 0.26402  ,  IoU: 0.85604
+[train: 29, 800 / 2500] FPS: 9.9 (10.2)  ,  DataTime: 0.026 (0.034)  ,  ForwardTime: 0.345  ,  TotalTime: 0.405  ,  Loss/total: 0.62496  ,  Loss/giou: 0.15015  ,  Loss/l1: 0.01199  ,  Loss/location: 0.26473  ,  IoU: 0.85571
+[train: 29, 850 / 2500] FPS: 9.9 (9.7)  ,  DataTime: 0.026 (0.034)  ,  ForwardTime: 0.344  ,  TotalTime: 0.405  ,  Loss/total: 0.62593  ,  Loss/giou: 0.15029  ,  Loss/l1: 0.01197  ,  Loss/location: 0.26551  ,  IoU: 0.85556
+[train: 29, 900 / 2500] FPS: 9.9 (10.0)  ,  DataTime: 0.026 (0.034)  ,  ForwardTime: 0.343  ,  TotalTime: 0.404  ,  Loss/total: 0.63022  ,  Loss/giou: 0.15104  ,  Loss/l1: 0.01206  ,  Loss/location: 0.26784  ,  IoU: 0.85486
+[train: 29, 950 / 2500] FPS: 9.9 (10.1)  ,  DataTime: 0.026 (0.034)  ,  ForwardTime: 0.343  ,  TotalTime: 0.403  ,  Loss/total: 0.63101  ,  Loss/giou: 0.15116  ,  Loss/l1: 0.01207  ,  Loss/location: 0.26833  ,  IoU: 0.85474
+[train: 29, 1000 / 2500] FPS: 9.9 (10.5)  ,  DataTime: 0.026 (0.034)  ,  ForwardTime: 0.343  ,  TotalTime: 0.402  ,  Loss/total: 0.63054  ,  Loss/giou: 0.15117  ,  Loss/l1: 0.01204  ,  Loss/location: 0.26799  ,  IoU: 0.85469
+[train: 29, 1050 / 2500] FPS: 10.0 (10.0)  ,  DataTime: 0.026 (0.034)  ,  ForwardTime: 0.343  ,  TotalTime: 0.402  ,  Loss/total: 0.63406  ,  Loss/giou: 0.15220  ,  Loss/l1: 0.01215  ,  Loss/location: 0.26890  ,  IoU: 0.85381
+[train: 29, 1100 / 2500] FPS: 10.0 (10.5)  ,  DataTime: 0.025 (0.034)  ,  ForwardTime: 0.342  ,  TotalTime: 0.401  ,  Loss/total: 0.63446  ,  Loss/giou: 0.15240  ,  Loss/l1: 0.01221  ,  Loss/location: 0.26863  ,  IoU: 0.85367
+[train: 29, 1150 / 2500] FPS: 10.0 (10.5)  ,  DataTime: 0.025 (0.034)  ,  ForwardTime: 0.342  ,  TotalTime: 0.401  ,  Loss/total: 0.63367  ,  Loss/giou: 0.15217  ,  Loss/l1: 0.01220  ,  Loss/location: 0.26833  ,  IoU: 0.85390
+[train: 29, 1200 / 2500] FPS: 10.0 (10.2)  ,  DataTime: 0.025 (0.034)  ,  ForwardTime: 0.342  ,  TotalTime: 0.401  ,  Loss/total: 0.63502  ,  Loss/giou: 0.15246  ,  Loss/l1: 0.01226  ,  Loss/location: 0.26879  ,  IoU: 0.85366
+[train: 29, 1250 / 2500] FPS: 10.0 (9.8)  ,  DataTime: 0.025 (0.034)  ,  ForwardTime: 0.342  ,  TotalTime: 0.401  ,  Loss/total: 0.63476  ,  Loss/giou: 0.15253  ,  Loss/l1: 0.01225  ,  Loss/location: 0.26845  ,  IoU: 0.85356
+[train: 29, 1300 / 2500] FPS: 10.0 (10.1)  ,  DataTime: 0.025 (0.033)  ,  ForwardTime: 0.342  ,  TotalTime: 0.400  ,  Loss/total: 0.63511  ,  Loss/giou: 0.15264  ,  Loss/l1: 0.01226  ,  Loss/location: 0.26851  ,  IoU: 0.85344
+[train: 29, 1350 / 2500] FPS: 10.0 (10.3)  ,  DataTime: 0.025 (0.033)  ,  ForwardTime: 0.342  ,  TotalTime: 0.400  ,  Loss/total: 0.63329  ,  Loss/giou: 0.15221  ,  Loss/l1: 0.01220  ,  Loss/location: 0.26787  ,  IoU: 0.85381
+[train: 29, 1400 / 2500] FPS: 10.0 (10.0)  ,  DataTime: 0.025 (0.033)  ,  ForwardTime: 0.342  ,  TotalTime: 0.400  ,  Loss/total: 0.63613  ,  Loss/giou: 0.15294  ,  Loss/l1: 0.01231  ,  Loss/location: 0.26870  ,  IoU: 0.85325
+[train: 29, 1450 / 2500] FPS: 10.0 (10.3)  ,  DataTime: 0.025 (0.033)  ,  ForwardTime: 0.342  ,  TotalTime: 0.400  ,  Loss/total: 0.63630  ,  Loss/giou: 0.15295  ,  Loss/l1: 0.01230  ,  Loss/location: 0.26892  ,  IoU: 0.85322
+[train: 29, 1500 / 2500] FPS: 10.0 (10.2)  ,  DataTime: 0.024 (0.033)  ,  ForwardTime: 0.342  ,  TotalTime: 0.400  ,  Loss/total: 0.63318  ,  Loss/giou: 0.15230  ,  Loss/l1: 0.01220  ,  Loss/location: 0.26756  ,  IoU: 0.85377
+[train: 29, 1550 / 2500] FPS: 10.0 (10.3)  ,  DataTime: 0.024 (0.033)  ,  ForwardTime: 0.342  ,  TotalTime: 0.400  ,  Loss/total: 0.63331  ,  Loss/giou: 0.15231  ,  Loss/l1: 0.01220  ,  Loss/location: 0.26768  ,  IoU: 0.85376
+[train: 29, 1600 / 2500] FPS: 10.0 (10.2)  ,  DataTime: 0.024 (0.033)  ,  ForwardTime: 0.342  ,  TotalTime: 0.400  ,  Loss/total: 0.63278  ,  Loss/giou: 0.15224  ,  Loss/l1: 0.01218  ,  Loss/location: 0.26738  ,  IoU: 0.85378
+[train: 29, 1650 / 2500] FPS: 10.0 (9.9)  ,  DataTime: 0.024 (0.033)  ,  ForwardTime: 0.342  ,  TotalTime: 0.400  ,  Loss/total: 0.63105  ,  Loss/giou: 0.15183  ,  Loss/l1: 0.01214  ,  Loss/location: 0.26671  ,  IoU: 0.85413
+[train: 29, 1700 / 2500] FPS: 10.0 (9.5)  ,  DataTime: 0.024 (0.033)  ,  ForwardTime: 0.343  ,  TotalTime: 0.401  ,  Loss/total: 0.63208  ,  Loss/giou: 0.15205  ,  Loss/l1: 0.01216  ,  Loss/location: 0.26718  ,  IoU: 0.85394
+[train: 29, 1750 / 2500] FPS: 10.0 (9.1)  ,  DataTime: 0.025 (0.033)  ,  ForwardTime: 0.343  ,  TotalTime: 0.402  ,  Loss/total: 0.63287  ,  Loss/giou: 0.15230  ,  Loss/l1: 0.01222  ,  Loss/location: 0.26715  ,  IoU: 0.85376
+[train: 29, 1800 / 2500] FPS: 9.9 (9.7)  ,  DataTime: 0.025 (0.033)  ,  ForwardTime: 0.344  ,  TotalTime: 0.402  ,  Loss/total: 0.63360  ,  Loss/giou: 0.15250  ,  Loss/l1: 0.01227  ,  Loss/location: 0.26727  ,  IoU: 0.85361
+[train: 29, 1850 / 2500] FPS: 9.9 (9.3)  ,  DataTime: 0.025 (0.033)  ,  ForwardTime: 0.344  ,  TotalTime: 0.403  ,  Loss/total: 0.63292  ,  Loss/giou: 0.15240  ,  Loss/l1: 0.01225  ,  Loss/location: 0.26685  ,  IoU: 0.85369
+[train: 29, 1900 / 2500] FPS: 9.9 (9.8)  ,  DataTime: 0.025 (0.033)  ,  ForwardTime: 0.345  ,  TotalTime: 0.403  ,  Loss/total: 0.63220  ,  Loss/giou: 0.15217  ,  Loss/l1: 0.01223  ,  Loss/location: 0.26669  ,  IoU: 0.85391
+[train: 29, 1950 / 2500] FPS: 9.9 (10.2)  ,  DataTime: 0.025 (0.033)  ,  ForwardTime: 0.344  ,  TotalTime: 0.403  ,  Loss/total: 0.63359  ,  Loss/giou: 0.15244  ,  Loss/l1: 0.01229  ,  Loss/location: 0.26725  ,  IoU: 0.85370
+[train: 29, 2000 / 2500] FPS: 9.9 (10.4)  ,  DataTime: 0.025 (0.033)  ,  ForwardTime: 0.344  ,  TotalTime: 0.403  ,  Loss/total: 0.63386  ,  Loss/giou: 0.15246  ,  Loss/l1: 0.01229  ,  Loss/location: 0.26747  ,  IoU: 0.85367
+[train: 29, 2050 / 2500] FPS: 9.9 (10.6)  ,  DataTime: 0.025 (0.033)  ,  ForwardTime: 0.344  ,  TotalTime: 0.402  ,  Loss/total: 0.63423  ,  Loss/giou: 0.15252  ,  Loss/l1: 0.01231  ,  Loss/location: 0.26762  ,  IoU: 0.85362
+[train: 29, 2100 / 2500] FPS: 9.9 (10.2)  ,  DataTime: 0.025 (0.033)  ,  ForwardTime: 0.344  ,  TotalTime: 0.402  ,  Loss/total: 0.63519  ,  Loss/giou: 0.15277  ,  Loss/l1: 0.01235  ,  Loss/location: 0.26791  ,  IoU: 0.85340
+[train: 29, 2150 / 2500] FPS: 9.9 (9.5)  ,  DataTime: 0.025 (0.033)  ,  ForwardTime: 0.344  ,  TotalTime: 0.402  ,  Loss/total: 0.63538  ,  Loss/giou: 0.15283  ,  Loss/l1: 0.01235  ,  Loss/location: 0.26799  ,  IoU: 0.85333
+[train: 29, 2200 / 2500] FPS: 9.9 (9.6)  ,  DataTime: 0.025 (0.033)  ,  ForwardTime: 0.345  ,  TotalTime: 0.403  ,  Loss/total: 0.63428  ,  Loss/giou: 0.15263  ,  Loss/l1: 0.01230  ,  Loss/location: 0.26752  ,  IoU: 0.85346
+[train: 29, 2250 / 2500] FPS: 9.9 (9.8)  ,  DataTime: 0.025 (0.033)  ,  ForwardTime: 0.345  ,  TotalTime: 0.403  ,  Loss/total: 0.63338  ,  Loss/giou: 0.15244  ,  Loss/l1: 0.01227  ,  Loss/location: 0.26716  ,  IoU: 0.85362
+[train: 29, 2300 / 2500] FPS: 9.9 (9.1)  ,  DataTime: 0.024 (0.033)  ,  ForwardTime: 0.346  ,  TotalTime: 0.404  ,  Loss/total: 0.63507  ,  Loss/giou: 0.15283  ,  Loss/l1: 0.01235  ,  Loss/location: 0.26769  ,  IoU: 0.85332
+[train: 29, 2350 / 2500] FPS: 9.9 (9.0)  ,  DataTime: 0.024 (0.033)  ,  ForwardTime: 0.346  ,  TotalTime: 0.404  ,  Loss/total: 0.63438  ,  Loss/giou: 0.15268  ,  Loss/l1: 0.01233  ,  Loss/location: 0.26740  ,  IoU: 0.85344
+[train: 29, 2400 / 2500] FPS: 9.9 (8.9)  ,  DataTime: 0.024 (0.033)  ,  ForwardTime: 0.347  ,  TotalTime: 0.405  ,  Loss/total: 0.63445  ,  Loss/giou: 0.15276  ,  Loss/l1: 0.01233  ,  Loss/location: 0.26727  ,  IoU: 0.85337
+[train: 29, 2450 / 2500] FPS: 9.9 (10.0)  ,  DataTime: 0.024 (0.033)  ,  ForwardTime: 0.347  ,  TotalTime: 0.405  ,  Loss/total: 0.63590  ,  Loss/giou: 0.15303  ,  Loss/l1: 0.01240  ,  Loss/location: 0.26785  ,  IoU: 0.85317
+[train: 29, 2500 / 2500] FPS: 9.9 (10.3)  ,  DataTime: 0.024 (0.033)  ,  ForwardTime: 0.347  ,  TotalTime: 0.405  ,  Loss/total: 0.63533  ,  Loss/giou: 0.15287  ,  Loss/l1: 0.01237  ,  Loss/location: 0.26776  ,  IoU: 0.85330
+Epoch Time: 0:16:52.678934
+Avg Data Time: 0.02430
+Avg GPU Trans Time: 0.03333
+Avg Forward Time: 0.34744
+/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/checkpoints/train/sst_samtrack/v052_r0c_no_sam_hot2023_full_b4
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:87: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  storage = batch[0].storage()._new_shared(numel)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1638400], which does not match the required output shape [1, 4, 25, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [1, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [65536], which does not match the required output shape [1, 4, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:87: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  storage = batch[0].storage()._new_shared(numel)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1638400], which does not match the required output shape [1, 4, 25, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [1, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [65536], which does not match the required output shape [1, 4, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [26214400], which does not match the required output shape [4, 4, 25, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [64], which does not match the required output shape [4, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1048576], which does not match the required output shape [4, 4, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [4], which does not match the required output shape [1, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [100], which does not match the required output shape [1, 4, 25]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [26214400], which does not match the required output shape [4, 4, 25, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [64], which does not match the required output shape [4, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1048576], which does not match the required output shape [4, 4, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [4], which does not match the required output shape [1, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [100], which does not match the required output shape [1, 4, 25]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:87: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  storage = batch[0].storage()._new_shared(numel)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1638400], which does not match the required output shape [1, 4, 25, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [1, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [65536], which does not match the required output shape [1, 4, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:87: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  storage = batch[0].storage()._new_shared(numel)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1638400], which does not match the required output shape [1, 4, 25, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [1, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [65536], which does not match the required output shape [1, 4, 128, 128]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [26214400], which does not match the required output shape [4, 4, 25, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [64], which does not match the required output shape [4, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1048576], which does not match the required output shape [4, 4, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [4], which does not match the required output shape [1, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [100], which does not match the required output shape [1, 4, 25]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [26214400], which does not match the required output shape [4, 4, 25, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [64], which does not match the required output shape [4, 4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [1048576], which does not match the required output shape [4, 4, 256, 256]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [16], which does not match the required output shape [4, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [4], which does not match the required output shape [1, 4]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+/data/zhouyiqing/tmp/SST-SAMTrack/lib/train/../../lib/train/data/loader.py:89: UserWarning: An output with one or more elements was resized since it had shape [100], which does not match the required output shape [1, 4, 25]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (Triggered internally at /pytorch/aten/src/ATen/native/Resize.cpp:30.)
+  return torch.stack(batch, 1, out=out)
+[train: 30, 50 / 2500] FPS: 9.7 (9.9)  ,  DataTime: 0.046 (0.028)  ,  ForwardTime: 0.340  ,  TotalTime: 0.414  ,  Loss/total: 0.65399  ,  Loss/giou: 0.15736  ,  Loss/l1: 0.01344  ,  Loss/location: 0.27207  ,  IoU: 0.84982
+[train: 30, 100 / 2500] FPS: 9.9 (10.2)  ,  DataTime: 0.034 (0.028)  ,  ForwardTime: 0.340  ,  TotalTime: 0.402  ,  Loss/total: 0.66620  ,  Loss/giou: 0.16029  ,  Loss/l1: 0.01332  ,  Loss/location: 0.27905  ,  IoU: 0.84685
+[train: 30, 150 / 2500] FPS: 10.0 (10.8)  ,  DataTime: 0.030 (0.027)  ,  ForwardTime: 0.340  ,  TotalTime: 0.398  ,  Loss/total: 0.66660  ,  Loss/giou: 0.16128  ,  Loss/l1: 0.01331  ,  Loss/location: 0.27750  ,  IoU: 0.84572
+[train: 30, 200 / 2500] FPS: 10.1 (10.3)  ,  DataTime: 0.028 (0.027)  ,  ForwardTime: 0.341  ,  TotalTime: 0.396  ,  Loss/total: 0.66044  ,  Loss/giou: 0.16018  ,  Loss/l1: 0.01323  ,  Loss/location: 0.27394  ,  IoU: 0.84685
+[train: 30, 250 / 2500] FPS: 10.1 (9.9)  ,  DataTime: 0.027 (0.027)  ,  ForwardTime: 0.341  ,  TotalTime: 0.395  ,  Loss/total: 0.64666  ,  Loss/giou: 0.15655  ,  Loss/l1: 0.01265  ,  Loss/location: 0.27032  ,  IoU: 0.84988
+[train: 30, 300 / 2500] FPS: 10.2 (9.9)  ,  DataTime: 0.027 (0.027)  ,  ForwardTime: 0.340  ,  TotalTime: 0.394  ,  Loss/total: 0.65236  ,  Loss/giou: 0.15787  ,  Loss/l1: 0.01295  ,  Loss/location: 0.27187  ,  IoU: 0.84886
+[train: 30, 350 / 2500] FPS: 10.2 (10.0)  ,  DataTime: 0.026 (0.027)  ,  ForwardTime: 0.340  ,  TotalTime: 0.394  ,  Loss/total: 0.64180  ,  Loss/giou: 0.15571  ,  Loss/l1: 0.01274  ,  Loss/location: 0.26670  ,  IoU: 0.85081
+[train: 30, 400 / 2500] FPS: 10.2 (9.8)  ,  DataTime: 0.026 (0.028)  ,  ForwardTime: 0.340  ,  TotalTime: 0.394  ,  Loss/total: 0.63235  ,  Loss/giou: 0.15330  ,  Loss/l1: 0.01238  ,  Loss/location: 0.26387  ,  IoU: 0.85287
+[train: 30, 450 / 2500] FPS: 10.2 (9.7)  ,  DataTime: 0.025 (0.028)  ,  ForwardTime: 0.340  ,  TotalTime: 0.393  ,  Loss/total: 0.62800  ,  Loss/giou: 0.15254  ,  Loss/l1: 0.01230  ,  Loss/location: 0.26142  ,  IoU: 0.85340
+[train: 30, 500 / 2500] FPS: 10.2 (10.3)  ,  DataTime: 0.025 (0.028)  ,  ForwardTime: 0.340  ,  TotalTime: 0.393  ,  Loss/total: 0.62880  ,  Loss/giou: 0.15321  ,  Loss/l1: 0.01232  ,  Loss/location: 0.26081  ,  IoU: 0.85284
+[train: 30, 550 / 2500] FPS: 10.2 (9.8)  ,  DataTime: 0.025 (0.028)  ,  ForwardTime: 0.340  ,  TotalTime: 0.393  ,  Loss/total: 0.62489  ,  Loss/giou: 0.15246  ,  Loss/l1: 0.01229  ,  Loss/location: 0.25853  ,  IoU: 0.85360
+[train: 30, 600 / 2500] FPS: 10.2 (10.1)  ,  DataTime: 0.025 (0.028)  ,  ForwardTime: 0.340  ,  TotalTime: 0.393  ,  Loss/total: 0.62657  ,  Loss/giou: 0.15280  ,  Loss/l1: 0.01232  ,  Loss/location: 0.25936  ,  IoU: 0.85330
+[train: 30, 650 / 2500] FPS: 10.2 (10.3)  ,  DataTime: 0.025 (0.028)  ,  ForwardTime: 0.340  ,  TotalTime: 0.393  ,  Loss/total: 0.62270  ,  Loss/giou: 0.15198  ,  Loss/l1: 0.01217  ,  Loss/location: 0.25790  ,  IoU: 0.85390
+[train: 30, 700 / 2500] FPS: 10.2 (10.8)  ,  DataTime: 0.024 (0.028)  ,  ForwardTime: 0.340  ,  TotalTime: 0.393  ,  Loss/total: 0.62080  ,  Loss/giou: 0.15145  ,  Loss/l1: 0.01209  ,  Loss/location: 0.25746  ,  IoU: 0.85436
+[train: 30, 750 / 2500] FPS: 10.2 (9.9)  ,  DataTime: 0.024 (0.028)  ,  ForwardTime: 0.340  ,  TotalTime: 0.393  ,  Loss/total: 0.62088  ,  Loss/giou: 0.15133  ,  Loss/l1: 0.01206  ,  Loss/location: 0.25790  ,  IoU: 0.85437
+[train: 30, 800 / 2500] FPS: 10.2 (10.2)  ,  DataTime: 0.024 (0.028)  ,  ForwardTime: 0.340  ,  TotalTime: 0.393  ,  Loss/total: 0.62199  ,  Loss/giou: 0.15119  ,  Loss/l1: 0.01205  ,  Loss/location: 0.25939  ,  IoU: 0.85446
+[train: 30, 850 / 2500] FPS: 10.2 (10.3)  ,  DataTime: 0.024 (0.028)  ,  ForwardTime: 0.341  ,  TotalTime: 0.393  ,  Loss/total: 0.62152  ,  Loss/giou: 0.15119  ,  Loss/l1: 0.01205  ,  Loss/location: 0.25886  ,  IoU: 0.85452
+[train: 30, 900 / 2500] FPS: 10.2 (10.5)  ,  DataTime: 0.024 (0.029)  ,  ForwardTime: 0.340  ,  TotalTime: 0.393  ,  Loss/total: 0.62114  ,  Loss/giou: 0.15125  ,  Loss/l1: 0.01208  ,  Loss/location: 0.25824  ,  IoU: 0.85449
+[train: 30, 950 / 2500] FPS: 10.2 (10.0)  ,  DataTime: 0.024 (0.029)  ,  ForwardTime: 0.341  ,  TotalTime: 0.393  ,  Loss/total: 0.62214  ,  Loss/giou: 0.15146  ,  Loss/l1: 0.01207  ,  Loss/location: 0.25887  ,  IoU: 0.85424
+[train: 30, 1000 / 2500] FPS: 10.2 (10.3)  ,  DataTime: 0.024 (0.029)  ,  ForwardTime: 0.341  ,  TotalTime: 0.394  ,  Loss/total: 0.62375  ,  Loss/giou: 0.15179  ,  Loss/l1: 0.01214  ,  Loss/location: 0.25950  ,  IoU: 0.85395
+[train: 30, 1050 / 2500] FPS: 10.2 (9.8)  ,  DataTime: 0.024 (0.029)  ,  ForwardTime: 0.341  ,  TotalTime: 0.394  ,  Loss/total: 0.62459  ,  Loss/giou: 0.15200  ,  Loss/l1: 0.01214  ,  Loss/location: 0.25989  ,  IoU: 0.85371
+[train: 30, 1100 / 2500] FPS: 10.2 (10.4)  ,  DataTime: 0.024 (0.029)  ,  ForwardTime: 0.341  ,  TotalTime: 0.394  ,  Loss/total: 0.62604  ,  Loss/giou: 0.15222  ,  Loss/l1: 0.01217  ,  Loss/location: 0.26075  ,  IoU: 0.85348
+[train: 30, 1150 / 2500] FPS: 10.2 (10.2)  ,  DataTime: 0.024 (0.029)  ,  ForwardTime: 0.341  ,  TotalTime: 0.394  ,  Loss/total: 0.62461  ,  Loss/giou: 0.15189  ,  Loss/l1: 0.01212  ,  Loss/location: 0.26023  ,  IoU: 0.85374
+[train: 30, 1200 / 2500] FPS: 10.1 (9.8)  ,  DataTime: 0.024 (0.029)  ,  ForwardTime: 0.341  ,  TotalTime: 0.394  ,  Loss/total: 0.62596  ,  Loss/giou: 0.15219  ,  Loss/l1: 0.01213  ,  Loss/location: 0.26093  ,  IoU: 0.85342
+[train: 30, 1250 / 2500] FPS: 10.1 (10.4)  ,  DataTime: 0.024 (0.029)  ,  ForwardTime: 0.341  ,  TotalTime: 0.394  ,  Loss/total: 0.62985  ,  Loss/giou: 0.15273  ,  Loss/l1: 0.01216  ,  Loss/location: 0.26356  ,  IoU: 0.85290
+[train: 30, 1300 / 2500] FPS: 10.1 (9.7)  ,  DataTime: 0.024 (0.029)  ,  ForwardTime: 0.341  ,  TotalTime: 0.394  ,  Loss/total: 0.63023  ,  Loss/giou: 0.15293  ,  Loss/l1: 0.01218  ,  Loss/location: 0.26347  ,  IoU: 0.85275
+[train: 30, 1350 / 2500] FPS: 10.1 (10.5)  ,  DataTime: 0.024 (0.029)  ,  ForwardTime: 0.341  ,  TotalTime: 0.394  ,  Loss/total: 0.63014  ,  Loss/giou: 0.15282  ,  Loss/l1: 0.01214  ,  Loss/location: 0.26381  ,  IoU: 0.85279
+[train: 30, 1400 / 2500] FPS: 10.2 (10.5)  ,  DataTime: 0.024 (0.030)  ,  ForwardTime: 0.341  ,  TotalTime: 0.394  ,  Loss/total: 0.62979  ,  Loss/giou: 0.15293  ,  Loss/l1: 0.01213  ,  Loss/location: 0.26327  ,  IoU: 0.85266
+[train: 30, 1450 / 2500] FPS: 10.2 (9.8)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.341  ,  TotalTime: 0.394  ,  Loss/total: 0.62915  ,  Loss/giou: 0.15286  ,  Loss/l1: 0.01211  ,  Loss/location: 0.26285  ,  IoU: 0.85276
+[train: 30, 1500 / 2500] FPS: 10.2 (10.0)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.341  ,  TotalTime: 0.394  ,  Loss/total: 0.63113  ,  Loss/giou: 0.15327  ,  Loss/l1: 0.01218  ,  Loss/location: 0.26366  ,  IoU: 0.85245
+[train: 30, 1550 / 2500] FPS: 10.2 (10.5)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.340  ,  TotalTime: 0.394  ,  Loss/total: 0.63339  ,  Loss/giou: 0.15363  ,  Loss/l1: 0.01222  ,  Loss/location: 0.26504  ,  IoU: 0.85213
+[train: 30, 1600 / 2500] FPS: 10.2 (10.3)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.340  ,  TotalTime: 0.393  ,  Loss/total: 0.63295  ,  Loss/giou: 0.15350  ,  Loss/l1: 0.01220  ,  Loss/location: 0.26494  ,  IoU: 0.85223
+[train: 30, 1650 / 2500] FPS: 10.2 (9.3)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.340  ,  TotalTime: 0.394  ,  Loss/total: 0.63211  ,  Loss/giou: 0.15337  ,  Loss/l1: 0.01218  ,  Loss/location: 0.26446  ,  IoU: 0.85235
+[train: 30, 1700 / 2500] FPS: 10.2 (9.5)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.340  ,  TotalTime: 0.394  ,  Loss/total: 0.63143  ,  Loss/giou: 0.15321  ,  Loss/l1: 0.01216  ,  Loss/location: 0.26420  ,  IoU: 0.85247
+[train: 30, 1750 / 2500] FPS: 10.2 (10.1)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.340  ,  TotalTime: 0.394  ,  Loss/total: 0.63058  ,  Loss/giou: 0.15306  ,  Loss/l1: 0.01213  ,  Loss/location: 0.26382  ,  IoU: 0.85258
+[train: 30, 1800 / 2500] FPS: 10.2 (10.3)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.340  ,  TotalTime: 0.394  ,  Loss/total: 0.62966  ,  Loss/giou: 0.15293  ,  Loss/l1: 0.01213  ,  Loss/location: 0.26316  ,  IoU: 0.85271
+[train: 30, 1850 / 2500] FPS: 10.2 (11.1)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.340  ,  TotalTime: 0.393  ,  Loss/total: 0.63056  ,  Loss/giou: 0.15310  ,  Loss/l1: 0.01216  ,  Loss/location: 0.26355  ,  IoU: 0.85259
+[train: 30, 1900 / 2500] FPS: 10.2 (10.3)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.340  ,  TotalTime: 0.393  ,  Loss/total: 0.63049  ,  Loss/giou: 0.15305  ,  Loss/l1: 0.01215  ,  Loss/location: 0.26364  ,  IoU: 0.85264
+[train: 30, 1950 / 2500] FPS: 10.2 (10.3)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.340  ,  TotalTime: 0.393  ,  Loss/total: 0.63100  ,  Loss/giou: 0.15307  ,  Loss/l1: 0.01216  ,  Loss/location: 0.26407  ,  IoU: 0.85263
+[train: 30, 2000 / 2500] FPS: 10.2 (11.5)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.339  ,  TotalTime: 0.393  ,  Loss/total: 0.63087  ,  Loss/giou: 0.15310  ,  Loss/l1: 0.01217  ,  Loss/location: 0.26383  ,  IoU: 0.85260
+[train: 30, 2050 / 2500] FPS: 10.2 (9.9)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.339  ,  TotalTime: 0.392  ,  Loss/total: 0.63152  ,  Loss/giou: 0.15319  ,  Loss/l1: 0.01219  ,  Loss/location: 0.26421  ,  IoU: 0.85254
+[train: 30, 2100 / 2500] FPS: 10.2 (9.8)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.339  ,  TotalTime: 0.392  ,  Loss/total: 0.63086  ,  Loss/giou: 0.15297  ,  Loss/l1: 0.01216  ,  Loss/location: 0.26412  ,  IoU: 0.85274
+[train: 30, 2150 / 2500] FPS: 10.2 (10.7)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.339  ,  TotalTime: 0.392  ,  Loss/total: 0.63150  ,  Loss/giou: 0.15322  ,  Loss/l1: 0.01216  ,  Loss/location: 0.26427  ,  IoU: 0.85250
+[train: 30, 2200 / 2500] FPS: 10.2 (10.2)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.339  ,  TotalTime: 0.392  ,  Loss/total: 0.63094  ,  Loss/giou: 0.15304  ,  Loss/l1: 0.01215  ,  Loss/location: 0.26409  ,  IoU: 0.85266
+[train: 30, 2250 / 2500] FPS: 10.2 (10.7)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.339  ,  TotalTime: 0.392  ,  Loss/total: 0.63058  ,  Loss/giou: 0.15297  ,  Loss/l1: 0.01215  ,  Loss/location: 0.26387  ,  IoU: 0.85273
+[train: 30, 2300 / 2500] FPS: 10.2 (10.3)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.339  ,  TotalTime: 0.392  ,  Loss/total: 0.63103  ,  Loss/giou: 0.15310  ,  Loss/l1: 0.01218  ,  Loss/location: 0.26395  ,  IoU: 0.85266
+[train: 30, 2350 / 2500] FPS: 10.2 (10.0)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.339  ,  TotalTime: 0.392  ,  Loss/total: 0.63021  ,  Loss/giou: 0.15282  ,  Loss/l1: 0.01213  ,  Loss/location: 0.26393  ,  IoU: 0.85289
+[train: 30, 2400 / 2500] FPS: 10.2 (10.3)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.339  ,  TotalTime: 0.392  ,  Loss/total: 0.62939  ,  Loss/giou: 0.15258  ,  Loss/l1: 0.01210  ,  Loss/location: 0.26375  ,  IoU: 0.85309
+[train: 30, 2450 / 2500] FPS: 10.2 (10.2)  ,  DataTime: 0.023 (0.030)  ,  ForwardTime: 0.339  ,  TotalTime: 0.393  ,  Loss/total: 0.62879  ,  Loss/giou: 0.15247  ,  Loss/l1: 0.01208  ,  Loss/location: 0.26343  ,  IoU: 0.85321
+[train: 30, 2500 / 2500] FPS: 10.2 (10.0)  ,  DataTime: 0.023 (0.031)  ,  ForwardTime: 0.339  ,  TotalTime: 0.393  ,  Loss/total: 0.62971  ,  Loss/giou: 0.15263  ,  Loss/l1: 0.01212  ,  Loss/location: 0.26384  ,  IoU: 0.85310
+Epoch Time: 0:16:21.594558
+Avg Data Time: 0.02287
+Avg GPU Trans Time: 0.03052
+Avg Forward Time: 0.33925
+/data/zhouyiqing/tmp/SST-SAMTrack/output/v052_r0c_no_sam_hot2023_full_b4/checkpoints/train/sst_samtrack/v052_r0c_no_sam_hot2023_full_b4
+Finished training!
