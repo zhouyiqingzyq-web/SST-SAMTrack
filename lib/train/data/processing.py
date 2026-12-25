@@ -129,6 +129,24 @@ class STARKProcessing(BaseProcessing):
                 s, data, crops, boxes, att_mask, mask_crops,
                 data[s + '_images'], jittered_anno)
 
+            # Record whether the annotated target remains geometrically visible
+            # in the processed crop.  This is metadata for the loss only; it
+            # does not alter the crop or use predictions.  A jittered crop can
+            # legitimately miss the target, and forcing a regression target in
+            # that case trains the head on an object it cannot observe.
+            if s == 'search':
+                anns = data[s + '_anno']
+                if isinstance(anns, torch.Tensor):
+                    ann_iter = anns.reshape(-1, 4)
+                else:
+                    ann_iter = torch.stack(list(anns)).reshape(-1, 4)
+                x1, y1 = ann_iter[:, 0], ann_iter[:, 1]
+                x2, y2 = x1 + ann_iter[:, 2], y1 + ann_iter[:, 3]
+                inter = (x2.clamp(max=1) - x1.clamp(min=0)).clamp_min(0) * \
+                        (y2.clamp(max=1) - y1.clamp(min=0)).clamp_min(0)
+                area = (ann_iter[:, 2].clamp_min(0) * ann_iter[:, 3].clamp_min(0))
+                data['search_target_visible'] = (inter > 0) & (area > 0)
+
             # 2021.1.9 Check whether elements in data[s + '_att'] is all 1
             # Note that type of data[s + '_att'] is tuple, type of ele is torch.tensor
             for ele in data[s + '_att']:
