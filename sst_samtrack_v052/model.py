@@ -7,6 +7,7 @@ import torch.nn.functional as F
 from sst_samtrack_v051.model import SSTSAMTrackV051, V051Config
 from .dual_view_geometry import align_local_to_context
 from .dual_view_fusion import TemplateConditionedWideFusion
+from .center_scale import DecoupledCenterHead
 
 
 @dataclass
@@ -14,13 +15,14 @@ class V052Config(V051Config):
     experiment_stage: str = 'r0a'
     dense_size_offset_weight: float = 0.0
     context_side_fraction: float = 1.0
+    center_scale_mode: str = 'legacy'
 
 
 class SSTSAMTrackV052(SSTSAMTrackV051):
     def __init__(self, config: V052Config, cfg=None, initialize_pretrained=True):
-        if config.experiment_stage not in ('r0a', 'r0b', 'r0c', 'r1a', 'r1b', 'r2a', 'r2b', 'r3a', 'r3b'):
+        if config.experiment_stage not in ('r0a', 'r0b', 'r0c', 'r0d', 'r1a', 'r1b', 'r2a', 'r2b', 'r3a', 'r3b'):
             raise ValueError('unsupported v0.5.2 experiment stage')
-        if config.experiment_stage == 'r0c':
+        if config.experiment_stage in ('r0c', 'r0d'):
             if (config.sam_enabled or config.scfa_enabled or config.direct_sam_fusion or
                     config.sam_adapter != 'legacy_scfa' or config.group_mode != 'legacy_soft' or
                     config.decoder_mode != 'legacy'):
@@ -44,6 +46,12 @@ class SSTSAMTrackV052(SSTSAMTrackV051):
         if (config.experiment_stage == 'r0b') != (config.temporal_mode == 'recurrent'):
             raise ValueError('R0b alone enables recurrent temporal state')
         super().__init__(config, cfg, initialize_pretrained)
+        if config.center_scale_mode not in ('legacy', 'decoupled'):
+            raise ValueError('unsupported center/scale mode')
+        if (config.experiment_stage == 'r0d') != (config.center_scale_mode == 'decoupled'):
+            raise ValueError('R0d alone enables decoupled center/scale feedback')
+        if config.center_scale_mode == 'decoupled':
+            self.head = DecoupledCenterHead(self.head)
         self.dual_view_fusion = (TemplateConditionedWideFusion()
                                  if config.experiment_stage == 'r2b' else None)
 
