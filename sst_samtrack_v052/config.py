@@ -23,7 +23,8 @@ def model_config_from_cfg(cfg):
     base = vars(v051_from_cfg(inherited))
     base.update(experiment_stage=cfg.MODEL.V052.EXPERIMENT_STAGE,
                 dense_size_offset_weight=cfg.MODEL.V052.DENSE_SIZE_OFFSET_WEIGHT,
-                context_side_fraction=cfg.MODEL.V052.CONTEXT_SIDE_FRACTION)
+                context_side_fraction=cfg.MODEL.V052.CONTEXT_SIDE_FRACTION,
+                center_scale_mode=cfg.MODEL.V052.CENTER_SCALE_MODE)
     return V052Config(**base)
 
 
@@ -42,6 +43,7 @@ def model_config_from_checkpoint(saved):
             config.get('experiment_stage') != 'r2b'):
         config['context_side_fraction'] = 1.0
     config.setdefault('sam_enabled', True)
+    config.setdefault('center_scale_mode', 'legacy')
     if set(config) != expected:
         raise ValueError(f'v0.5.2 checkpoint config keys differ: {sorted(set(config) ^ expected)}')
     config['prompt_blocks'] = tuple(config['prompt_blocks'])
