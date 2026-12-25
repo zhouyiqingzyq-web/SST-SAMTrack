@@ -102,6 +102,14 @@ class SSTSAMTrackActor(BaseActor):
         is_v052 = bool(self.cfg.MODEL.V052.ENABLED)
         is_r2b = is_v052 and self.cfg.MODEL.V052.EXPERIMENT_STAGE == 'r2b'
         gt_bbox = gt_dict['search_context_anno' if is_r2b else 'search_anno'].reshape(-1, 4)
+        target_visible = gt_dict.get('search_target_visible')
+        if target_visible is None:
+            target_visible = torch.ones(gt_bbox.shape[0], device=gt_bbox.device, dtype=torch.bool)
+        else:
+            target_visible = target_visible.reshape(-1).to(device=gt_bbox.device, dtype=torch.bool)
+            if target_visible.numel() != gt_bbox.shape[0]:
+                raise ValueError('search_target_visible does not match search annotations')
+        ignore_invisible = bool(getattr(self.cfg.TRAIN, 'IGNORE_INVISIBLE_TARGET', False))
         centre_valid = (gt_dict['search_context_center_inside'].reshape(-1).bool()
                         if is_r2b else torch.ones(gt_bbox.shape[0], device=gt_bbox.device,
                                                   dtype=torch.bool))
@@ -118,6 +126,8 @@ class SSTSAMTrackActor(BaseActor):
                                     self.cfg.MODEL.BACKBONE.STRIDE)[-1].unsqueeze(1)
         if is_r2b:
             heat = heat * centre_valid[:, None, None, None].to(heat.dtype)
+        if ignore_invisible:
+            heat = heat * target_visible[:, None, None, None].to(heat.dtype)
         pred_boxes = pred_dict["pred_boxes"]
         if not torch.isfinite(pred_boxes).all():
             raise ValueError("nonfinite predicted boxes")
@@ -144,8 +154,10 @@ class SSTSAMTrackActor(BaseActor):
             num_queries = 1
         pred_xyxy = box_cxcywh_to_xyxy(regression_boxes).reshape(-1, 4)
         gt_xyxy = box_xywh_to_xyxy(gt_bbox)[:, None].repeat(1, num_queries, 1).reshape(-1, 4).clamp(0, 1)
-        if is_r2b:
+        if is_r2b or ignore_invisible:
             regression_valid = centre_valid[:, None].expand(-1, num_queries).reshape(-1)
+            if ignore_invisible:
+                regression_valid = regression_valid & target_visible[:, None].expand(-1, num_queries).reshape(-1)
             if bool(regression_valid.any()):
                 giou, iou = self.objective['giou'](
                     pred_xyxy[regression_valid], gt_xyxy[regression_valid])
@@ -196,6 +208,9 @@ class SSTSAMTrackActor(BaseActor):
         status = {"Loss/total": loss.item(), "Loss/giou": giou.item(),
                       "Loss/l1": l1.item(), "Loss/location": location.item(),
                       "IoU": iou.detach().mean().item()}
+        if ignore_invisible:
+            status['Count/visible_targets'] = int(target_visible.sum().item())
+            status['Count/invisible_targets'] = int((~target_visible).sum().item())
         if predicted_iou is not None:
             status['IoU/predicted_center'] = predicted_iou.detach().mean().item()
             status['IoU/gt_center_conditioned'] = iou.detach().mean().item()
